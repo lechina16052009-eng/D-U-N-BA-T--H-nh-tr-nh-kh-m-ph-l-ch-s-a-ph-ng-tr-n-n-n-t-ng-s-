@@ -93,14 +93,14 @@
     narrator.onended = finish;
     narrator.onerror = () => { toast('Chưa có file ' + src, 'warn'); setTimeout(finish, 600); };
 
-    narrator.play().catch(() => {           // thiếu file hoặc trình duyệt chặn
+    narrator.play().catch(() => {          
       toast('Không phát được ' + src, 'warn');
       setTimeout(finish, 600);
     });
   }
 
   /* ============================================================
-     3. TRẠNG THÁI & LƯU TRỮ (localStorage)
+     3. TRẠNG THÁI & LƯU TRỮ 
      ============================================================ */
   const state = {
     user: null,                 
@@ -165,7 +165,7 @@
   }
 
   /* ============================================================
-     5. BẢN ĐỒ (Leaflet + OpenStreetMap)
+     5. BẢN ĐỒ 
      ============================================================ */
   function initMap() {
     const r = SITE_DATA.region;
@@ -290,7 +290,7 @@
     const range = $('#tlRange'), label = $('#tlLabel');
     if (i < 0) {
       range.value = range.max;
-      label.innerHTML = 'Tất cả địa điểm<small>' + SITE_DATA.sites.length + ' di tích · kéo thanh để xem theo dòng thời gian</small>';
+      label.innerHTML = 'Tất cả địa điểm<small>' + SITE_DATA.sites.length + ' địa điểm · kéo thanh để xem theo dòng thời gian</small>';
     } else {
       range.value = i;
       const s = byId(tl.order[i]);
@@ -378,7 +378,7 @@
         (v ? '<span class="viewed" title="Đã xem">✓</span>' : '') + '</button>';
     }).join('');
     panel('<h2>📖 Khám phá di tích</h2>' +
-      '<p class="lead">Bấm vào ghim trên bản đồ hoặc chọn địa điểm bên dưới để xem ảnh, tư liệu. Lần đầu xem mỗi di tích được <b>+' + CONFIG.points.VIEW_SITE + ' điểm</b>. Đã xem <b>' + u.viewed.length + '/' + SITE_DATA.sites.length + '</b>.</p>' +
+      '<p class="lead">Bấm vào ghim trên bản đồ hoặc chọn địa điểm bên dưới để xem ảnh, tư liệu. Lần đầu xem mỗi địa điểm được <b>+' + CONFIG.points.VIEW_SITE + ' điểm</b>. Đã xem <b>' + u.viewed.length + '/' + SITE_DATA.sites.length + '</b>.</p>' +
       '<div class="site-list">' + cards + '</div>');
     $$('.site-card').forEach(b => b.onclick = () => openSite(b.dataset.id));
   }
@@ -404,11 +404,10 @@
         }).join('<br>')
       : 'Chưa ghi nguồn';
     panel(
-      '<button class="btn btn-ghost btn-sm" id="btnBack">‹ Danh sách di tích</button>' +
+      '<button class="btn btn-ghost btn-sm" id="btnBack">‹ Danh sách địa chỉ đỏ</button>' +
       '<div style="margin-top:14px"><span class="tag tag-' + esc(s.category) + '">' + esc(c.label) + '</span></div>' +
       '<h2 style="margin-top:8px">' + esc(s.name) + '</h2>' +
       '<div class="detail-meta"><span>📅 ' + esc(s.date) + '</span><span>📌 ' + esc(s.address) + '</span></div>' +
-      (s.needsCheck ? '<div class="warn">⚠ Tọa độ của điểm này đang là tạm thời. Nhóm cần kiểm tra lại trên Google Maps, sửa <b>coords</b> trong data.js rồi đổi <b>needsCheck</b> thành false.</div>' : '') +
       '<div class="gallery">' + (imgs || '<div class="img-missing">Chưa có ảnh.<br>Thêm đường dẫn ảnh vào mục <b>images</b> của di tích này trong data.js</div>') + '</div>' +
       '<p class="detail-summary">' + esc(s.summary) + '</p>' +
       '<div class="detail-html">' + (s.detail && s.detail.trim() ? s.detail : '<p class="placeholder">(Tư liệu chi tiết: nhóm điền vào mục <b>detail</b> của di tích này trong data.js – có thể dán đoạn văn, ảnh, video YouTube.)</p>') + '</div>' +
