@@ -1,0 +1,13 @@
+DANH SÁCH ẢNH CẦN THÊM (đặt đúng tên file, đúng thư mục)
+Nén ảnh qua tinypng.com trước khi đưa vào để web tải nhanh.
+
+https://cdn.upanhlaylink.com/i/jPaYsKcz.jpg                      - Ảnh nền màn hình chào (ngang, 1600-2000px). Gợi ý: tượng đài hoặc bảo tàng.
+images/logo.png                    - Logo nhóm/trường, vuông 200x200, nền trong suốt (tùy chọn).
+
+images/sites/song-lieng-1.jpg          - Sông Liêng
+
+Muốn thêm ảnh thứ 2, 3 cho một di tích: đặt tên -2.jpg, -3.jpg rồi thêm đường dẫn
+vào mục images của di tích đó trong data.js, ví dụ:
+  images: ["images/sites/don-ba-to-1.jpg", "images/sites/don-ba-to-2.jpg"]
+
+Ảnh phải là ảnh tự chụp hoặc ảnh tư liệu công khai, luôn ghi nguồn trong mục sources.

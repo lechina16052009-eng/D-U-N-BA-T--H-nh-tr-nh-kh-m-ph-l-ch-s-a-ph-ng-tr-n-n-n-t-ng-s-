@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản đồ số Khởi nghĩa Ba Tơ – Học lịch sử địa phương</title>
+<meta name="description" content="Website bản đồ số tương tác hỗ trợ học tập và tìm hiểu lịch sử địa phương Ba Tơ, Quảng Ngãi: di tích, dòng thời gian, trắc nghiệm, tìm vị trí, huy hiệu.">
+
+<!-- Phông chữ (cần Internet; nếu không có vẫn chạy bằng phông hệ thống) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<!-- Thư viện bản đồ Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<!-- Giao diện của nhóm -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     MÀN HÌNH CHÀO – nhập biệt danh
+     Ảnh nền: đặt file  images/bg.jpg  (xem README)
+     ============================================================ -->
+<div id="welcome" class="welcome">
+  <div class="welcome-card">
+    <div class="welcome-kicker">Lịch sử địa phương · Xã Ba Tơ</div>
+    <h1>Bản đồ số<br><span>Khởi nghĩa Ba Tơ</span></h1>
+    <p>Khám phá các điểm đến lịch sử, sự kiện của cuộc Khởi nghĩa Ba Tơ (11/3/1945) ngay trên bản đồ. Học tư liệu, làm trắc nghiệm, tìm vị trí sự kiện và sưu tập huy hiệu.</p>
+
+    <form id="nickForm" class="nick-form" autocomplete="off">
+      <label for="nickInput">Biệt danh của bạn</label>
+      <div class="nick-row">
+        <input id="nickInput" type="text" maxlength="20" placeholder="VD: Na Tiên" required>
+        <button type="submit" class="btn btn-primary">Bắt đầu khám phá →</button>
+      </div>
+      <small>Chỉ cần biệt danh, không cần đăng ký. Kết quả được lưu trên trình duyệt này.</small>
+    </form>
+
+    <div id="recentUsers" class="recent" hidden></div>
+
+  </div>
+  <div class="welcome-credit">Dự án học tập · Nguồn tư liệu được ghi rõ trong từng di tích</div>
+</div>
+
+<!-- ============================================================
+     GIAO DIỆN CHÍNH
+     ============================================================ -->
+<div id="app" class="app" hidden>
+
+ 
+ <header class="topbar">
+    <div class="brand">
+      <!-- Logo (tùy chọn): logo trường BA Tơ -->
+      <img src="https://cdn.upanhlaylink.com/i/1b8s0pDA.jpg" alt="" class="brand-logo" onerror="this.remove()">
+      <div>
+        <div class="brand-title">Bản đồ số Khởi nghĩa Ba Tơ</div>
+        <div class="brand-sub">Học lịch sử địa phương xã Ba Tơ</div>
+      </div>
+    </div>
+
+    <nav class="modes" id="modeNav" aria-label="Chế độ">
+      <button class="mode-btn is-active" data-mode="learn">📖 Học</button>
+      <button class="mode-btn" data-mode="quiz">✏️ Trắc nghiệm</button>
+      <button class="mode-btn" data-mode="find">📍 Tìm vị trí</button>
+      <button class="mode-btn" data-mode="stats">📊 Thống kê</button>
+      <button class="mode-btn" data-mode="board">🏆 Xếp hạng</button>
+      <!-- Sang trang game. Dùng class .mode-link (không phải .mode-btn) để main.js không coi đây là một chế độ -->
+      <a class="mode-link" href="game.html" title="Game đối kháng ôn tập nội dung di tích">🎮 Game</a>
+    </nav>
+
+    <button class="user-chip" id="userChip" title="Đổi người dùng">
+      <span class="chip-name" id="chipName">—</span>
+      <span class="chip-points"><b id="chipPoints">0</b> điểm</span>
+      <span class="chip-streak" id="chipStreak" title="Chuỗi ngày học liên tiếp">🔥 0</span>
+    </button>
+  </header>
+
+
+
+  <main class="layout">
+    <!-- Bản đồ -->
+    <section class="map-wrap">
+      <div id="map"></div>
+
+      <!-- Chú giải màu ghim -->
+      <div class="legend" id="legend"></div>
+
+      <!-- Thanh dòng thời gian -->
+      <div class="timeline" id="timeline">
+        <div class="timeline-head">
+          <div class="timeline-label" id="tlLabel">Tất cả địa điểm</div>
+          <div class="timeline-actions">
+            <button id="tlPrev" class="icon-btn" title="Mốc trước">‹</button>
+            <button id="tlPlay" class="icon-btn" title="Tự động chạy dòng thời gian">▶</button>
+            <button id="tlNext" class="icon-btn" title="Mốc sau">›</button>
+            <button id="tlAll" class="icon-btn text" title="Hiện tất cả địa điểm">Tất cả</button>
+          </div>
+        </div>
+        <input type="range" id="tlRange" min="0" max="0" value="0" aria-label="Dòng thời gian">
+        <div class="timeline-ticks" id="tlTicks"></div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel"></aside>
+  </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var thieu = [];
+  if (typeof SITE_DATA === 'undefined') thieu.push('<b>data.js</b> — tệp nội dung di tích');
+  if (typeof L === 'undefined')         thieu.push('<b>Leaflet</b> — thư viện bản đồ, tải từ Internet');
+  if (!getComputedStyle(document.documentElement).getPropertyValue('--red').trim())
+                                        thieu.push('<b>style.css</b> — tệp giao diện');
+  if (!thieu.length) return;
+
+  var box = document.createElement('div');
+  box.id = 'canhBaoThieuTep';
+  box.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:5000;' +
+    'width:min(560px,92vw);background:#8c1d1d;color:#fff;padding:16px 20px;border-radius:14px;' +
+    'font:14px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 12px 36px rgba(0,0,0,.4)';
+  box.innerHTML =
+    '<div style="font-weight:700;font-size:15px;margin-bottom:8px">⚠ Trang chưa chạy được vì thiếu:</div>' +
+    '• ' + thieu.join('<br>• ') +
+    '<div style="margin-top:12px;font-size:13px;opacity:.9">Cách sửa: giải nén hẳn thư mục ra ổ đĩa ' +
+    '(đừng mở tệp thẳng từ bên trong file .zip), mở <b>cả thư mục</b> bằng VS Code rồi chuột phải ' +
+    '<b>index.html → Open with Live Server</b>. Nếu thiếu Leaflet thì kiểm tra lại kết nối Internet.</div>';
+  document.body.appendChild(box);
+});
+</script>
+</body>
+</html>
