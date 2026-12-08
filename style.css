@@ -332,14 +332,46 @@ a { color: var(--red); }
    ĐIỆN THOẠI / MÀN HÌNH HẸP
    ============================================================ */
 @media (max-width: 900px) {
+  /* 1. Chống bị trượt ngang toàn trang */
+  body, .layout { overflow-x: hidden; }
+  
   .topbar { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
   .brand-sub { display: none; }
   .brand-title { font-size: 15px; }
-  .modes { order: 3; width: 100%; margin-left: 0; }
+  
+  /* 2. Sửa thanh Menu (Học, Trắc nghiệm...) để vuốt ngang được */
+  .modes { 
+    order: 3; 
+    width: 100%; 
+    margin-left: 0; 
+    display: flex;
+    overflow-x: auto; /* Cho phép vuốt ngang */
+    white-space: nowrap;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Ẩn thanh cuộn cho đẹp */
+  .modes::-webkit-scrollbar { display: none; }
+  
+  /* Không cho các nút menu bị bóp méo */
+  .mode-btn { flex-shrink: 0; }
+  
   .user-chip { margin-left: auto; }
   .layout { grid-template-columns: 1fr; grid-template-rows: 50vh 1fr; }
   .panel { border-left: 0; border-top: 1px solid var(--line); }
-  .timeline { left: 8px; width: calc(100% - 16px); bottom: 8px; padding: 10px 12px 6px; }
+  
+  /* 3. Sửa thanh Timeline không bị tràn */
+  .timeline { 
+    left: 8px; 
+    width: calc(100% - 16px); 
+    bottom: 8px; 
+    padding: 10px 12px 6px; 
+    box-sizing: border-box; /* Giúp padding không làm tràn viền */
+  }
+  
+  /* 4. Chữ các năm trên Timeline nhỏ lại để không đè nhau */
+  .tl-ticks span { font-size: 10px; }
+  
   .legend { display: none; }
   .welcome h1 { font-size: 34px; }
   .welcome-card { padding: 28px 22px; }
