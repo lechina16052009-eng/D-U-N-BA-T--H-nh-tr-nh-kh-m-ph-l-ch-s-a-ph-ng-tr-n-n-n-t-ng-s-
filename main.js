@@ -608,7 +608,7 @@
       '<div class="stat-grid">' +
         '<div class="stat"><div class="v">' + u.points + '</div><div class="l">Tổng điểm</div></div>' +
         '<div class="stat"><div class="v">' + (u.daily[todayKey()] || 0) + '</div><div class="l">Điểm hôm nay</div></div>' +
-        '<div class="stat"><div class="v">' + u.viewed.length + '/' + SITE_DATA.sites.length + '</div><div class="l">Di tích đã xem</div></div>' +
+        '<div class="stat"><div class="v">' + u.viewed.length + '/' + SITE_DATA.sites.length + '</div><div class="l">Địa điểm đã xem</div></div>' +
         '<div class="stat"><div class="v">🔥 ' + u.streak.count + '</div><div class="l">Chuỗi ngày học liên tiếp</div></div>' +
         '<div class="stat"><div class="v">' + pct + '%</div><div class="l">Trắc nghiệm đúng (' + u.quiz.correct + '/' + u.quiz.total + ')</div></div>' +
         '<div class="stat"><div class="v">' + findPct + '%</div><div class="l">Tìm vị trí đúng (' + u.find.correct + '/' + u.find.total + ')</div></div>' +
