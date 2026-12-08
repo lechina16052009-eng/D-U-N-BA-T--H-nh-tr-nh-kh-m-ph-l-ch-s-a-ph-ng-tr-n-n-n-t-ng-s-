@@ -329,52 +329,89 @@ a { color: var(--red); }
 @keyframes toastOut { to { transform: translateX(30px); opacity: 0; } }
 
 /* ============================================================
-   ĐIỆN THOẠI / MÀN HÌNH HẸP
+   ĐIỆN THOẠI / MÀN HÌNH HẸP (ĐÃ FIX CHUẨN)
    ============================================================ */
 @media (max-width: 900px) {
-  /* 1. Chống bị trượt ngang toàn trang */
-  body, .layout { overflow-x: hidden; }
+  body, .app { overflow-x: hidden; }
   
-  .topbar { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  /* 1. Sửa Header: Đưa Logo + Tên lên trên, Tên người dùng xuống dưới, Menu vuốt ngang */
+  .topbar { 
+    flex-wrap: wrap; 
+    padding: 10px; 
+    gap: 10px; 
+    justify-content: center;
+  }
+  .brand { width: 100%; justify-content: center; }
+  .brand-logo { width: 32px; height: 32px; }
+  .brand-title { font-size: 16px; }
   .brand-sub { display: none; }
-  .brand-title { font-size: 15px; }
   
-  /* 2. Sửa thanh Menu (Học, Trắc nghiệm...) để vuốt ngang được */
+  .user-chip { margin: 0 auto; order: 2; }
+  
   .modes { 
     order: 3; 
     width: 100%; 
     margin-left: 0; 
     display: flex;
-    overflow-x: auto; /* Cho phép vuốt ngang */
-    white-space: nowrap;
-    padding-bottom: 5px;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px;
+    border-radius: 8px;
   }
-  /* Ẩn thanh cuộn cho đẹp */
   .modes::-webkit-scrollbar { display: none; }
+  .mode-btn, .mode-link { flex-shrink: 0; font-size: 13px; }
   
-  /* Không cho các nút menu bị bóp méo */
-  .mode-btn { flex-shrink: 0; }
-  
-  .user-chip { margin-left: auto; }
-  .layout { grid-template-columns: 1fr; grid-template-rows: 50vh 1fr; }
-  .panel { border-left: 0; border-top: 1px solid var(--line); }
-  
-  /* 3. Sửa thanh Timeline không bị tràn */
+  /* 2. Sửa Layout: Bản đồ 45%, Bảng nội dung 55% */
+  .layout { 
+    grid-template-columns: 1fr; 
+    grid-template-rows: 45vh 55vh; 
+  }
+  .panel { 
+    border-left: 0; 
+    border-top: 2px solid var(--red); 
+    padding: 12px; 
+  }
+  .panel-inner { padding: 0; }
+
+  /* 3. Sửa thanh Dòng thời gian (Timeline) không bị tràn */
   .timeline { 
-    left: 8px; 
-    width: calc(100% - 16px); 
-    bottom: 8px; 
-    padding: 10px 12px 6px; 
-    box-sizing: border-box; /* Giúp padding không làm tràn viền */
+    left: 0; 
+    right: 0;
+    bottom: 0; 
+    width: 100%; 
+    max-width: 100%;
+    border-radius: 16px 16px 0 0; 
+    padding: 12px; 
+    box-sizing: border-box;
+  }
+  .timeline-head { 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 8px; 
+  }
+  /* Fix lỗi chữ bị cắt đuôi ở dòng Mốc 11/11 */
+  .timeline-label { font-size: 14px; }
+  .timeline-label small { white-space: normal; font-size: 12px; }
+  
+  .timeline-actions { 
+    width: 100%; 
+    justify-content: space-between; 
+  }
+  .timeline-ticks span { 
+    font-size: 9px; 
+    transform: translateX(-50%); /* Căn giữa năm */
   }
   
-  /* 4. Chữ các năm trên Timeline nhỏ lại để không đè nhau */
-  .tl-ticks span { font-size: 10px; }
-  
+  /* 4. Ẩn bớt các thứ thừa */
   .legend { display: none; }
-  .welcome h1 { font-size: 34px; }
-  .welcome-card { padding: 28px 22px; }
+  
+  /* 5. Video và Ảnh tự động thu gọn */
+  .gallery img { height: 200px; }
+  iframe { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; }
+  
+  /* 6. Màn hình chào */
+  .welcome h1 { font-size: 30px; }
+  .welcome-card { padding: 20px; }
   .toasts { right: 10px; left: 10px; top: auto; bottom: 16px; }
   .toast { max-width: none; }
 }
