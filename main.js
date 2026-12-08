@@ -639,11 +639,11 @@
       '<div class="tabs">' +
         '<button class="tab ' + (tab === 'today' ? 'is-active' : '') + '" data-tab="today">Hôm nay</button>' +
         '<button class="tab ' + (tab === 'all' ? 'is-active' : '') + '" data-tab="all">Tổng điểm</button>' +
-        (online ? '<button class="tab ' + (tab === 'online' ? 'is-active' : '') + '" data-tab="online">Toàn trường</button>' : '') +
+        (online ? '<button class="tab ' + (tab === 'online' ? 'is-active' : '') + '" data-tab="online">Tất cả</button>' : '') +
       '</div>' +
       '<div class="board" id="boardList">Đang tải…</div>' +
       '<p class="note">' + (online
-        ? 'Bảng "Toàn trường" lấy từ cơ sở dữ liệu online (Supabase), gồm người chơi trên mọi thiết bị.'
+        ? 'Bảng "Tất cả" lấy từ cơ sở dữ liệu online (Supabase), gồm người chơi trên mọi thiết bị.'
         : 'Bảng này chỉ gồm những người đã chơi trên trình duyệt này. Muốn xếp hạng nhiều người trên nhiều máy, xem README mục 6 để nối Supabase.') + '</p>');
     $$('.tab').forEach(b => b.onclick = () => renderBoard(b.dataset.tab));
 
@@ -739,7 +739,7 @@
     $$('.chip-btn', box).forEach(b => b.onclick = () => login(b.textContent));
   }
 
-  /* Kiểm tra dữ liệu trong data.js – lỗi hiện ở Console (F12) */
+  
   function validateData() {
     const ids = new Set(), coordsSeen = {};
     SITE_DATA.sites.forEach(s => {
