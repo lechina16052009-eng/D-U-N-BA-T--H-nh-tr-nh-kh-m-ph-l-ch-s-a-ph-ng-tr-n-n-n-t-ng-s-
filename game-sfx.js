@@ -1,36 +1,18 @@
 /* ============================================================================
    game-sfx.js  –  HIỆU ỨNG ÂM THANH CHO "ĐẠI CHIẾN LỊCH SỬ BA TƠ"
-   ----------------------------------------------------------------------------
-   Phát các tệp tiếng ngắn trong thư mục audio/sfx/. Nếu thiếu tệp, game tự
-   quay về dùng tiếng tổng hợp cũ nên không bao giờ bị câm.
-
-   DANH SÁCH TỆP (audio/sfx/)
-     click.mp3    – bấm nút (mõ gỗ)
-     correct.mp3  – TRẢ LỜI ĐÚNG (đàn tranh rải 3 nốt đi lên + chuông)
-     wrong.mp3    – TRẢ LỜI SAI / hết giờ (trống trầm + chiêng bịt)
-     hit.mp3      – đánh trúng
-     bighit.mp3   – đòn nặng từ 30 sát thương
-     heal.mp3     – hồi máu, thêm giờ
-     block.mp3    – lá chắn đỡ đòn
-     ult.mp3      – tung chiêu cuối (chiêng lớn)
-     win.mp3      – thắng trận
-     lose.mp3     – thua trận
-     ach.mp3      – mở khóa huy hiệu
-
-   Muốn thay tiếng nào thì chép đè tệp mp3 cùng tên, không phải sửa code.
    ========================================================================== */
 (function (global) {
 'use strict';
 
 var CFG = {
   dir: 'audio/sfx/',
-  gain: 0.22,      /* âm lượng hiệu ứng, 0 → 1. To quá thì giảm, nhỏ quá thì tăng */
-  pool: 3          /* mỗi tiếng giữ 3 bản để kêu chồng nhau được */
+  gain: 0.22,      
+  pool: 3          
 };
 
 var NAMES = ['click','correct','wrong','hit','bighit','heal','block','ult','win','lose','ach'];
 
-var bank = null;   /* { ten: { list:[Audio], i:0, bad:false } } */
+var bank = null;  
 var muted = false;
 
 function build() {
@@ -59,7 +41,7 @@ function make(name) {
 
 var GameSfx = {
 
-  /* nạp sẵn để lần bấm đầu tiên không bị trễ */
+  
   preload: function () { build(); },
 
   setMuted: function (b) { muted = !!b; },
@@ -71,9 +53,8 @@ var GameSfx = {
     for (var k in bank) for (var i = 0; i < bank[k].list.length; i++) bank[k].list[i].volume = CFG.gain;
   },
 
-  /* trả về true nếu đã phát được tệp; false để game dùng tiếng tổng hợp thay thế */
   play: function (name) {
-    if (muted) return true;              /* đang tắt tiếng: coi như xong */
+    if (muted) return true;            
     build();
     var s = bank[name];
     if (!s || s.bad) return false;
