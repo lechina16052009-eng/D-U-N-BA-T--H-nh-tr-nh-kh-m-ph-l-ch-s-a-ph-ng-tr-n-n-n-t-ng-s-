@@ -643,8 +643,8 @@
       '</div>' +
       '<div class="board" id="boardList">Đang tải…</div>' +
       '<p class="note">' + (online
-        ? 'Bảng "Tất cả" lấy từ cơ sở dữ liệu online (Supabase), gồm người chơi trên mọi thiết bị.'
-        : 'Bảng này chỉ gồm những người đã chơi trên trình duyệt này. Muốn xếp hạng nhiều người trên nhiều máy, xem README mục 6 để nối Supabase.') + '</p>');
+        ? 'Bảng "Tất cả" lấy từ cơ sở dữ liệu online, gồm người chơi trên mọi thiết bị.'
+        : 'Bảng này chỉ gồm những người đã chơi trên trình duyệt này.') + '</p>');
     $$('.tab').forEach(b => b.onclick = () => renderBoard(b.dataset.tab));
 
     if (tab === 'online') {
