@@ -771,6 +771,49 @@
     $('#userChip').onclick = showWelcome;
     $$('.mode-btn').forEach(b => b.onclick = () => setMode(b.dataset.mode));
     window.addEventListener('resize', () => state.map && state.map.invalidateSize());
+    initPresent();
+  }
+
+  /* ============================================================
+     14. CHẾ ĐỘ TRÌNH CHIẾU (TOÀN MÀN HÌNH) – để chiếu lên tivi/máy chiếu
+     ============================================================ */
+  function initPresent() {
+    const btn = $('#presentBtn');
+    const root = document.documentElement;
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+
+    function apply(on) {
+      document.body.classList.toggle('is-present', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('.present-ico', btn).textContent = on ? '✕' : '⛶';
+      $('.present-txt', btn).textContent = on ? 'Thoát trình chiếu' : 'Trình chiếu';
+      setTimeout(() => state.map && state.map.invalidateSize(), 250);
+    }
+
+    function toggle() {
+      const on = !document.body.classList.contains('is-present');
+      apply(on);
+      // Toàn màn hình thật (máy tính, Android). iPhone không hỗ trợ nên chỉ đổi giao diện.
+      try {
+        if (on && canFs && !fsEl()) {
+          const r = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+          if (r && r.catch) r.catch(() => {});
+        } else if (!on && fsEl()) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        }
+      } catch (e) { /* trình duyệt không cho phép – vẫn giữ giao diện trình chiếu */ }
+    }
+
+    btn.onclick = toggle;
+    // Bấm Esc thoát toàn màn hình thì cũng thoát giao diện trình chiếu
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev =>
+      document.addEventListener(ev, () => { if (!fsEl() && document.body.classList.contains('is-present')) apply(false); }));
+    document.addEventListener('keydown', e => {
+      if ($('#app').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); toggle(); }
+      else if (e.key === 'Escape' && document.body.classList.contains('is-present') && !fsEl()) apply(false);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', init);
