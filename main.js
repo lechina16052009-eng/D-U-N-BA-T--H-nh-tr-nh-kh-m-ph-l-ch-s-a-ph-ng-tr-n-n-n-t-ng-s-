@@ -91,7 +91,11 @@
 
     narrator.src = src;
     narrator.onended = finish;
-    narrator.onerror = () => { toast('Chưa có file ' + src, 'warn'); setTimeout(finish, 600); };
+    narrator.onerror = () => {
+      toast(navigator.onLine ? 'Chưa có file ' + src
+        : 'Thuyết minh này chưa kịp tải về máy. Khi có mạng, vào 📊 Thống kê → "Tải thuyết minh".', 'warn');
+      setTimeout(finish, navigator.onLine ? 600 : 3000);
+    };
 
     narrator.play().catch(() => {          
       toast('Không phát được ' + src, 'warn');

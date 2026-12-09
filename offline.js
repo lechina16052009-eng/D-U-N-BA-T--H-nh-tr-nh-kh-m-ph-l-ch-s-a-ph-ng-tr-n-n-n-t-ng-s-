@@ -2,7 +2,7 @@
    offline.js – BẬT CHẾ ĐỘ DÙNG KHI MẤT MẠNG
    • Cài service worker (sw.js).
    • Tự lưu ảnh các địa điểm (đọc từ data.js) để xem khi offline.
-   • Cho phép tải thuyết minh (mp3) về máy bằng một nút bấm.
+   • Tự lưu thuyết minh (mp3) ở nền; có thêm nút tải lại nếu thiếu.
    • Báo cho người dùng khi mất mạng / có mạng lại.
    Chỉ chạy khi mở web qua http(s) (Live Server, GitHub Pages…),
    không chạy khi mở thẳng tệp index.html (file://).
@@ -52,9 +52,12 @@
       .then(() => navigator.serviceWorker.ready)
       .then(reg => reg.active);
     ready.then(() => {
-      // Lưu ảnh địa điểm ở nền (khoảng vài MB, một lần)
-      const imgs = imageUrls();
-      if (imgs.length && navigator.onLine) ask({ type: 'cache-urls', urls: imgs.map(abs) });
+      if (!navigator.onLine) return;
+      // Lưu ảnh địa điểm ở nền (khoảng vài MB, một lần), xong thì lưu tiếp thuyết minh
+      // (~46 MB, chỉ tải tệp còn thiếu). Bỏ qua thuyết minh nếu máy bật "Tiết kiệm dữ liệu".
+      const saveData = navigator.connection && navigator.connection.saveData;
+      ask({ type: 'cache-urls', urls: imageUrls().map(abs) })
+        .then(() => { if (!saveData && navigator.onLine) return ask({ type: 'cache-urls', urls: audioUrls().map(abs) }); });
     }).catch(err => console.warn('[Offline] Không cài được service worker:', err));
   }
 
