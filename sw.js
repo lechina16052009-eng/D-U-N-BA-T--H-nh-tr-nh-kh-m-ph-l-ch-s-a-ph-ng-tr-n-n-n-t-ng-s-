@@ -6,9 +6,9 @@
    mạng, web vẫn mở được: học, trắc nghiệm, tìm vị trí, chơi game.
 
    Cách lưu từng loại tệp:
-   • Mã nguồn (html, js, css, data.js): lấy ngay từ bộ nhớ cho nhanh,
-     đồng thời tải bản mới ở nền → sửa code xong chỉ cần tải lại trang
-     2 lần là thấy bản mới, KHÔNG cần đổi số phiên bản.
+   • Mã nguồn (html, js, css, data.js): có mạng thì luôn lấy bản mới nhất
+     (chờ tối đa 4 giây), mất mạng hoặc mạng quá chậm thì lấy bản đã lưu.
+     → Sửa code xong, đẩy lên là người dùng thấy ngay, KHÔNG cần đổi số phiên bản.
    • Ảnh, phông chữ, âm thanh: lấy từ bộ nhớ, chưa có thì tải và lưu.
    • Ô bản đồ (tile): ô nào đã xem khi có mạng thì được lưu lại
      (tối đa MAX_TILES ô); ô chưa từng xem thì hiện ô xám báo offline.
@@ -16,9 +16,9 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CORE  = 'batomap-core-'  + VERSION;   // mã nguồn + thư viện
-const MEDIA = 'batomap-media-' + VERSION;   // ảnh, âm thanh
+const MEDIA = 'batomap-media-v1';          // ảnh, âm thanh (giữ nguyên tên để khỏi tải lại)
 const TILES = 'batomap-tiles';              // ô bản đồ (giữ qua các phiên bản)
 const MAX_TILES = 3000;                     // ~ 40–80 MB tùy loại bản đồ
 
@@ -43,7 +43,8 @@ const TILE_HOSTS = ['tile.openstreetmap.org', 'server.arcgisonline.com'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const core = await caches.open(CORE);
-    await core.addAll(CORE_FILES);
+    // cache: 'reload' → bỏ qua bộ nhớ tạm của trình duyệt, luôn lấy bản mới nhất
+    await core.addAll(CORE_FILES.map(u => new Request(u, { cache: 'reload' })));
     // Phông chữ: đọc fonts.css để biết tên các tệp .woff2
     try {
       const css = await (await core.match('vendor/fonts/fonts.css')).text();
@@ -79,20 +80,24 @@ self.addEventListener('fetch', event => {
 
   if (/\.(mp3|m4a|ogg|wav)$/i.test(url.pathname)) { event.respondWith(audio(req, event)); return; }
   if (/\.(jpe?g|png|gif|webp|svg|woff2?)$/i.test(url.pathname)) { event.respondWith(cacheFirst(req, MEDIA, event)); return; }
-  event.respondWith(staleWhileRevalidate(req, event));
+  event.respondWith(networkFirst(req));
 });
 
-/* Mã nguồn: trả bản đã lưu ngay, cập nhật bản mới ở nền */
-async function staleWhileRevalidate(req, event) {
+/* Mã nguồn: có mạng lấy bản mới (tối đa 4 giây), không thì lấy bản đã lưu */
+async function networkFirst(req) {
   const cache = await caches.open(CORE);
-  const cached = await cache.match(req, { ignoreSearch: true });
-  const fresh = fetch(req).then(res => {
-    if (res.ok) cache.put(req, res.clone());
+  const fresh = fetch(req, { cache: 'no-cache' }).then(async res => {
+    if (res.ok) await cache.put(req, res.clone());
     return res;
-  }).catch(() => null);
-  if (cached) { event.waitUntil(fresh); return cached; }
-  const res = await fresh;
-  if (res) return res;
+  });
+  const timeout = new Promise(r => setTimeout(() => r(null), 4000));
+  try {
+    const res = await Promise.race([fresh, timeout]);
+    if (res) return res;
+  } catch (e) { /* mất mạng */ }
+  const cached = await cache.match(req, { ignoreSearch: true });
+  if (cached) return cached;
+  try { return await fresh; } catch (e) { /* vẫn mất mạng */ }
   if (req.mode === 'navigate') return (await cache.match('index.html')) || offlineText();
   return offlineText();
 }

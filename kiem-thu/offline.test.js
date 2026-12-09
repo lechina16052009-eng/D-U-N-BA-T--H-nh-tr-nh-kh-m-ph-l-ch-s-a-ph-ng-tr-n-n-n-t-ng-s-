@@ -41,13 +41,13 @@ const check = (name, ok, extra) => { results.push({ name, ok, extra }); console.
   const onlineTiles = await page.$$eval('.leaflet-tile-loaded', a => a.length);
   await page.waitForFunction(async () => { const c = await caches.open('batomap-media-v1'); return (await c.keys()).filter(k => k.url.includes('images/sites')).length >= 30; }, null, { timeout: 30000 });
   check('Có mạng lần đầu: cài service worker, tự lưu 30 ảnh địa điểm', true, 'ô bản đồ đã hiện: ' + onlineTiles);
-  await page.click('[data-mode=stats]');
-  await page.waitForSelector('#offAudioBtn:not([hidden])', { timeout: 10000 });
-  await page.screenshot({ path: OUT + '/' + tag + '-online-stats.png' });
+  // Không bấm nút nào: thuyết minh phải tự được lưu ở nền
   const t0 = Date.now();
-  await page.click('#offAudioBtn');
-  await page.waitForFunction(() => /Thuyết minh: <b>11\/11/.test((document.getElementById('offStatus') || {}).innerHTML || ''), null, { timeout: 60000 });
-  check('Nút "Tải thuyết minh" lưu đủ 11/11 tệp', true, ((Date.now() - t0) / 1000).toFixed(1) + ' giây (máy chủ nội bộ)');
+  await page.waitForFunction(async () => { const c = await caches.open('batomap-media-v1'); return (await c.keys()).filter(k => /audio\/[^/]+\.mp3$/.test(k.url) && !/nhac-nen/.test(k.url)).length >= 11; }, null, { timeout: 60000 });
+  check('Thuyết minh 11/11 tệp tự lưu ở nền, không cần bấm nút', true, ((Date.now() - t0) / 1000).toFixed(1) + ' giây (máy chủ nội bộ)');
+  await page.click('[data-mode=stats]');
+  await page.waitForFunction(() => /Thuyết minh: <b>11\/11/.test((document.getElementById('offStatus') || {}).innerHTML || ''), null, { timeout: 10000 });
+  await page.screenshot({ path: OUT + '/' + tag + '-online-stats.png' });
   check('Không gọi máy chủ ngoài nào (trừ ô bản đồ, Supabase)', [...ext].filter(h => !/supabase/.test(h)).length === 0, [...ext].join(', ') || 'không có');
 
   // ---- Lần 2: MẤT mạng ----
@@ -94,6 +94,14 @@ const check = (name, ok, extra) => { results.push({ name, ok, extra }); console.
     return await new Promise(r => { a.onseeked = () => r('tua tới giây ' + a.currentTime.toFixed(0)); a.onerror = () => r('lỗi'); setTimeout(() => r('hết giờ'), 8000); });
   });
   check('Mất mạng: tua thuyết minh tới 80% bài', seek.startsWith('tua'), seek);
+  // Bấm ▶ dòng thời gian như người dùng thật → thuyết minh phải chạy, không hiện cảnh báo
+  await page.click('[data-mode=learn]'); await page.waitForTimeout(300);
+  await page.evaluate(() => { window.__media = []; const p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__media.push(this); return p.call(this); }; });
+  await page.click('#tlPlay');
+  await page.waitForTimeout(3000);
+  const tl = await page.evaluate(() => { const a = window.__media[window.__media.length - 1]; return { src: a && a.src.split('/').pop(), t: a ? a.currentTime : 0, err: a && a.error ? a.error.code : null, warn: [...document.querySelectorAll('.toast.warn')].map(e => e.textContent).join(' ') }; });
+  check('Mất mạng: bấm ▶ dòng thời gian, thuyết minh tự phát', tl.t > 1 && !tl.err && !/thuyết minh|Chưa có file|Không phát/.test(tl.warn), tl.src + ' đã phát ' + tl.t.toFixed(1) + ' giây' + (tl.warn ? ', cảnh báo: ' + tl.warn : ''));
+  await page.click('#tlPlay').catch(() => {});
   await page.click('[data-mode=quiz]'); await page.waitForTimeout(500);
   await page.click('#quizStart'); await page.waitForTimeout(600);
   const qb = await page.$$('#panel button');

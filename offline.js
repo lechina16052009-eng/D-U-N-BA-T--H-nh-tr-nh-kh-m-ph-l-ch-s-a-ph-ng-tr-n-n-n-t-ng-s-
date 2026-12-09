@@ -45,9 +45,12 @@
       .then(() => navigator.serviceWorker.ready)
       .then(reg => reg.active);
     ready.then(() => {
-      // Lưu ảnh địa điểm ở nền (khoảng vài MB, một lần)
-      const imgs = imageUrls();
-      if (imgs.length && navigator.onLine) ask({ type: 'cache-urls', urls: imgs.map(abs) });
+      if (!navigator.onLine) return;
+      // Lưu ảnh địa điểm ở nền (khoảng vài MB, một lần), xong thì lưu tiếp thuyết minh
+      // (~46 MB, chỉ tải tệp còn thiếu). Bỏ qua thuyết minh nếu máy bật "Tiết kiệm dữ liệu".
+      const saveData = navigator.connection && navigator.connection.saveData;
+      ask({ type: 'cache-urls', urls: imageUrls().map(abs) })
+        .then(() => { if (!saveData && navigator.onLine) return ask({ type: 'cache-urls', urls: audioUrls().map(abs) }); });
     }).catch(err => console.warn('[Offline] Không cài được service worker:', err));
   }
 
@@ -85,11 +88,11 @@
         (a.have === a.total ? '✅' : '🔈') + ' Thuyết minh: <b>' + a.have + '/' + a.total + '</b><br>' +
         '🗺️ Ô bản đồ đã lưu: <b>' + i.tiles + '</b> (vùng nào đã xem khi có mạng thì xem lại được khi mất mạng)';
       const btn = document.getElementById('offAudioBtn');
-      if (a.have < a.total) {
-        btn.hidden = false;
-        btn.textContent = '⬇ Tải thuyết minh để nghe khi mất mạng (~46 MB)';
-        btn.onclick = () => downloadAudio(btn);
-      } else btn.hidden = true;
+      btn.hidden = false;
+      btn.textContent = a.have < a.total
+        ? '⬇ Tải thuyết minh để nghe khi mất mạng (~46 MB)'
+        : '✓ Đã tải đủ thuyết minh — bấm để kiểm tra lại';
+      btn.onclick = () => downloadAudio(btn);
     });
   }
 
