@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
 <title>Đại chiến lịch sử Ba Tơ – Game học lịch sử địa phương</title>
-<meta name="description" content="Game đối kháng theo lượt giúp học nội dung di tích Khởi nghĩa Ba Tơ: câu hỏi 4 đáp án, đúng–sai, chọn nhiều đáp án và xếp thứ tự thời gian."/>
+<meta name="description" content="Game đối kháng theo lượt giúp học nội dung cuộc Khởi nghĩa Ba Tơ: câu hỏi 4 đáp án, đúng–sai, chọn nhiều đáp án và xếp thứ tự thời gian."/>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -608,7 +608,7 @@ a{color:inherit;text-decoration:none;}
     <div id="menuScreen" class="screen center paper-bg">
       <div class="menu-box">
         <div class="game-title">Đại chiến<br><span>lịch sử Ba Tơ</span></div>
-        <div class="game-sub">Học di tích · đối kháng theo lượt</div>
+        <div class="game-sub">Học lịch sử địa phương · đối kháng theo lượt</div>
         <div class="ornament"></div>
 
         <div class="menu-stats">
@@ -652,7 +652,7 @@ a{color:inherit;text-decoration:none;}
           <span class="icon">📚</span>
           <div>
             <span>Thư viện ôn tập</span>
-            <span class="desc">Toàn bộ di tích, câu hỏi &amp; đáp án để học trước khi đấu</span>
+            <span class="desc">Toàn bộ địa chỉ đỏ ở xã Ba Tơ, câu hỏi &amp; đáp án để học trước khi đấu</span>
           </div>
         </button>
         <button class="menu-btn" data-go="achv">
@@ -905,7 +905,7 @@ if(typeof SITE_DATA === 'undefined'){
   document.body.innerHTML =
     '<div style="padding:40px;font-family:sans-serif;max-width:620px;margin:auto;line-height:1.7">' +
     '<h2 style="font-family:Lora,serif;color:#8c1d1d">Không tìm thấy data.js</h2>' +
-    '<p>Game lấy toàn bộ di tích và câu hỏi từ tệp <b>data.js</b> của trang bản đồ. ' +
+    '<p>Game lấy toàn bộ địa chỉ đỏ và câu hỏi từ tệp <b>data.js</b> của trang bản đồ. ' +
     'Hãy đặt <b>game.html</b>, <b>game-data.js</b> cùng thư mục với <b>data.js</b> rồi mở lại.</p>' +
     '<p><a href="index.html" style="color:#8c1d1d">← Về bản đồ số</a></p></div>';
   return;
@@ -1372,7 +1372,7 @@ function renderMenu(){
   $('campTag').textContent = done ? 'HOÀN THÀNH' : ('CHẶNG ' + clamp(SAVE.campaign,1,CAMPAIGN.length));
   $('survTag').textContent = 'KL ' + SAVE.survBest;
   $('dataNote').innerHTML =
-    'Ngân hàng hiện có <b>' + BANK.length + ' câu hỏi</b> về <b>' + SITES.length + ' di tích</b>: ' +
+    'Ngân hàng hiện có <b>' + BANK.length + ' câu hỏi</b> về <b>' + SITES.length + ' địa điểm</b>: ' +
     countKind('mcq') + ' câu 4 đáp án (từ data.js) · ' + countKind('tf') + ' câu đúng–sai · ' +
     countKind('multi') + ' câu chọn nhiều · ' + countKind('order') + ' câu xếp thứ tự.';
   renderBarPts();
@@ -2505,7 +2505,7 @@ function endSurvival(quit){
    21. THƯ VIỆN ÔN TẬP
    ===================================================================== */
 const LIB_TABS = [
-  { k:'sites', label:'📍 Di tích & câu hỏi' },
+  { k:'sites', label:'📍 Địa điểm & câu hỏi' },
   { k:'tf',    label:'⚖️ Đúng – Sai' },
   { k:'multi', label:'☑️ Chọn nhiều' },
   { k:'order', label:'🔢 Xếp thứ tự' },
@@ -2566,7 +2566,7 @@ function renderLib(){
           (s.date ? '<div class="sd">' + esc(s.date) + '</div>' : '') + '</div>' +
         (s.blurb ? '<div class="sb">' + esc(s.blurb) + '</div>' : '') +
         (qs.length ? '<div class="sq">' + qs.map(qaHtml).join('') + '</div>'
-                   : '<div class="sq"><p class="note">Chưa có câu hỏi cho di tích này.</p></div>') +
+                   : '<div class="sq"><p class="note">Chưa có câu hỏi cho địa điểm này.</p></div>') +
       '</div>';
     }).join('');
 }
@@ -2697,7 +2697,7 @@ if(SKIPPED.dup || SKIPPED.bad){
   console.warn('[Ba Tơ] Đã bỏ qua ' + SKIPPED.dup + ' câu hỏi trùng nội dung và ' +
     SKIPPED.bad + ' câu hỏi thiếu dữ liệu. Nên kiểm tra lại data.js.');
 }
-console.log('[Game Ba Tơ] ' + BANK.length + ' câu hỏi · ' + SITES.length + ' di tích · ' +
+console.log('[Game Ba Tơ] ' + BANK.length + ' câu hỏi · ' + SITES.length + ' địa điểm · ' +
   'kiểu: ' + Object.keys(KINDS).map(k=>KINDS[k].label + ' ' + countKind(k)).join(' · '));
 })();
 </script>
