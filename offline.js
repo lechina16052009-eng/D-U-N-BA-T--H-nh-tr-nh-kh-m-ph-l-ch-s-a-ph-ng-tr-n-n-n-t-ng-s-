@@ -1,11 +1,5 @@
 /* ============================================================
    offline.js – BẬT CHẾ ĐỘ DÙNG KHI MẤT MẠNG
-   • Cài service worker (sw.js).
-   • Tự lưu ảnh các địa điểm (đọc từ data.js) để xem khi offline.
-   • Cho phép tải thuyết minh (mp3) về máy bằng một nút bấm.
-   • Báo cho người dùng khi mất mạng / có mạng lại.
-   Chỉ chạy khi mở web qua http(s) (Live Server, GitHub Pages…),
-   không chạy khi mở thẳng tệp index.html (file://).
    ============================================================ */
 (function () {
   'use strict';
@@ -24,7 +18,6 @@
   }
   function abs(u) { return new URL(u, location.href).href; }
 
-  // Gửi lệnh cho service worker, nhận tiến độ qua MessageChannel
   function ask(msg, onMsg) {
     return ready.then(sw => new Promise(resolve => {
       const ch = new MessageChannel();
