@@ -2,13 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"/>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8c1d1d">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
 <title>Đại chiến lịch sử Ba Tơ – Game học lịch sử địa phương</title>
 <meta name="description" content="Game đối kháng theo lượt giúp học nội dung cuộc Khởi nghĩa Ba Tơ: câu hỏi 4 đáp án, đúng–sai, chọn nhiều đáp án và xếp thứ tự thời gian."/>
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 
 <style>
 /* ============================================================
@@ -2701,5 +2702,6 @@ console.log('[Game Ba Tơ] ' + BANK.length + ' câu hỏi · ' + SITES.length + 
   'kiểu: ' + Object.keys(KINDS).map(k=>KINDS[k].label + ' ' + countKind(k)).join(' · '));
 })();
 </script>
+<script src="offline.js"></script>
 </body>
 </html>

@@ -431,3 +431,7 @@ body.is-present .toasts { zoom: 1.2; }
   .layout { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); }
   .panel { border-top: 0; border-left: 3px solid var(--red); }
 }
+
+/* ---------- Dùng khi mất mạng (offline.js) ---------- */
+.panel-inner h3 { font-size: 15px; margin: 0 0 6px; }
+#offStatus { line-height: 1.8; font-size: 13px; color: var(--ink); }
