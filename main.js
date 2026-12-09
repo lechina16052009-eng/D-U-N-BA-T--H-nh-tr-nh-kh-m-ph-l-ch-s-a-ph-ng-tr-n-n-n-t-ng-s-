@@ -1,5 +1,5 @@
 /* ============================================================
-   app.js – LOGIC CỦA WEBSITE
+   main.js – LOGIC CỦA WEBSITE
    ============================================================ */
 (function () {
   'use strict';
@@ -58,7 +58,9 @@
     const el = document.createElement('div');
     el.className = 'toast ' + (type || '');
     el.textContent = msg;
-    $('#toasts').appendChild(el);
+    const box = $('#toasts');
+    while (box.children.length >= 3) box.removeChild(box.firstChild);   // tránh che kín màn hình điện thoại
+    box.appendChild(el);
     setTimeout(() => el.remove(), 3100);
   }
   function panel(html) {
@@ -287,6 +289,22 @@
       t.style.transform = i === 0 ? 'none' : (i === n - 1 ? 'translateX(-100%)' : 'translateX(-50%)');
       el.appendChild(t);
     });
+    hideOverlappingTicks();
+  }
+
+  // Màn hình hẹp: các năm gần nhau (1944/1945, 2010/2026…) đè lên nhau → ẩn bớt nhãn bị đè, luôn giữ năm đầu và năm cuối
+  function hideOverlappingTicks() {
+    const spans = $$('#tlTicks span');
+    spans.forEach(t => { t.style.visibility = ''; });
+    const n = spans.length;
+    if (n < 2 || !spans[0].getBoundingClientRect().width) return;
+    const lastLeft = spans[n - 1].getBoundingClientRect().left;
+    let prevRight = spans[0].getBoundingClientRect().right;
+    for (let i = 1; i < n - 1; i++) {
+      const r = spans[i].getBoundingClientRect();
+      if (r.left < prevRight + 6 || r.right + 6 > lastLeft) spans[i].style.visibility = 'hidden';
+      else prevRight = r.right;
+    }
   }
 
   function setTimelineIndex(i, fly) {
@@ -657,7 +675,7 @@
       remoteTop(20)
         .then(rows => drawBoard(rows.map(r => ({ name: r.nickname, pts: r.points }))))
         .catch(() => { $('#boardList').innerHTML = '<p class="note">' + (navigator.onLine
-          ? 'Không tải được bảng xếp hạng online. Kiểm tra lại cấu hình Supabase.'
+          ? 'Chưa tải được bảng xếp hạng online, hãy thử lại sau ít phút. Bảng "Hôm nay" và "Tổng điểm" vẫn dùng được.'
           : 'Đang mất mạng nên chưa xem được bảng "Tất cả". Bảng "Hôm nay" và "Tổng điểm" vẫn dùng được; điểm của bạn sẽ tự gửi lên khi có mạng lại.') + '</p>'; });
       return;
     }
@@ -712,7 +730,9 @@
     name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
     if (name.length < 2) { toast('Biệt danh cần ít nhất 2 ký tự', 'warn'); return; }
 
-    state.user = db.users[name] || newUser(name);
+    if (name === '__proto__') { toast('Biệt danh này không dùng được, hãy chọn tên khác', 'warn'); return; }
+    // hasOwnProperty: tránh biệt danh như "constructor", "toString" lấy nhầm hàm có sẵn của JavaScript
+    state.user = Object.prototype.hasOwnProperty.call(db.users, name) ? db.users[name] : newUser(name);
     updateStreak(state.user);
     persist();
 
@@ -780,7 +800,7 @@
     form.addEventListener('submit', e => { e.preventDefault(); login(input.value); });
     $('#userChip').onclick = showWelcome;
     $$('.mode-btn').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-    window.addEventListener('resize', () => state.map && state.map.invalidateSize());
+    window.addEventListener('resize', () => { if (state.map) { state.map.invalidateSize(); hideOverlappingTicks(); } });
     initPresent();
   }
 

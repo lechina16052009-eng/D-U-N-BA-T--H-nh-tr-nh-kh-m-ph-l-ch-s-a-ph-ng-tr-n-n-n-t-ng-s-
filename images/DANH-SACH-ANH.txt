@@ -1,13 +1,12 @@
-DANH SÁCH ẢNH CẦN THÊM (đặt đúng tên file, đúng thư mục)
-Nén ảnh qua tinypng.com trước khi đưa vào để web tải nhanh.
+HƯỚNG DẪN ẢNH CỦA WEB
+Hiện đã có đủ ảnh: 30 ảnh địa điểm trong images/sites/, ảnh nền welcome-bg.jpg, logo.jpg, icon-192.png, icon-512.png.
+Link gốc của từng ảnh nằm trong LINK-GOC-ANH.txt.
 
-images/welcome-bg.jpg - Ảnh nền màn hình chào (ngang, 1600-2000px). Gợi ý: tượng đài hoặc bảo tàng.
-images/logo.jpg- Logo nhóm/trường, vuông 200x200, nền trong suốt (tùy chọn).
-
-images/sites/song-lieng-1.jpg          - Sông Liêng
-
-Muốn thêm ảnh thứ 2, 3 cho một di tích: đặt tên -2.jpg, -3.jpg rồi thêm đường dẫn
-vào mục images của di tích đó trong data.js, ví dụ:
-  images: ["images/sites/don-ba-to-1.jpg", "images/sites/don-ba-to-2.jpg"]
+Muốn thêm ảnh mới cho một địa điểm:
+1. Nén ảnh qua tinypng.com (mỗi ảnh nên dưới 400 KB để web tải nhanh trên điện thoại).
+2. Đặt tên theo id địa điểm + số thứ tự, ví dụ images/sites/don-ba-to-3.jpg
+3. Thêm đường dẫn vào mục images của địa điểm đó trong data.js, ví dụ:
+     images: ["images/sites/don-ba-to-1.jpg", "images/sites/don-ba-to-2.jpg", "images/sites/don-ba-to-3.jpg"]
+   (Không cần sửa sw.js: ảnh khai báo trong data.js tự được lưu để xem khi mất mạng.)
 
 Ảnh phải là ảnh tự chụp hoặc ảnh tư liệu công khai, luôn ghi nguồn trong mục sources.
