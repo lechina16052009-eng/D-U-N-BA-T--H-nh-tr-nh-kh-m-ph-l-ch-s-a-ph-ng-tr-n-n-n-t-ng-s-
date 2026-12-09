@@ -553,7 +553,7 @@ Tượng đài nằm tại Quảng trường 11/3, thuộc khu vực trung tâm 
       name: "Nghĩa trang liệt sĩ Ba Tơ",
       category: "tuong-niem",
       address: "Xã Ba Tơ, tỉnh Quảng Ngãi",
-      coords: [14.75868, 108.73395], 
+      coords: [108.73395,14.75868 ], 
       needsCheck: false,
       date: "Chưa rõ năm xây dựng",
       sortKey: 20260913,
