@@ -1,34 +1,9 @@
 /* ============================================================
    data.js – TOÀN BỘ DỮ LIỆU CỦA WEBSITE
-   
-   QUY TẮC:
-   - Mỗi di tích là một khối { ... }, các khối cách nhau bằng dấu phẩy.
-   - id: viết thường, không dấu, nối bằng gạch ngang, KHÔNG trùng nhau.
-   - coords: [vĩ độ, kinh độ] lấy từ Google Maps
-     (chuột phải vào điểm → bấm vào dòng tọa độ để sao chép).
-     Phần thập phân dùng DẤU CHẤM (14.76458), KHÔNG dùng dấu phẩy.
-   - needsCheck: true  → ghim hiện nét đứt + dòng cảnh báo "tọa độ tạm".
-     Khi đã kiểm tra xong, đổi thành false.
-   - category: "khoi-nghia" | "can-cu" | "tuong-niem" (xem categories bên dưới).
-   - date: chữ hiển thị. sortKey: số NĂMTHÁNGNGÀY (19450311 = 11/3/1945)
-     dùng để sắp xếp dòng thời gian; cùng ngày thì thêm .1, .2 để xếp trước/sau.
-   - images: danh sách đường dẫn ảnh, đặt ảnh trong thư mục images/sites/
-     Ví dụ: ["images/sites/don-ba-to-1.jpg", "images/sites/don-ba-to-2.jpg"]
-   - findPrompt: câu đố cho chế độ "Tìm vị trí" (KHÔNG được nhắc tên di tích).
-   - detail: phần HTML tự do (đoạn văn, tiêu đề phụ, ảnh, video YouTube).
-     Ví dụ:
-       detail: `
-         <h4>Bối cảnh</h4>
-         <p>Đầu năm 1945 ...</p>
-         <h4>Video tư liệu</h4>
-         <iframe src="https://www.youtube.com/embed/MA_VIDEO" allowfullscreen></iframe>
-       `,
-     Để trống `` nếu chưa có.
    ============================================================ */
 
 const SITE_DATA = {
 
-  /* Khu vực mặc định của bản đồ */
   region: {
     name: "Ba Tơ, Quảng Ngãi",
     center: [14.775, 108.725],
@@ -43,7 +18,7 @@ const SITE_DATA = {
   },
 
   /* ============================================================
-     DANH SÁCH ĐỊA CHỈ ĐỎ (11 điểm – nhập từ bảng tư liệu của nhóm)
+     DANH SÁCH ĐỊA CHỈ ĐỎ (11 điểm )
      ============================================================ */
   sites: [
     {
