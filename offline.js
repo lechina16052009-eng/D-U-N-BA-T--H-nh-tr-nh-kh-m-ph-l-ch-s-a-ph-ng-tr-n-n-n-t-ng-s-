@@ -35,6 +35,7 @@
     const el = document.createElement('div');
     el.className = 'toast ' + (type || '');
     el.textContent = msg;
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
     box.appendChild(el);
     setTimeout(() => el.remove(), 3100);
   }
