@@ -1,38 +1,11 @@
 /* ============================================================
    game-data.js – DỮ LIỆU RIÊNG CỦA GAME
-   ------------------------------------------------------------
-
-     1. ĐÚNG / SAI      (mảng  tf    )  – đọc một câu khẳng định,
-                                          bấm ĐÚNG hoặc SAI.
-     2. CHỌN NHIỀU      (mảng  multi )  – một câu có nhiều đáp án
-                                          đúng, phải chọn đủ và
-                                          không chọn thừa.
-     3. XẾP THỨ TỰ      (mảng  order )  – bấm các mốc sự kiện theo
-                                          đúng trình tự thời gian.
-
-   CÁCH THÊM CÂU HỎI (không cần biết lập trình):
-   - Copy một khối { ... }, dán xuống dưới, đổi id cho khác đi.
-   - s      : id di tích trong data.js (vd "don-ba-to"). Để null
-              nếu là câu hỏi chung, không gắn di tích nào.
-   - topic  : nên dùng đúng các chủ đề đã có trong data.js để
-              phần thống kê gộp chung được:
-              "Diễn biến khởi nghĩa" · "Chuẩn bị & lãnh đạo" ·
-              "Căn cứ & hậu cần" · "Lịch sử khởi nghĩa" ·
-              "Vị trí & địa lý" · "Tìm hiểu bảo tàng" ·
-              "Kháng chiến chống Mỹ" · "Tưởng niệm & tri ân"
-   - lv     : độ khó 1 dễ · 2 vừa · 3 khó (ảnh hưởng điểm & sát thương)
-   - explain: lời giải hiện ra sau khi trả lời. Nên ghi rõ mốc thời
-              gian, con số để người chơi nhớ được.
-
-  
    ============================================================ */
 
 const GAME_DATA = {
 
   /* ============================================================
      BIỂU TƯỢNG CHO TỪNG DI TÍCH
-     Dùng cho thẻ di tích trong game. Thiếu thì game lấy
-     biểu tượng mặc định theo nhóm (category).
      ============================================================ */
   icons: {
     "lo-gach-nuoc-nang":  "🧱",
