@@ -355,8 +355,12 @@ body.is-present .toasts { zoom: 1.2; }
 /* ============================================================
    ĐIỆN THOẠI / MÀN HÌNH HẸP
    ============================================================ */
-@media (max-width: 900px) {
-  body { overflow: hidden; }
+@media (max-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  /* Khóa cả trang đứng yên: iPhone không cuộn/trượt cả trang, chỉ cuộn bảng nội dung */
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  .app { position: fixed; inset: 0; height: auto; }
+  /* Chữ ô nhập >= 16px để iPhone không tự phóng to trang khi bấm vào ô */
+  input, select, textarea { font-size: 16px !important; }
 
   /* 1. Thanh trên gọn lại: hàng 1 = logo + tên + điểm + nút trình chiếu, hàng 2 = các chế độ */
   .topbar { flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
@@ -423,13 +427,31 @@ body.is-present .toasts { zoom: 1.2; }
   body.is-present .panel, body.is-present .timeline, body.is-present .toasts { zoom: 1; }
 }
 
-/* Điện thoại xoay ngang: bản đồ bên trái, nội dung bên phải */
-@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
-  .brand-title { white-space: nowrap; }
-  .modes { order: 0; width: auto; flex: 1; }
-  .brand { flex: 0 1 auto; }
-  .layout { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); }
-  .panel { border-top: 0; border-left: 3px solid var(--red); }
+/* Điện thoại xoay ngang (kể cả iPhone Pro Max rộng hơn 900px):
+   thanh trên 1 hàng, bản đồ bên trái, nội dung bên phải */
+@media (orientation: landscape) and (max-height: 500px) {
+  .topbar { flex-wrap: nowrap; padding: 4px 10px; gap: 8px;
+            padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+  .brand { flex: 0 0 auto; }
+  .brand > div { display: none; }           /* chỉ giữ logo cho đỡ chật */
+  .brand-logo { width: 28px; height: 28px; }
+  .modes { order: 0; width: auto; flex: 1; min-width: 0; }
+  .mode-btn, .mode-link { padding: 5px 9px; }
+  .user-chip .chip-points, .user-chip .chip-streak { display: none; }
+
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .panel { border-top: 0; border-left: 3px solid var(--red); padding-right: env(safe-area-inset-right); }
+  .map-wrap { margin-left: env(safe-area-inset-left); }
+  .panel-inner { padding: 10px 12px 20px; }
+  .panel h2 { font-size: 17px; }
+
+  .timeline { padding: 4px 8px 0; }
+  .icon-btn { width: 26px; height: 26px; }
+  .leaflet-control-layers, .leaflet-control-zoom { transform: scale(.85); transform-origin: top right; }
+
+  .toasts { left: auto; right: max(10px, env(safe-area-inset-right)); top: 44px; bottom: auto; width: 46%; }
+  .toast { padding: 7px 12px; font-size: 12px; }
+  body.is-present .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ---------- Dùng khi mất mạng (offline.js) ---------- */
