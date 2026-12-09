@@ -1,8 +1,8 @@
 DANH SÁCH ẢNH CẦN THÊM (đặt đúng tên file, đúng thư mục)
 Nén ảnh qua tinypng.com trước khi đưa vào để web tải nhanh.
 
-https://cdn.upanhlaylink.com/i/jPaYsKcz.jpg                      - Ảnh nền màn hình chào (ngang, 1600-2000px). Gợi ý: tượng đài hoặc bảo tàng.
-images/logo.png                    - Logo nhóm/trường, vuông 200x200, nền trong suốt (tùy chọn).
+images/welcome-bg.jpg - Ảnh nền màn hình chào (ngang, 1600-2000px). Gợi ý: tượng đài hoặc bảo tàng.
+images/logo.jpg- Logo nhóm/trường, vuông 200x200, nền trong suốt (tùy chọn).
 
 images/sites/song-lieng-1.jpg          - Sông Liêng
 

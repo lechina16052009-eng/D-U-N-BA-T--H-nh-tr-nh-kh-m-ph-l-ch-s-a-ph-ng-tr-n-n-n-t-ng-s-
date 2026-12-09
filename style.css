@@ -58,7 +58,7 @@ a { color: var(--red); }
   /* ẢNH NỀN: chỉ sửa link trong url('...') ở dòng ngay dưới. Nếu ảnh lỗi vẫn hiện nền màu */
   background:
     linear-gradient(135deg, rgba(94, 18, 18, .88), rgba(43, 33, 24, .82)),
-    url('https://cdn.upanhlaylink.com/i/Cgu9FlHo.jpg') center / cover no-repeat,
+    url('images/welcome-bg.jpg') center / cover no-repeat,
     var(--red-dark);
   transition: opacity .5s;
 }

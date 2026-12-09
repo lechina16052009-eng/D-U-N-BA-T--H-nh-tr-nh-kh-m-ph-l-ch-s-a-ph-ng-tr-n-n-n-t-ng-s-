@@ -32,7 +32,7 @@ const SITE_DATA = {
       sortKey: 19441225,
       summary: "Nơi diễn ra hội nghị thành lập Tỉnh ủy lâm thời Quảng Ngãi vào cuối tháng 12/1944.",
       findPrompt: "Một lò gạch bên con suối, nơi tổ chức Đảng cấp tỉnh được lập lại vào cuối tháng 12/1944.",
-      images: ["https://cdn.upanhlaylink.com/i/sDXS47qx.jpg","https://cdn.upanhlaylink.com/i/fgRdTHTl.jpg"],
+      images: ["images/sites/lo-gach-nuoc-nang-1.jpg","images/sites/lo-gach-nuoc-nang-2.jpg"],
       detail: `
       <h4>1. Bối cảnh lịch sử</h4>
       <p style="white-space: pre-line;"><b>Đầu những năm 1940</b>, phong trào cách mạng ở Quảng Ngãi liên tiếp bị đàn áp. Nhiều chiến sĩ cộng sản bị thực dân Pháp đưa về giam lỏng tại Căng an trí Ba Tơ .
@@ -103,7 +103,7 @@ Di tích gắn với Bảo tàng Khởi nghĩa Ba Tơ. Bảo tàng lưu giữ h�
       sortKey: 19450310,
       summary: "Tỉnh ủy lâm thời Quảng Ngãi tổ chức cuộc họp bất thường vào ngày 10/3/1945 để hạ quyết tâm phát động cuộc Khởi nghĩa Ba Tơ.",
       findPrompt: "Nơi Tỉnh ủy lâm thời Quảng Ngãi họp bất thường ngày 10/3/1945, hạ quyết tâm phát động khởi nghĩa.",
-      images: ["https://cdn.upanhlaylink.com/i/dA8KUe2u.jpg","https://cdn.upanhlaylink.com/i/1ijxsbQt.jpg","https://cdn.upanhlaylink.com/i/NuEIALR9.jpg","https://cdn.upanhlaylink.com/i/bQK8aGxT.jpg"],
+      images: ["images/sites/nha-tran-quy-hai-1.jpg","images/sites/nha-tran-quy-hai-2.jpg","images/sites/nha-tran-quy-hai-3.jpg","images/sites/nha-tran-quy-hai-4.jpg"],
       detail: `
             <h4>Vị trí</h4>
       <p style="white-space: pre-line;">Nhà đồng chí Trần Quý Hai nằm ở thôn Tài Năng, thị trấn Ba Tơ (nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi), trong khu vực vườn nhà ông Tài.
@@ -173,7 +173,7 @@ Tỉnh yêu cầu hoàn thành và đưa vào khai thác <b>trước ngày 1/3/2
       sortKey: 19450311.2,
       summary: "Vào đêm 11/3/1945, đội quân khởi nghĩa do Phạm Kiệt, Nguyễn Đôn, Nguyễn Khoách chỉ huy, được sự hưởng ứng của đông đảo đồng bào Kinh, Thượng, đã chiếm đồn Ba Tơ.",
       findPrompt: "Nơi đội quân khởi nghĩa do Phạm Kiệt, Nguyễn Đôn, Nguyễn Khoách chỉ huy tiến chiếm vào đêm 11/3/1945.",
-      images: ["https://cdn.upanhlaylink.com/i/J0ByFsS5.jpg","https://cdn.upanhlaylink.com/i/eJXoCRWS.jpg"],
+      images: ["images/sites/don-ba-to-1.jpg","images/sites/don-ba-to-2.jpg"],
       detail: `
             <h4>Vị trí</h4>
       <p style="white-space: pre-line;">Đồn Ba Tơ, còn gọi là Đồn Khố Xanh, nằm trên địa bàn thị trấn Ba Tơ trước đây, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. Phía sau đồn là khúc sông Liêng.
@@ -239,7 +239,7 @@ Trước đó, <b>năm 1980</b>, các địa điểm thuộc quần thể di tí
       sortKey: 19450311.1,
       summary: "Nha Kiểm Lý (thị trấn Ba Tơ ngày nay) là nơi vào đêm 11/3/1945 các lực lượng nổi dậy bắt tên kiểm lý Bùi Danh Ngũ, thu toàn bộ hồ sơ, tài liệu, vũ khí.",
       findPrompt: "Nơi lực lượng nổi dậy bắt tên kiểm lý Bùi Danh Ngũ, thu toàn bộ hồ sơ, tài liệu, vũ khí đêm 11/3/1945.",
-      images: ["https://cdn.upanhlaylink.com/i/jDB3ZB2a.jpg","https://cdn.upanhlaylink.com/i/mI0rUObG.jpg"],
+      images: ["images/sites/nha-kiem-ly-1.jpg","images/sites/nha-kiem-ly-2.jpg"],
       detail: `
             <h4>1. Vị trí</h4>
       <p style="white-space: pre-line;">Nha Kiểm lý nằm ở trung tâm châu lỵ Ba Tơ xưa, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. <b>Trước năm 1945</b>, đây là cơ quan cai trị của chính quyền thực dân – phong kiến tại châu Ba Tơ.
@@ -289,7 +289,7 @@ Hiện nay, Nha Kiểm lý là một trong 11 địa điểm thuộc Di tích qu
       sortKey: 19450312,
       summary: "Sáng ngày 12/3/1945, một cuộc mít tinh lớn được tổ chức tại sân vận động Ba Tơ, tuyên bố thành lập chính quyền cách mạng.",
       findPrompt: "Nơi tổ chức cuộc mít tinh lớn sáng 12/3/1945, tuyên bố thành lập chính quyền cách mạng.",
-      images: ["https://cdn.upanhlaylink.com/i/EEbbKPTN.jpg","https://cdn.upanhlaylink.com/i/XNbJRL4c.jpg"],
+      images: ["images/sites/san-van-dong-1.jpg","images/sites/san-van-dong-2.jpg"],
       detail: `
             <h4>1. Vị trí</h4>
       <p style="white-space: pre-line;">Sân vận động Ba Tơ nằm trên đường 30/10, xã Ba Tơ, tỉnh Quảng Ngãi. Trước đây, khu vực này thuộc thị trấn Ba Tơ, huyện Ba Tơ, cách trung tâm tỉnh Quảng Ngãi khoảng 60 km về phía Tây Nam.
@@ -336,7 +336,7 @@ Thời Pháp thuộc, đây là khu vực châu lỵ Ba Tơ.
       sortKey: 19450312.5,
       summary: "Khúc sông Liêng phía sau đồn Ba Tơ là nơi các chiến sĩ cách mạng in ấn truyền đơn, tài liệu chương trình Mặt trận Việt Minh, lời hiệu triệu của lãnh tụ Nguyễn Ái Quốc để tuyên truyền, vận động cách mạng.",
       findPrompt: "Khúc sông phía sau đồn, nơi các chiến sĩ cách mạng in ấn truyền đơn, tài liệu của Mặt trận Việt Minh.",
-      images: ["https://cdn.upanhlaylink.com/i/mfGJeDL6.jpeg","https://cdn.upanhlaylink.com/i/Hu4X1q4A.jpeg"],
+      images: ["images/sites/song-lieng-1.jpg","images/sites/song-lieng-2.jpg"],
       detail: `       
 <h4>1. Vị trí</h4>
 <p style="white-space: pre-line;">Khúc sông Liêng nằm trên địa bàn xã Ba Tơ, tỉnh Quảng Ngãi. Sông Liêng dài khoảng 30 km. Xã Ba Tơ được thành lập từ <b>ngày 1/7/2025</b> trên cơ sở thị trấn Ba Tơ, xã Ba Cung và xã Ba Bích, theo <b>Nghị quyết số 1677/NQ-UBTVQH15</b> của Ủy ban Thường vụ Quốc hội.
@@ -374,7 +374,7 @@ Trong thời kỳ chuẩn bị lực lượng, sông Liêng gắn với hoạt �
       sortKey: 19450314,
       summary: "Bãi Hang Én là nơi đội Du kích Ba Tơ, trên đường hành quân về núi Cao Muôn xây dựng căn cứ, dừng chân vào khuya 14/3/1945 và tổ chức tuyên thệ \"Hy sinh vì Tổ quốc!\", thề làm tròn 3 nhiệm vụ: ra sức vận động nhân dân tham gia cách mạng, xây dựng chiến khu kháng Nhật cứu nước; không ngừng củng cố và phát triển lực lượng vũ trang cách mạng; sẵn sàng hoàn thành mọi nhiệm vụ chiến đấu khi có lệnh.",
       findPrompt: "Nơi đội du kích Ba Tơ dừng chân khuya 14/3/1945 và tuyên thệ \"Hy sinh vì Tổ quốc!\".",
-      images: ["https://cdn.upanhlaylink.com/i/DW0oUlkg.jpg","https://cdn.upanhlaylink.com/i/lGpEOvHk.jpg"],
+      images: ["images/sites/bai-hang-en-1.jpg","images/sites/bai-hang-en-2.jpg"],
       detail: `
             <h4>Vị trí</h4>
       <p style="white-space: pre-line;">Bãi Hang Én nằm ở tổ dân phố Bắc Hoàn Đồn, thị trấn Ba Tơ, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. Đây là một trong 11 địa điểm thuộc Di tích quốc gia đặc biệt “Địa điểm về cuộc khởi nghĩa Ba Tơ”.
@@ -438,7 +438,7 @@ Từ căn cứ núi Cao Muôn, đội tích cực tập luyện rồi tiến v�
       sortKey: 19850101,
       summary: "Bảo tàng Khởi nghĩa Ba Tơ được xây dựng năm 1985 và chính thức khánh thành năm 1987, nơi trưng bày tư liệu, hiện vật về cuộc khởi nghĩa.",
       findPrompt: "Công trình trưng bày tư liệu, hiện vật về cuộc khởi nghĩa, xây dựng năm 1985, khánh thành năm 1987.",
-      images: ["https://cdn.upanhlaylink.com/i/dUENU7hm.jpg","https://cdn.upanhlaylink.com/i/K40o4scw.jpg","https://cdn.upanhlaylink.com/i/5KDdcEj0.jpg","https://cdn.upanhlaylink.com/i/ZuuzHwkx.jpg","https://cdn.upanhlaylink.com/i/OGEgTprA.jpg"],
+      images: ["images/sites/bao-tang-1.jpg","images/sites/bao-tang-2.jpg","images/sites/bao-tang-3.jpg","images/sites/bao-tang-4.jpg","images/sites/bao-tang-5.jpg"],
       detail: `
       <h4>1. Thông tin chung:</h4>
       <p style="white-space: pre-line;"> <b>Tên gọi</b>: Bảo tàng Khởi nghĩa Ba Tơ
@@ -509,7 +509,7 @@ Bức phù điêu khắc họa hình ảnh các du kích Ba Tơ với gậy gộ
       sortKey: 20100311,
       summary: "Tượng đài Khởi nghĩa Ba Tơ tại Quảng trường 11/3 được khởi công ngày 11/3/2010 và khánh thành năm 2012.",
       findPrompt: "Công trình tại Quảng trường 11/3, khởi công ngày 11/3/2010 và khánh thành năm 2012.",
-      images: ["https://cdn.upanhlaylink.com/i/mx1JmfRP.jpg","https://cdn.upanhlaylink.com/i/d59GxKWL.jpg"],
+      images: ["images/sites/tuong-dai-1.jpg","images/sites/tuong-dai-2.jpg"],
       detail: `
             <h4>1. Địa chỉ và quy mô</h4>
       <p style="white-space: pre-line;">- <b>Địa chỉ</b>: Quảng trường 11/3, trung tâm xã Ba Tơ, tỉnh Quảng Ngãi (trước đây thuộc thị trấn Ba Tơ, huyện Ba Tơ). Năm 1985, tượng đài Khởi nghĩa Ba Tơ phiên bản đầu tiên được xây dựng bằng bê tông cốt thép trong khuôn viên Bảo tàng Khởi nghĩa Ba Tơ.
@@ -559,7 +559,7 @@ Tượng đài nằm tại Quảng trường 11/3, thuộc khu vực trung tâm 
       sortKey: 20260913,
       summary: "Nơi an nghỉ của các anh hùng liệt sĩ đã hy sinh trên vùng đất Ba Tơ. Hằng năm vào dịp 11/3 và 27/7, chính quyền, học sinh và nhân dân địa phương đến dâng hương, thắp nến tri ân. Tháng 9/2026, trong đợt lấy mẫu giám định ADN, lực lượng chức năng đã phát hiện di vật trong một số phần mộ chưa xác định danh tính.",
       findPrompt: "Nơi an nghỉ của các anh hùng liệt sĩ tại xã Ba Tơ, được dâng hương, thắp nến tri ân vào dịp 11/3 và 27/7 hằng năm.",
-      images: ["https://cdn.upanhlaylink.com/i/00NVghRm.jpg","https://cdn.upanhlaylink.com/i/w2EYXj4M.jpg","https://cdn.upanhlaylink.com/i/ZdiiVvoH.jpg"],
+      images: ["images/sites/nghia-trang-liet-si-1.jpg","images/sites/nghia-trang-liet-si-2.jpg","images/sites/nghia-trang-liet-si-3.jpg"],
       detail: `
             <h4>1. Thông tin chung</h4>
       <p style="white-space: pre-line;">Nghĩa trang Liệt sĩ Ba Tơ nằm trên địa bàn xã Ba Tơ, tỉnh Quảng Ngãi, gồm Đài tưởng niệm và các phần mộ liệt sĩ được bố trí theo từng khu (A, B, C), hàng và số mộ. Đây là nơi tưởng niệm, tri ân các liệt sĩ đã hy sinh vì sự nghiệp đấu tranh giải phóng dân tộc. Hiện nay, công tác xác định danh tính hài cốt liệt sĩ đang được triển khai thông qua việc lấy mẫu sinh phẩm phục vụ giám định ADN. Trong khuôn khổ “Chiến dịch 500 ngày đêm”, Đội lấy mẫu số 5 thuộc Bộ Chỉ huy Quân sự tỉnh Quảng Ngãi đã khai quật, lấy mẫu tại 298/420 phần mộ chưa xác định được danh tính.
@@ -626,7 +626,7 @@ Nghĩa trang không chỉ là nơi tưởng niệm những người đã khuất
       sortKey: 19721030,
       summary: "Trong kháng chiến chống Mỹ, Đá Bàn (phía Tây thị trấn Ba Tơ, bên sông Liêng) là nơi địch đặt Trung tâm biệt kích, mục tiêu cuối cùng của chiến dịch giải phóng quận lỵ Ba Tơ năm 1972. Sau khi ta chiếm quận lỵ Ba Tơ vào giữa tháng 9/1972, địch cố thủ tại Đá Bàn, chiến sự diễn ra rất ác liệt. Trung đoàn 52, Đặc công Quân khu 5 cùng lực lượng vũ trang tỉnh và huyện Ba Tơ chia nhiều mũi tấn công; ngày 30/10/1972, cờ giải phóng tung bay trên Trung tâm biệt kích Đá Bàn, kết thúc 45 ngày đêm chiến dịch giải phóng Ba Tơ.",
       findPrompt: "Nơi địch đặt Trung tâm biệt kích thời chống Mỹ, mục tiêu cuối cùng của chiến dịch giải phóng Ba Tơ, được giải phóng ngày 30/10/1972.",
-      images: ["https://cdn.upanhlaylink.com/i/zBRzZpe3.jpg","https://cdn.upanhlaylink.com/i/ATvOmr0j.jpg","https://cdn.upanhlaylink.com/i/t7ByC3Bg.jpg","https://cdn.upanhlaylink.com/i/Viqet7WU.jpg"],
+      images: ["images/sites/da-ban-1.jpg","images/sites/da-ban-2.jpg","images/sites/da-ban-3.jpg","images/sites/da-ban-4.jpg"],
       detail:  `
          <h4>1. Bối cảnh</h4>
          <p>Trong kháng chiến chống Mỹ, địch đặt tại Đá Bàn, thuộc thị trấn Ba Tơ (Quảng Ngãi), một trung tâm biệt kích gọi là “Trung tâm biệt kích Đá Bàn”. Theo cổng thông tin Quảng Ngãi, vào <b>tháng 5/1972</b>, lực lượng vũ trang tỉnh và huyện đã tấn công các ấp chiến lược ở quận lỵ. Đến 6 giờ 30 sáng, ta làm chủ 5 ấp; <b>đến ngày 23/5</b>, làm chủ cả 6 ấp với 5.089 dân. Sau đó, dựa vào chủ trương của Khu ủy phải giải phóng Ba Tơ trước các địa phương khác, Tỉnh ủy Quảng Ngãi chỉ đạo lực lượng vũ trang của tỉnh phối hợp với một bộ phận quân chủ lực của khu đánh dứt điểm, giải phóng quận lỵ Ba Tơ. Chiến dịch do Khu ủy Khu 5 và Tỉnh ủy Quảng Ngãi trực tiếp chỉ đạo. </p>
