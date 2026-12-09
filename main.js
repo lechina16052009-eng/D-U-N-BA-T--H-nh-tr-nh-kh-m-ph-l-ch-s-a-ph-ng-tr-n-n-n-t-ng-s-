@@ -28,8 +28,8 @@
  
   const BADGES = [
     { id: 'tan-binh',      icon: '🎒', name: 'Tân binh',       desc: 'Bắt đầu hành trình khám phá',      check: () => true },
-    { id: 'nha-tham-hiem', icon: '🧭', name: 'Nhà thám hiểm',  desc: 'Xem đủ 10 di tích',                check: u => u.viewed.length >= 10 },
-    { id: 'bach-khoa',     icon: '🏛️', name: 'Bách khoa',      desc: 'Xem tất cả di tích',               check: u => u.viewed.length >= SITE_DATA.sites.length },
+    { id: 'nha-tham-hiem', icon: '🧭', name: 'Nhà thám hiểm',  desc: 'Xem đủ 10 địa điểm',                check: u => u.viewed.length >= 10 },
+    { id: 'bach-khoa',     icon: '🏛️', name: 'Bách khoa',      desc: 'Xem tất cả địa điểm',               check: u => u.viewed.length >= SITE_DATA.sites.length },
     { id: 'su-gia',        icon: '📜', name: 'Sử gia',         desc: 'Đúng từ 90% (tối thiểu 10 câu)',    check: u => u.quiz.total >= 10 && u.quiz.correct / u.quiz.total >= 0.9 },
     { id: 'tho-dia',       icon: '📍', name: 'Thổ địa',        desc: 'Tìm đúng 5 vị trí ngay lần đầu',   check: u => u.find.firstTry >= 5 },
     { id: 'kien-tri',      icon: '🔥', name: 'Kiên trì',       desc: 'Học 3 ngày liên tiếp',             check: u => u.streak.count >= 3 }
@@ -377,7 +377,7 @@
         '<span class="meta"><span class="name">' + esc(s.name) + '</span><span class="date">' + esc(s.date) + '</span></span>' +
         (v ? '<span class="viewed" title="Đã xem">✓</span>' : '') + '</button>';
     }).join('');
-    panel('<h2>📖 Khám phá di tích</h2>' +
+    panel('<h2>📖 Khám phá địa điểm</h2>' +
       '<p class="lead">Bấm vào ghim trên bản đồ hoặc chọn địa điểm bên dưới để xem ảnh, tư liệu. Lần đầu xem mỗi địa điểm được <b>+' + CONFIG.points.VIEW_SITE + ' điểm</b>. Đã xem <b>' + u.viewed.length + '/' + SITE_DATA.sites.length + '</b>.</p>' +
       '<div class="site-list">' + cards + '</div>');
     $$('.site-card').forEach(b => b.onclick = () => openSite(b.dataset.id));
