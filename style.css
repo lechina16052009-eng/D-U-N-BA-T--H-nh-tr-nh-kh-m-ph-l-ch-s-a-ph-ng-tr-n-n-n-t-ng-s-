@@ -231,7 +231,7 @@ a { color: var(--red); }
 .field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
 .field select, .field input { padding: 10px 12px; border-radius: 10px; border: 1px solid #d8cbb0; background: #fff; font-weight: 500; }
 
-/* ---------- Chế độ Học: danh sách địa điểm ---------- */
+/* ---------- Chế độ Học: danh sách di tích ---------- */
 .site-list { display: grid; gap: 10px; }
 .site-card {
   display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;

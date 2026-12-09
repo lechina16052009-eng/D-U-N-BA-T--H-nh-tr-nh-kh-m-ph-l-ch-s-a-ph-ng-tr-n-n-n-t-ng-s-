@@ -13,7 +13,7 @@ const SITE_DATA = {
    categories: {
     "khoi-nghia": { label: "Sự kiện khởi nghĩa", color: "#8c1d1d" },
     "can-cu":     { label: "Căn cứ & hậu cần",   color: "#2f7a4f" },
-    "tuong-niem": { label: "Địa điểm tưởng niệm", color: "#d4a531" },
+    "tuong-niem": { label: "Di tích tưởng niệm", color: "#d4a531" },
     "chong-my":   { label: "Kháng chiến chống Mỹ", color: "#1f4e9c" },
   },
 
