@@ -327,83 +327,107 @@ a { color: var(--red); }
 @keyframes toastOut { to { transform: translateX(30px); opacity: 0; } }
 
 /* ============================================================
-   ĐIỆN THOẠI / MÀN HÌNH HẸP (ĐÃ FIX CHUẨN)
+   NÚT & CHẾ ĐỘ TRÌNH CHIẾU (chiếu lên tivi / máy chiếu)
+   ============================================================ */
+.present-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: var(--gold); color: var(--ink); border: 1px solid var(--gold);
+  transition: background .15s;
+}
+.present-btn:hover { background: #e3b640; }
+.present-ico { font-size: 15px; line-height: 1; }
+
+body.is-present .brand-sub,
+body.is-present .user-chip { display: none; }
+body.is-present .brand-title { font-size: 22px; }
+body.is-present .brand-logo { width: 48px; height: 48px; }
+body.is-present .mode-btn,
+body.is-present .mode-link { font-size: 16px; padding: 10px 16px; }
+body.is-present .present-btn { font-size: 15px; padding: 9px 16px; }
+/* Chữ to để học sinh cuối lớp vẫn đọc được */
+body.is-present .layout { grid-template-columns: 1fr minmax(440px, 36%); }
+body.is-present .panel { zoom: 1.3; }
+body.is-present .timeline { zoom: 1.25; max-width: 720px; }
+body.is-present .legend { zoom: 1.25; }
+body.is-present .toasts { zoom: 1.2; }
+
+/* ============================================================
+   ĐIỆN THOẠI / MÀN HÌNH HẸP
    ============================================================ */
 @media (max-width: 900px) {
-  body, .app { overflow-x: hidden; }
-  
-  .topbar { 
-    flex-wrap: wrap; 
-    padding: 10px; 
-    gap: 10px; 
-    justify-content: center;
-  }
-  .brand { width: 100%; justify-content: center; }
-  .brand-logo { width: 32px; height: 32px; }
-  .brand-title { font-size: 16px; }
+  body { overflow: hidden; }
+
+  /* 1. Thanh trên gọn lại: hàng 1 = logo + tên + điểm + nút trình chiếu, hàng 2 = các chế độ */
+  .topbar { flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
+  .brand { flex: 1; min-width: 0; }
+  .brand-logo { width: 30px; height: 30px; border-radius: 8px; }
+  .brand-title { font-size: 14px; white-space: normal; }
   .brand-sub { display: none; }
-  
-  .user-chip { margin: 0 auto; order: 2; }
-  
-  .modes { 
-    order: 3; 
-    width: 100%; 
-    margin-left: 0; 
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 4px;
-    border-radius: 8px;
+
+  .user-chip { gap: 6px; padding: 5px 9px; font-size: 12px; }
+  .chip-name { max-width: 70px; }
+  .present-btn { padding: 6px 9px; }
+  .present-txt { display: none; }
+
+  .modes {
+    order: 3; width: 100%; margin-left: 0;
+    flex-wrap: nowrap; overflow-x: auto; padding: 3px; border-radius: 10px;
+    scrollbar-width: none;
   }
   .modes::-webkit-scrollbar { display: none; }
-  .mode-btn, .mode-link { flex-shrink: 0; font-size: 13px; }
-  
-  /* 2. Sửa Layout: Bản đồ 45%, Bảng nội dung 55% */
-  .layout { 
-    grid-template-columns: 1fr; 
-    grid-template-rows: 45vh 55vh; 
-  }
-  .panel { 
-    border-left: 0; 
-    border-top: 2px solid var(--red); 
-    padding: 12px; 
-  }
-  .panel-inner { padding: 0; }
+  .mode-btn, .mode-link { flex-shrink: 0; font-size: 12px; padding: 6px 10px; }
 
-  .timeline { 
-    left: 0; 
-    right: 0;
-    bottom: 0; 
-    width: 100%; 
-    max-width: 100%;
-    border-radius: 16px 16px 0 0; 
-    padding: 12px; 
-    box-sizing: border-box;
+  /* 2. Chia phần còn lại: bản đồ 45%, bảng nội dung 55% (không tràn màn hình) */
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 45fr) minmax(0, 55fr);
   }
-  .timeline-head { 
-    flex-direction: column; 
-    align-items: flex-start; 
-    gap: 8px; 
+  .panel { border-left: 0; border-top: 3px solid var(--red); -webkit-overflow-scrolling: touch; }
+  .panel-inner { padding: 14px 12px 24px; }
+  .panel h2 { font-size: 19px; }
+
+  /* 3. Dòng thời gian gọn trong 1 hàng, không che hết bản đồ */
+  .timeline {
+    left: 6px; right: 6px; bottom: 6px; width: auto; max-width: none;
+    border-radius: 12px; padding: 6px 10px 2px;
   }
-  .timeline-label { font-size: 14px; }
-  .timeline-label small { white-space: normal; font-size: 12px; }
-  
-  .timeline-actions { 
-    width: 100%; 
-    justify-content: space-between; 
-  }
-  .timeline-ticks span { 
-    font-size: 9px; 
-    transform: translateX(-50%); 
-  }
-  
+  .timeline-head { margin-bottom: 0; gap: 6px; }
+  .timeline-label { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timeline-label small { display: none; }
+  .icon-btn { width: 28px; height: 28px; }
+  .icon-btn.text { padding: 0 8px; }
+  #tlRange { margin: 2px 0 0; }
+  .timeline-ticks { height: 12px; }
+  .timeline-ticks span { font-size: 9px; }
+  .leaflet-bottom .leaflet-control-attribution { font-size: 9px; }
+
   .legend { display: none; }
-  
-  .gallery img { height: 200px; }
+
+  .stat .v { font-size: 22px; }
+  .badge { padding: 8px 4px; }
+  .gallery img { height: 180px; }
   iframe { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; }
-  
+
   .welcome h1 { font-size: 30px; }
   .welcome-card { padding: 20px; }
   .toasts { right: 10px; left: 10px; top: auto; bottom: 16px; }
   .toast { max-width: none; }
+
+  /* Trình chiếu trên điện thoại: ẩn tên trang, dành chỗ cho nội dung */
+  body.is-present .brand { display: none; }
+  body.is-present .modes { order: 0; flex: 1; width: auto; }
+  body.is-present .mode-btn, body.is-present .mode-link { font-size: 12px; padding: 6px 10px; }
+  body.is-present .present-btn { font-size: 12px; padding: 6px 10px; }
+  body.is-present .layout { grid-template-columns: 1fr; }
+  body.is-present .panel, body.is-present .timeline, body.is-present .toasts { zoom: 1; }
+}
+
+/* Điện thoại xoay ngang: bản đồ bên trái, nội dung bên phải */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .brand-title { white-space: nowrap; }
+  .modes { order: 0; width: auto; flex: 1; }
+  .brand { flex: 0 1 auto; }
+  .layout { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); }
+  .panel { border-top: 0; border-left: 3px solid var(--red); }
 }
