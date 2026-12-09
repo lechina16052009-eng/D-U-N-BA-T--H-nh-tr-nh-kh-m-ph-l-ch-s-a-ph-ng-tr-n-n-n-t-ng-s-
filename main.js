@@ -701,11 +701,33 @@
   }
   async function remoteSubmit() {
     const c = CONFIG.supabase; if (!c.url || !state.user) return;
+    const u = state.user;
+    // Mã bí mật ngẫu nhiên của máy này cho biệt danh này: chứng minh "biệt danh là của mình"
+    if (!u.token) {
+      const b = new Uint8Array(16); crypto.getRandomValues(b);
+      u.token = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+      persist();
+    }
     try {
+      // Cách mới: hàm submit_score (xem supabase/bang-xep-hang.sql) – không ai ghi đè được điểm của người khác
+      const r = await fetch(c.url + '/rest/v1/rpc/submit_score', {
+        method: 'POST', headers: sbHeaders(),
+        body: JSON.stringify({ p_nickname: u.name, p_points: u.points, p_token: u.token })
+      });
+      if (r.ok) {
+        const kq = await r.json();
+        if (kq === 'taken' && !u.takenWarned) {
+          u.takenWarned = true; persist();
+          toast('Biệt danh "' + u.name + '" đã có người khác dùng trên bảng "Tất cả". Hãy đổi biệt danh khác để có tên trên bảng online.', 'warn');
+        }
+        return;
+      }
+      if (r.status !== 404) return;
+      // Chưa chạy tệp SQL trên Supabase → dùng cách cũ để bảng xếp hạng vẫn chạy
       await fetch(c.url + '/rest/v1/' + c.table + '?on_conflict=nickname', {
         method: 'POST',
         headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, sbHeaders()),
-        body: JSON.stringify({ nickname: state.user.name, points: state.user.points, updated_at: new Date().toISOString() })
+        body: JSON.stringify({ nickname: u.name, points: u.points, updated_at: new Date().toISOString() })
       });
     } catch (e) { console.warn('Supabase: không gửi được điểm', e); }
   }
