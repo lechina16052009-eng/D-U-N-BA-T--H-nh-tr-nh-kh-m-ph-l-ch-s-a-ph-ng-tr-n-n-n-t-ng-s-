@@ -95,11 +95,11 @@
         (a.have === a.total ? '✅' : '🔈') + ' Thuyết minh: <b>' + a.have + '/' + a.total + '</b><br>' +
         '🗺️ Ô bản đồ đã lưu: <b>' + i.tiles + '</b> (vùng nào đã xem khi có mạng thì xem lại được khi mất mạng)';
       const btn = document.getElementById('offAudioBtn');
-      if (a.have < a.total) {
-        btn.hidden = false;
-        btn.textContent = '⬇ Tải thuyết minh để nghe khi mất mạng (~46 MB)';
-        btn.onclick = () => downloadAudio(btn);
-      } else btn.hidden = true;
+      btn.hidden = false;
+      btn.textContent = a.have < a.total
+        ? '⬇ Tải thuyết minh để nghe khi mất mạng (~46 MB)'
+        : '✓ Đã tải đủ thuyết minh — bấm để kiểm tra lại';
+      btn.onclick = () => downloadAudio(btn);
     });
   }
 
