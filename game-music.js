@@ -1,56 +1,36 @@
 /* ============================================================================
    game-music.js  –  NHẠC NỀN CHO "ĐẠI CHIẾN LỊCH SỬ BA TƠ"
-   ----------------------------------------------------------------------------
-   Bản này phát một TỆP NHẠC có sẵn (mp3) và lặp vô tận, thay cho bản nhạc
-   tổng hợp trước đó. Giao diện gọi vẫn y hệt, nên game.html không phải sửa.
-
-   TỆP NHẠC
-     audio/nhac-nen.mp3   – đặt đúng tên và đúng thư mục này.
-     Muốn đổi bài khác: chép tệp mới vào thư mục audio/ rồi sửa dòng
-     src: 'audio/nhac-nen.mp3'  ở khối CFG bên dưới.
-
-   BA CHỦ ĐỀ (game tự chọn theo màn hình đang mở)
-     'menu'     – Menu, chọn tướng, thành tích : âm lượng bình thường
-     'library'  – Thư viện ôn tập              : nhỏ hơn ~28% để đọc không bị phân tâm
-     'campaign' – Chiến dịch Ba Tơ             : âm lượng bình thường
-
-   CÁCH DÙNG
-     GameMusic.attach(audioContext);   // không bắt buộc, chỉ để dùng chung với game
-     GameMusic.setVolume(0.2);         // 0 → 1, lấy theo nút "Nhạc nền" trong menu
-     GameMusic.setMuted(false);
-     GameMusic.play('menu');
-     GameMusic.stop();
    ========================================================================== */
 (function (global) {
 'use strict';
 
 /* ===========================================================================
-   THAM SỐ – muốn chỉnh thì sửa ở đây
+   THAM SỐ 
    ========================================================================= */
 var CFG = {
-  src: 'audio/nhac-nen.mp3',  /* đường dẫn tệp nhạc, tính từ game.html        */
-  gain: 0.45,                 /* hệ số chỉnh cho vừa tai: âm lượng thật =     */
-                              /* mức trong menu × gain. Bài nhạc to quá thì   */
-                              /* giảm số này (0,30), nhỏ quá thì tăng (0,60). */
-  fadeIn: 2.2,                /* giây – nhạc nổi lên dần                      */
-  fadeOut: 1.0,               /* giây – nhạc tắt dần                          */
-  themeVol: {                 /* mỗi màn hình một mức riêng                   */
+  src: 'audio/nhac-nen.mp3',  
+  gain: 0.45,                 
+                           
+                              
+  fadeIn: 2.2,               
+  fadeOut: 1.0,              
+  themeVol: {             
     menu: 1,
     campaign: 1,
-    library: 0.72             /* Thư viện: nhỏ hơn để đọc câu hỏi dài         */
+    library: 0.72          
   }
 };
 
 /* ===========================================================================
    TRẠNG THÁI
    ========================================================================= */
-var el = null;          /* thẻ <audio> dùng chung                             */
-var ready = false;      /* đã tạo được thẻ audio chưa                         */
-var failed = false;     /* thiếu tệp nhạc                                     */
+var el = null;          
+var ready = false;      
+var failed = false;     
 var playing = false;
 var theme = 'menu';
 var muted = false;
-var userVol = 0.2;      /* mức lấy từ nút "Nhạc nền" trong menu               */
+var userVol = 0.2;    
 var fadeTimer = null;
 var waitGesture = false;
 
@@ -62,7 +42,7 @@ function build() {
   try {
     el = new Audio();
     el.src = CFG.src;
-    el.loop = true;                 /* lặp vô tận                             */
+    el.loop = true;               
     el.preload = 'auto';
     el.volume = 0.0001;
     el.addEventListener('error', function () {
@@ -81,7 +61,7 @@ function target() {
   return Math.max(0, Math.min(1, userVol * CFG.gain * (t == null ? 1 : t)));
 }
 
-/* chuyển âm lượng dần dần (thẻ <audio> không có sẵn hiệu ứng này) */
+/* chuyển âm lượng dần dần */
 function fadeTo(to, secs) {
   if (!el) return;
   if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
@@ -138,7 +118,7 @@ var GameMusic = {
       playWhenAllowed();
       fadeTo(target(), CFG.fadeIn);
     } else {
-      fadeTo(target(), 0.7);        /* đổi màn hình → chỉnh mức cho mượt      */
+      fadeTo(target(), 0.7);    
     }
   },
 
