@@ -1,20 +1,19 @@
 /* ============================================================
    style.css – Giao diện website Bản đồ số Khởi nghĩa Ba Tơ
-   Muốn đổi màu chủ đạo: chỉ cần sửa các biến trong :root.
    ============================================================ */
 
 :root {
-  --red: #8c1d1d;        /* màu chủ đạo (đỏ cách mạng) */
+  --red: #8c1d1d;        
   --red-dark: #5e1212;
-  --gold: #d4a531;       /* màu nhấn (vàng) */
+  --gold: #d4a531;       
   --gold-soft: #f1dca0;
-  --paper: #f6efe2;      /* nền giấy */
+  --paper: #f6efe2;      
   --paper-2: #eee3cf;
   --line: #e3d7bf;
-  --ink: #2b2118;        /* màu chữ */
+  --ink: #2b2118;      
   --ink-soft: #6b5d50;
   --green: #2f7a4f;
-  --blue: #1f4e9c;      /* = màu nhóm "chong-my" trong data.js */
+  --blue: #1f4e9c;    
   --shadow: 0 10px 30px rgba(43, 33, 24, .18);
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --serif: 'Lora', Georgia, 'Times New Roman', serif;
@@ -109,7 +108,6 @@ a { color: var(--red); }
 .mode-btn:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .mode-btn.is-active { background: var(--gold); color: var(--ink); }
 
-/* Liên kết sang trang game – KHÔNG dùng class .mode-btn để main.js không coi là một chế độ */
 .mode-link {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 12px; border-radius: 9px; font-weight: 600; font-size: 13px;
@@ -334,7 +332,6 @@ a { color: var(--red); }
 @media (max-width: 900px) {
   body, .app { overflow-x: hidden; }
   
-  /* 1. Sửa Header: Đưa Logo + Tên lên trên, Tên người dùng xuống dưới, Menu vuốt ngang */
   .topbar { 
     flex-wrap: wrap; 
     padding: 10px; 
@@ -373,7 +370,6 @@ a { color: var(--red); }
   }
   .panel-inner { padding: 0; }
 
-  /* 3. Sửa thanh Dòng thời gian (Timeline) không bị tràn */
   .timeline { 
     left: 0; 
     right: 0;
@@ -389,7 +385,6 @@ a { color: var(--red); }
     align-items: flex-start; 
     gap: 8px; 
   }
-  /* Fix lỗi chữ bị cắt đuôi ở dòng Mốc 11/11 */
   .timeline-label { font-size: 14px; }
   .timeline-label small { white-space: normal; font-size: 12px; }
   
@@ -399,17 +394,14 @@ a { color: var(--red); }
   }
   .timeline-ticks span { 
     font-size: 9px; 
-    transform: translateX(-50%); /* Căn giữa năm */
+    transform: translateX(-50%); 
   }
   
-  /* 4. Ẩn bớt các thứ thừa */
   .legend { display: none; }
   
-  /* 5. Video và Ảnh tự động thu gọn */
   .gallery img { height: 200px; }
   iframe { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; }
   
-  /* 6. Màn hình chào */
   .welcome h1 { font-size: 30px; }
   .welcome-card { padding: 20px; }
   .toasts { right: 10px; left: 10px; top: auto; bottom: 16px; }
