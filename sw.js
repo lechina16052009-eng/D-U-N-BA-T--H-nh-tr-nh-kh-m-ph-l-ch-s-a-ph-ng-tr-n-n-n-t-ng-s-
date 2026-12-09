@@ -16,7 +16,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CORE  = 'batomap-core-'  + VERSION;   // mã nguồn + thư viện
 const MEDIA = 'batomap-media-v1';          // ảnh, âm thanh (giữ nguyên tên để khỏi tải lại)
 const TILES = 'batomap-tiles';              // ô bản đồ (giữ qua các phiên bản)
@@ -27,6 +27,7 @@ const MAX_TILES = 3000;                     // ~ 40–80 MB tùy loại bản đ
 const CORE_FILES = [
   './', 'index.html', 'game.html', 'style.css', 'main.js', 'data.js',
   'game-data.js', 'game-music.js', 'game-sfx.js', 'offline.js', 'manifest.webmanifest',
+  'khao-sat.html', 'khao-sat.css', 'khao-sat-cau-hoi.js',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/layers.png', 'vendor/leaflet/images/layers-2x.png',
   'vendor/leaflet/images/marker-icon.png', 'vendor/leaflet/images/marker-icon-2x.png',
