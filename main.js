@@ -620,7 +620,9 @@
         const p = Math.round((v.correct / v.total) * 100);
         return '<div class="bar-row"><div style="display:flex;justify-content:space-between"><span>' + esc(t) + '</span><span>' + p + '% (' + v.correct + '/' + v.total + ')</span></div><div class="bar"><i style="width:' + p + '%"></i></div></div>';
       }).join('') : '<p class="note">Chưa làm trắc nghiệm nào.</p>') +
+      '<div id="offlineBox" style="margin-top:18px"></div>' +
       '<button class="btn btn-ghost btn-sm" id="btnReset" style="margin-top:18px">Xóa dữ liệu của tôi</button>');
+    if (window.BatoOffline) window.BatoOffline.renderInto($('#offlineBox'));
 
     $('#btnReset').onclick = () => {
       if (confirm('Xóa toàn bộ điểm, huy hiệu, lịch sử của "' + u.name + '" trên máy này?')) {
@@ -650,7 +652,9 @@
     if (tab === 'online') {
       remoteTop(20)
         .then(rows => drawBoard(rows.map(r => ({ name: r.nickname, pts: r.points }))))
-        .catch(() => { $('#boardList').innerHTML = '<p class="note">Không tải được bảng xếp hạng online. Kiểm tra lại cấu hình Supabase.</p>'; });
+        .catch(() => { $('#boardList').innerHTML = '<p class="note">' + (navigator.onLine
+          ? 'Không tải được bảng xếp hạng online. Kiểm tra lại cấu hình Supabase.'
+          : 'Đang mất mạng nên chưa xem được bảng "Tất cả". Bảng "Hôm nay" và "Tổng điểm" vẫn dùng được; điểm của bạn sẽ tự gửi lên khi có mạng lại.') + '</p>'; });
       return;
     }
     const t = todayKey();
@@ -683,6 +687,8 @@
       });
     } catch (e) { console.warn('Supabase: không gửi được điểm', e); }
   }
+  // Có mạng trở lại → gửi điểm mới nhất lên bảng xếp hạng online
+  window.addEventListener('online', () => remoteSubmitDebounced());
   let submitTimer = null;
   function remoteSubmitDebounced() {
     if (!CONFIG.supabase.url) return;

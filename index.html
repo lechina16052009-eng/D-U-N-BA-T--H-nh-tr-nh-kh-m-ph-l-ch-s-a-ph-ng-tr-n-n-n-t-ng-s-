@@ -2,16 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8c1d1d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bản đồ số Khởi nghĩa Ba Tơ – Học lịch sử địa phương</title>
 <meta name="description" content="Website bản đồ số tương tác hỗ trợ học tập và tìm hiểu lịch sử địa phương Ba Tơ, Quảng Ngãi: địa điểm liên quan tới lịch sử, dòng thời gian, trắc nghiệm, tìm vị trí, huy hiệu, chơi game.">
 
 <!-- Phông chữ -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 
 <!-- Thư viện bản đồ Leaflet -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 
 <!-- Giao diện của nhóm -->
 <link rel="stylesheet" href="style.css">
@@ -110,7 +111,7 @@
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="main.js"></script>
 
@@ -118,7 +119,7 @@
 window.addEventListener('DOMContentLoaded', function () {
   var thieu = [];
   if (typeof SITE_DATA === 'undefined') thieu.push('<b>data.js</b> — tệp nội dung địa điểm');
-  if (typeof L === 'undefined')         thieu.push('<b>Leaflet</b> — thư viện bản đồ, tải từ Internet');
+  if (typeof L === 'undefined')         thieu.push('<b>Leaflet</b> — thư viện bản đồ (thư mục vendor/leaflet)');
   if (!getComputedStyle(document.documentElement).getPropertyValue('--red').trim())
                                         thieu.push('<b>style.css</b> — tệp giao diện');
   if (!thieu.length) return;
@@ -133,9 +134,10 @@ window.addEventListener('DOMContentLoaded', function () {
     '• ' + thieu.join('<br>• ') +
     '<div style="margin-top:12px;font-size:13px;opacity:.9">Cách sửa: giải nén hẳn thư mục ra ổ đĩa ' +
     '(đừng mở tệp thẳng từ bên trong file .zip), mở <b>cả thư mục</b> bằng VS Code rồi chuột phải ' +
-    '<b>index.html → Open with Live Server</b>. Nếu thiếu Leaflet thì kiểm tra lại kết nối Internet.</div>';
+    '<b>index.html → Open with Live Server</b>. Nếu thiếu Leaflet thì kiểm tra thư mục <b>vendor/</b> có nằm cạnh index.html không.</div>';
   document.body.appendChild(box);
 });
 </script>
+<script src="offline.js"></script>
 </body>
 </html>
