@@ -28,8 +28,8 @@
  
   const BADGES = [
     { id: 'tan-binh',      icon: '🎒', name: 'Tân binh',       desc: 'Bắt đầu hành trình khám phá',      check: () => true },
-    { id: 'nha-tham-hiem', icon: '🧭', name: 'Nhà thám hiểm',  desc: 'Xem đủ 10 di tích',                check: u => u.viewed.length >= 10 },
-    { id: 'bach-khoa',     icon: '🏛️', name: 'Bách khoa',      desc: 'Xem tất cả di tích',               check: u => u.viewed.length >= SITE_DATA.sites.length },
+    { id: 'nha-tham-hiem', icon: '🧭', name: 'Nhà thám hiểm',  desc: 'Xem đủ 10 địa điểm',                check: u => u.viewed.length >= 10 },
+    { id: 'bach-khoa',     icon: '🏛️', name: 'Bách khoa',      desc: 'Xem tất cả địa điểm',               check: u => u.viewed.length >= SITE_DATA.sites.length },
     { id: 'su-gia',        icon: '📜', name: 'Sử gia',         desc: 'Đúng từ 90% (tối thiểu 10 câu)',    check: u => u.quiz.total >= 10 && u.quiz.correct / u.quiz.total >= 0.9 },
     { id: 'tho-dia',       icon: '📍', name: 'Thổ địa',        desc: 'Tìm đúng 5 vị trí ngay lần đầu',   check: u => u.find.firstTry >= 5 },
     { id: 'kien-tri',      icon: '🔥', name: 'Kiên trì',       desc: 'Học 3 ngày liên tiếp',             check: u => u.streak.count >= 3 }
@@ -377,7 +377,7 @@
         '<span class="meta"><span class="name">' + esc(s.name) + '</span><span class="date">' + esc(s.date) + '</span></span>' +
         (v ? '<span class="viewed" title="Đã xem">✓</span>' : '') + '</button>';
     }).join('');
-    panel('<h2>📖 Khám phá di tích</h2>' +
+    panel('<h2>📖 Khám phá địa điểm</h2>' +
       '<p class="lead">Bấm vào ghim trên bản đồ hoặc chọn địa điểm bên dưới để xem ảnh, tư liệu. Lần đầu xem mỗi địa điểm được <b>+' + CONFIG.points.VIEW_SITE + ' điểm</b>. Đã xem <b>' + u.viewed.length + '/' + SITE_DATA.sites.length + '</b>.</p>' +
       '<div class="site-list">' + cards + '</div>');
     $$('.site-card').forEach(b => b.onclick = () => openSite(b.dataset.id));
@@ -408,11 +408,11 @@
       '<div style="margin-top:14px"><span class="tag tag-' + esc(s.category) + '">' + esc(c.label) + '</span></div>' +
       '<h2 style="margin-top:8px">' + esc(s.name) + '</h2>' +
       '<div class="detail-meta"><span>📅 ' + esc(s.date) + '</span><span>📌 ' + esc(s.address) + '</span></div>' +
-      '<div class="gallery">' + (imgs || '<div class="img-missing">Chưa có ảnh.<br>Thêm đường dẫn ảnh vào mục <b>images</b> của di tích này trong data.js</div>') + '</div>' +
+      '<div class="gallery">' + (imgs || '<div class="img-missing">Chưa có ảnh.<br>Thêm đường dẫn ảnh vào mục <b>images</b> của địa điểm này trong data.js</div>') + '</div>' +
       '<p class="detail-summary">' + esc(s.summary) + '</p>' +
-      '<div class="detail-html">' + (s.detail && s.detail.trim() ? s.detail : '<p class="placeholder">(Tư liệu chi tiết: nhóm điền vào mục <b>detail</b> của di tích này trong data.js – có thể dán đoạn văn, ảnh, video YouTube.)</p>') + '</div>' +
+      '<div class="detail-html">' + (s.detail && s.detail.trim() ? s.detail : '<p class="placeholder">(Tư liệu chi tiết: nhóm điền vào mục <b>detail</b> của địa điểm này trong data.js – có thể dán đoạn văn, ảnh, video YouTube.)</p>') + '</div>' +
       '<div class="sources"><b>Nguồn tư liệu</b>' + sources + '</div>' +
-      '<button class="btn btn-red btn-sm" id="btnQuizSite" style="margin-top:14px">✏️ Trắc nghiệm về di tích này</button>'
+      '<button class="btn btn-red btn-sm" id="btnQuizSite" style="margin-top:14px">✏️ Trắc nghiệm về địa điểm này</button>'
     );
 
     $$('.gallery img').forEach(img => {
@@ -488,7 +488,7 @@
     const site = q.siteId ? byId(q.siteId) : null;
     $('#quizFeedback').innerHTML =
       '<div class="explain">' + (ok ? '✅ Chính xác! ' : '❌ Chưa đúng. ') + esc(q.explain || '') +
-      (site ? ' <a href="#" id="explainSite">Xem di tích: ' + esc(site.name) + ' →</a>' : '') + '</div>' +
+      (site ? ' <a href="#" id="explainSite">Xem địa điểm: ' + esc(site.name) + ' →</a>' : '') + '</div>' +
       '<button class="btn btn-red btn-block" id="quizNext" style="margin-top:12px">' + (z.i + 1 < z.items.length ? 'Câu tiếp theo →' : 'Xem kết quả') + '</button>';
 
     if (site) {
@@ -504,7 +504,7 @@
 
   function quizResult() {
     const z = state.quiz, pct = Math.round((z.correct / z.items.length) * 100);
-    const msg = pct >= 90 ? 'Xuất sắc! Bạn nắm rất chắc nội dung.' : pct >= 60 ? 'Khá tốt! Xem lại các di tích để hoàn thiện nhé.' : 'Hãy khám phá thêm tư liệu ở chế độ Học rồi thử lại.';
+    const msg = pct >= 90 ? 'Xuất sắc! Bạn nắm rất chắc nội dung.' : pct >= 60 ? 'Khá tốt! Xem lại các địa điểm để hoàn thiện nhé.' : 'Hãy khám phá thêm tư liệu ở chế độ Học rồi thử lại.';
     panel('<div class="result-box"><div class="big">' + z.correct + '/' + z.items.length + '</div>' +
       '<p>Đúng ' + pct + '% · nhận <b>+' + z.earned + ' điểm</b></p>' +
       '<p class="lead" style="margin-top:8px">' + msg + '</p>' +
@@ -749,7 +749,7 @@
       if (!ok) console.warn('[data.js] Tọa độ không hợp lệ ở:', s.name);
       else {
         const k = s.coords.join(',');
-        if (coordsSeen[k]) console.warn('[data.js] Hai di tích trùng tọa độ:', coordsSeen[k], '&', s.name);
+        if (coordsSeen[k]) console.warn('[data.js] Hai địa điểm trùng tọa độ:', coordsSeen[k], '&', s.name);
         coordsSeen[k] = s.name;
       }
       if (!SITE_DATA.categories[s.category]) console.warn('[data.js] category không tồn tại:', s.category, 'ở', s.name);

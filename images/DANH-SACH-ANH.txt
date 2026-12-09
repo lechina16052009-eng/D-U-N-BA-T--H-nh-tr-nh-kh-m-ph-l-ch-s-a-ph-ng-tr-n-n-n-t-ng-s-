@@ -6,8 +6,8 @@ images/logo.png                    - Logo nhóm/trường, vuông 200x200, nền
 
 images/sites/song-lieng-1.jpg          - Sông Liêng
 
-Muốn thêm ảnh thứ 2, 3 cho một di tích: đặt tên -2.jpg, -3.jpg rồi thêm đường dẫn
-vào mục images của di tích đó trong data.js, ví dụ:
+Muốn thêm ảnh thứ 2, 3 cho một địa điểm: đặt tên -2.jpg, -3.jpg rồi thêm đường dẫn
+vào mục images của địa điểm đó trong data.js, ví dụ:
   images: ["images/sites/don-ba-to-1.jpg", "images/sites/don-ba-to-2.jpg"]
 
 Ảnh phải là ảnh tự chụp hoặc ảnh tư liệu công khai, luôn ghi nguồn trong mục sources.

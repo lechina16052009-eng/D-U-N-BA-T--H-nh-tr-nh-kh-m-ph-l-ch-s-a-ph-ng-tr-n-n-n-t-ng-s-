@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bản đồ số Khởi nghĩa Ba Tơ – Học lịch sử địa phương</title>
-<meta name="description" content="Website bản đồ số tương tác hỗ trợ học tập và tìm hiểu lịch sử địa phương Ba Tơ, Quảng Ngãi: di tích, dòng thời gian, trắc nghiệm, tìm vị trí, huy hiệu.">
+<meta name="description" content="Website bản đồ số tương tác hỗ trợ học tập và tìm hiểu lịch sử địa phương Ba Tơ, Quảng Ngãi: địa điểm, dòng thời gian, trắc nghiệm, tìm vị trí, huy hiệu.">
 
 <!-- Phông chữ (cần Internet; nếu không có vẫn chạy bằng phông hệ thống) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +113,7 @@
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   var thieu = [];
-  if (typeof SITE_DATA === 'undefined') thieu.push('<b>data.js</b> — tệp nội dung di tích');
+  if (typeof SITE_DATA === 'undefined') thieu.push('<b>data.js</b> — tệp nội dung địa điểm');
   if (typeof L === 'undefined')         thieu.push('<b>Leaflet</b> — thư viện bản đồ, tải từ Internet');
   if (!getComputedStyle(document.documentElement).getPropertyValue('--red').trim())
                                         thieu.push('<b>style.css</b> — tệp giao diện');
