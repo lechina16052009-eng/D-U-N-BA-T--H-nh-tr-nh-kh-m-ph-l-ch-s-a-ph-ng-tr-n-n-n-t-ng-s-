@@ -438,7 +438,7 @@ Từ căn cứ núi Cao Muôn, đội tích cực tập luyện rồi tiến v�
       sortKey: 19850101,
       summary: "Bảo tàng Khởi nghĩa Ba Tơ được xây dựng năm 1985 và chính thức khánh thành năm 1987, nơi trưng bày tư liệu, hiện vật về cuộc khởi nghĩa.",
       findPrompt: "Công trình trưng bày tư liệu, hiện vật về cuộc khởi nghĩa, xây dựng năm 1985, khánh thành năm 1987.",
-      images: ["images/sites/bao-tang-1.jpg","images/sites/bao-tang-2.jpg","images/sites/bao-tang-3.jpg","images/sites/bao-tang-4.jpg","images/sites/bao-tang-5.jpg"],
+      images: ["images/sites/bao-tang-1.jpg","images/sites/bao-tang-2.jpg","images/sites/bao-tang-3.jpg","images/sites/bao-tang-4.jpg","images/sites/bao-tang-5.jpg","images/sites/bao-tang-6.jpg"],
       detail: `
       <h4>1. Thông tin chung:</h4>
       <p style="white-space: pre-line;"> <b>Tên gọi</b>: Bảo tàng Khởi nghĩa Ba Tơ
@@ -870,6 +870,13 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
       options: ["Mua sắm, giải trí.", "Giáo dục truyền thống yêu nước.", "Ẩm thực đường phố.", "Thể thao mạo hiểm."],
       answer: 1,
       explain: "Bảo tàng là \"địa chỉ đỏ\" để giáo dục truyền thống yêu nước và lòng tự hào dân tộc, nhất là cho thế hệ trẻ. Mỗi năm bảo tàng đón khoảng 20.000 lượt khách, phần lớn là học sinh."
+    },
+    {
+      id: "q92", topic: "Tìm hiểu bảo tàng", siteId: "bao-tang",
+      text: "Bảo tàng Khởi nghĩa Ba Tơ được xây dựng vào năm nào?",
+      options: ["Năm 1945.", "Năm 1975.", "Năm 1985.", "Năm 2010."],
+      answer: 2,
+      explain: "Bảo tàng Khởi nghĩa Ba Tơ được xây dựng năm 1985 và khánh thành năm 1987, ngay tại khu vực đồn Ba Tơ cũ, liền kề sân vận động nơi thành lập Đội du kích Ba Tơ. Năm 2010 là năm khởi công xây mới Tượng đài Khởi nghĩa Ba Tơ, không phải bảo tàng."
     },
         {
       id: "q26", topic: "Căn cứ & hậu cần", siteId: "don-ba-to",
