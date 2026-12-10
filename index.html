@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 
 <!-- Giao diện của nhóm -->
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -92,6 +92,7 @@
 
       <!-- Thanh dòng thời gian -->
       <div class="timeline" id="timeline">
+        <button type="button" class="tl-expand" id="tlExpand" title="Mở dòng thời gian">🕒 <span>Dòng thời gian</span> ▴</button>
         <div class="timeline-head">
           <div class="timeline-label" id="tlLabel">Tất cả địa điểm</div>
           <div class="timeline-actions">
@@ -99,11 +100,17 @@
             <button id="tlPlay" class="icon-btn" title="Tự động chạy dòng thời gian">▶</button>
             <button id="tlNext" class="icon-btn" title="Mốc sau">›</button>
             <button id="tlAll" class="icon-btn text" title="Hiện tất cả địa điểm">Tất cả</button>
+            <button id="tlCollapse" class="icon-btn" title="Thu gọn dòng thời gian" aria-label="Thu gọn dòng thời gian">▾</button>
           </div>
         </div>
         <input type="range" id="tlRange" min="0" max="0" value="0" aria-label="Dòng thời gian">
         <div class="timeline-ticks" id="tlTicks"></div>
       </div>
+
+      <!-- Nút đóng/mở bảng nội dung (bên phải trên máy tính/xoay ngang, bên dưới khi điện thoại dựng đứng) -->
+      <button type="button" class="panel-toggle" id="panelToggle" aria-controls="panel" aria-expanded="true" title="Thu gọn bảng nội dung">
+        <span class="pt-ico">›</span><span class="pt-txt">Thu gọn</span>
+      </button>
     </section>
 
     <aside class="panel" id="panel"></aside>
@@ -113,8 +120,8 @@
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="data.js?v=4"></script>
-<script src="main.js?v=8"></script>
+<script src="data.js?v=5"></script>
+<script src="main.js?v=9"></script>
 
 <script>
 window.addEventListener('DOMContentLoaded', function () {

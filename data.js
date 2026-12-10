@@ -239,7 +239,7 @@ Trước đó, <b>năm 1980</b>, các địa điểm thuộc quần thể di tí
       sortKey: 19450311.1,
       summary: "Nha Kiểm Lý (thị trấn Ba Tơ ngày nay) là nơi vào đêm 11/3/1945 các lực lượng nổi dậy bắt tên kiểm lý Bùi Danh Ngũ, thu toàn bộ hồ sơ, tài liệu, vũ khí.",
       findPrompt: "Nơi lực lượng nổi dậy bắt tên kiểm lý Bùi Danh Ngũ, thu toàn bộ hồ sơ, tài liệu, vũ khí đêm 11/3/1945.",
-      images: ["images/sites/nha-kiem-ly-1.jpg","images/sites/nha-kiem-ly-2.jpg"],
+      images: ["images/sites/nha-kiem-ly-1.jpg","images/sites/nha-kiem-ly-2.jpg","images/sites/nha-kiem-ly-3.jpg","images/sites/nha-kiem-ly-4.jpg"],
       detail: `
             <h4>1. Vị trí</h4>
       <p style="white-space: pre-line;">Nha Kiểm lý nằm ở trung tâm châu lỵ Ba Tơ xưa, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. <b>Trước năm 1945</b>, đây là cơ quan cai trị của chính quyền thực dân – phong kiến tại châu Ba Tơ.
