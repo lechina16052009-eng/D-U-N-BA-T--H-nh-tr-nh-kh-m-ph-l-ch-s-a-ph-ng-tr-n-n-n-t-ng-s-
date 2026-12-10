@@ -5,7 +5,7 @@
 
 const VERSION = 'v2';
 const CORE  = 'batomap-core-'  + VERSION;
-const MEDIA = 'batomap-media-v2';
+const MEDIA = 'batomap-media-v3';
 const TILES = 'batomap-tiles';
 const MAX_TILES = 3000;
 
