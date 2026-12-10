@@ -755,7 +755,7 @@
   /* ============================================================
      13. ĐĂNG NHẬP BẰNG BIỆT DANH & KHỞI ĐỘNG
      ============================================================ */
-  function login(name) {
+  function login(name, quiet) {
     name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
     if (name.length < 2) { toast('Biệt danh cần ít nhất 2 ký tự', 'warn'); return; }
 
@@ -775,7 +775,8 @@
     setMode('learn');
     setTimeout(() => state.map.invalidateSize(), 120);
 
-    toast('Xin chào ' + name + '! Chúc bạn học vui.', '');
+    try { sessionStorage.setItem('batomap-session', name); } catch (e) {}
+    if (!quiet) toast('Xin chào ' + name + '! Chúc bạn học vui.', '');
     checkBadges();
     remoteSubmitDebounced();
   }
@@ -831,6 +832,13 @@
     $$('.mode-btn').forEach(b => b.onclick = () => setMode(b.dataset.mode));
     window.addEventListener('resize', () => { if (state.map) { state.map.invalidateSize(); hideOverlappingTicks(); } });
     initPresent();
+    // Từ trang Game quay lại (hoặc tải lại trang) trong cùng phiên: vào thẳng bản đồ, không bắt đặt lại biệt danh
+    let back = null;
+    try { back = sessionStorage.getItem('batomap-session'); } catch (e) {}
+    if (back && Object.prototype.hasOwnProperty.call(db.users, back)) {
+      $('#welcome').classList.add('is-hidden'); $('#welcome').hidden = true;
+      login(back, true);
+    }
   }
 
   /* ============================================================
