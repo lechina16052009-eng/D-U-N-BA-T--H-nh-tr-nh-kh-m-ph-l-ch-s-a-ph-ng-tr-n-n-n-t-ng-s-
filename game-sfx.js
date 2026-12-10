@@ -6,13 +6,13 @@
 
 var CFG = {
   dir: 'audio/sfx/',
-  gain: 0.22,      
-  pool: 3          
+  gain: 0.22,
+  pool: 3
 };
 
 var NAMES = ['click','correct','wrong','hit','bighit','heal','block','ult','win','lose','ach'];
 
-var bank = null;  
+var bank = null;
 var muted = false;
 
 function build() {
@@ -41,12 +41,10 @@ function make(name) {
 
 var GameSfx = {
 
-  
   preload: function () { build(); },
 
   setMuted: function (b) { muted = !!b; },
 
-  /* 0 → 1 */
   setVolume: function (v) {
     CFG.gain = Math.max(0, Math.min(1, Number(v) || 0));
     if (!bank) return;
@@ -54,7 +52,7 @@ var GameSfx = {
   },
 
   play: function (name) {
-    if (muted) return true;            
+    if (muted) return true;
     build();
     var s = bank[name];
     if (!s || s.bad) return false;

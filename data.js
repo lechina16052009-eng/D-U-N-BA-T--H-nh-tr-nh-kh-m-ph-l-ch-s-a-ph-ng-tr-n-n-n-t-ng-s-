@@ -97,7 +97,7 @@ Di tích gắn với Bảo tàng Khởi nghĩa Ba Tơ. Bảo tàng lưu giữ h�
       name: "Nhà đồng chí Trần Quý Hai",
       category: "khoi-nghia",
       address: "Xã Ba Tơ, tỉnh Quảng Ngãi",
-      coords: [14.7673056, 108.7358889], 
+      coords: [14.7673056, 108.7358889],
       needsCheck: false,
       date: "10/3/1945",
       sortKey: 19450310,
@@ -159,15 +159,15 @@ Tỉnh yêu cầu hoàn thành và đưa vào khai thác <b>trước ngày 1/3/2
   { name: "5. Thông tấn xã Việt Nam – “80 năm Ngày Khởi nghĩa Ba Tơ: Vang mãi hào khí Ba Tơ” (10/3/2025)", url: "https://nvsk.vnanet.vn/80-nam-ngay-khoi-nghia-ba-to-vang-mai-hao-khi-ba-to-1-163178.vna" },
   { name: "6. Báo Văn hóa – “Quảng Ngãi: Kỷ niệm 110 năm Ngày sinh Trung tướng Trần Quý Hai” (20/5/2023)", url: "https://baovanhoa.vn/doi-song/quang-ngai-ky-niem-110-nam-ngay-sinh-trung-tuong-tran-quy-hai-56675.html" },
   { name: "7. Báo Đắk Lắk – “Thăm Di tích quốc gia đặc biệt Khởi nghĩa Ba Tơ” (2/6/2024)", url: "https://baodaklak.vn/chinh-tri/lich-su-truyen-thong/202406/tham-di-tich-quoc-gia-dac-bietkhoi-nghia-ba-to-5861ce8/" },
-    ],    
+    ],
   },
-    
+
     {
       id: "don-ba-to",
       name: "Đồn Ba Tơ",
       category: "khoi-nghia",
       address: "Xã Ba Tơ, tỉnh Quảng Ngãi",
-      coords: [14.76306, 108.73025],  
+      coords: [14.76306, 108.73025],
       needsCheck: false,
       date: "Đêm 11/3/1945",
       sortKey: 19450311.2,
@@ -226,14 +226,14 @@ Trước đó, <b>năm 1980</b>, các địa điểm thuộc quần thể di tí
   { name: "12. Báo Văn hóa – “Quy hoạch Di tích quốc gia đặc biệt Địa điểm về cuộc khởi nghĩa Ba Tơ thành điểm du lịch tham quan về nguồn đặc sắc” (27/12/2024)", url: "https://baovanhoa.vn/quy-hoach-di-tich-quoc-gia-dac-biet-dia-diem-ve-cuoc-khoi-nghia-ba-to-thanh-diem-du-lich-tham-quan-ve-nguon-dac-sac-117089.html" },
   { name: "13. Báo Sài Gòn Giải Phóng – “Kỷ niệm 50 năm ngày Giải phóng Ba Tơ (Quảng Ngãi)” (10/2022)", url: "https://www.sggp.org.vn/ky-niem-50-nam-ngay-giai-phong-ba-to-quang-ngai-post656782.html" },
   { name: "14. Báo Văn hóa – “Bảo tàng Khởi nghĩa Ba Tơ đón khách trở lại từ ngày 8.3” (6/3/2025)", url: "https://baovanhoa.vn/bao-tang-khoi-nghia-ba-to-don-khach-tro-lai-tu-ngay-83-122998.html" },
-],  
+],
     },
     {
       id: "nha-kiem-ly",
       name: "Nha Kiểm Lý",
       category: "khoi-nghia",
       address: "Gần Đồn Ba Tơ và bờ sông Liêng, xã Ba Tơ, tỉnh Quảng Ngãi",
-      coords: [14.763583, 108.732333],  
+      coords: [14.763583, 108.732333],
       needsCheck: false,
       date: "Đêm 11/3/1945",
       sortKey: 19450311.1,
@@ -276,7 +276,7 @@ Hiện nay, Nha Kiểm lý là một trong 11 địa điểm thuộc Di tích qu
   { name: "6. Báo Pháp luật Việt Nam – “Những địa chỉ đỏ trên quê hương Cách mạng Quảng Ngãi”", url: "https://baophapluat.vn/nhung-dia-chi-do-tren-que-huong-cach-mang-quang-ngai-post400598.html" },
   { name: "7. Báo Sài Gòn Giải Phóng – “Triển lãm chuyên đề lịch sử về Khởi nghĩa Ba Tơ” (3/2025)", url: "https://www.sggp.org.vn/trien-lam-chuyen-de-lich-su-ve-khoi-nghia-ba-to-post785341.html" },
   { name: "8. Báo Sài Gòn Giải Phóng – “Kỷ niệm 80 năm Ngày Khởi nghĩa Ba Tơ và 50 năm Ngày Giải phóng tỉnh Quảng Ngãi”", url: "https://www.sggp.org.vn/ky-niem-80-nam-ngay-khoi-nghia-ba-to-va-50-nam-ngay-giai-phong-tinh-quang-ngai-post785715.html" },
-   ],   
+   ],
  },
     {
       id:"san-van-dong",
@@ -368,7 +368,7 @@ Trong thời kỳ chuẩn bị lực lượng, sông Liêng gắn với hoạt �
       name: "Bãi Hang Én",
       category: "khoi-nghia",
       address: "Xã Ba Tơ, tỉnh Quảng Ngãi",
-      coords: [14.76775, 108.72936],   
+      coords: [14.76775, 108.72936],
       needsCheck: false,
       date: "Khuya 14/3/1945",
       sortKey: 19450314,
@@ -424,7 +424,7 @@ Từ căn cứ núi Cao Muôn, đội tích cực tập luyện rồi tiến v�
   { name: "8. Báo Sài Gòn Giải Phóng – “Quảng Ngãi đón nhận bằng công nhận di tích quốc gia đặc biệt địa điểm cuộc khởi nghĩa Ba Tơ” (9/3/2018)", url: "https://www.sggp.org.vn/quang-ngai-don-nhan-bang-cong-nhan-di-tich-quoc-gia-dac-biet-dia-diem-cuoc-khoi-nghia-ba-to-post468725.html" },
   { name: "9. Báo Dân trí – “Địa điểm khởi nghĩa Ba Tơ được xếp hạng di tích quốc gia đặc biệt” (10/3/2018)", url: "https://dantri.com.vn/thoi-su/dia-diem-khoi-nghia-ba-to-duoc-xep-hang-di-tich-quoc-gia-dac-biet-20180310105020403.htm" },
   { name: "10. Báo Điện tử Chính phủ – “Di tích khởi nghĩa Ba Tơ là di tích quốc gia đặc biệt”", url: "https://baochinhphu.vn/di-tich-khoi-nghia-ba-to-la-di-tich-quoc-gia-dac-biet-102235685.htm" },
-   ],  
+   ],
     },
 
     {
@@ -496,7 +496,7 @@ Bức phù điêu khắc họa hình ảnh các du kích Ba Tơ với gậy gộ
   { name: "8. Báo Nhân Dân – “Đội du kích Ba Tơ ngày ấy...”",url:"https://nhandan.vn/doi-du-kich-ba-to-ngay-ay-post218986.html"},
   { name: "9. Báo Sài Gòn Giải Phóng – “Triển lãm chuyên đề lịch sử về Khởi nghĩa Ba Tơ” (10/3/2025); “ATK Ba Tơ – Bệ phóng từ lịch sử” (2015). Báo Nhân Dân – “Đội du kích Ba Tơ ngày ấy...”",url:"https://www.sggp.org.vn/trien-lam-chuyen-de-lich-su-ve-khoi-nghia-ba-to-post785341.html"},
   { name: "10. VOV – “Quảng Ngãi: Cải tạo nhiều công trình hướng tới Kỷ niệm 80 năm Ngày Khởi nghĩa Ba Tơ” (2/2025)",url:"https://vov.vn/chinh-tri/quang-ngai-huong-toi-le-ky-niem-80-nam-ngay-khoi-nghia-ba-to-post1157477.vov"},
-     ]    
+     ]
      },
     {
       id: "tuong-dai",
@@ -546,14 +546,14 @@ Tượng đài nằm tại Quảng trường 11/3, thuộc khu vực trung tâm 
   { name: "4. Báo Tuổi Trẻ – “Quảng Ngãi tổ chức chương trình du lịch Ba Tơ” (15/12/2015)", url: "https://tuoitre.vn/quang-ngai-to-chuc-chuong-trinh-du-lich-ba-to-1020550.htm" },
   { name: "5. Báo Nhân Dân – “Di tích lịch sử ‘Địa điểm về cuộc khởi nghĩa Ba Tơ’ đón nhận Bằng xếp hạng di tích quốc gia”", url: "https://nhandan.vn/di-tich-lich-su-dia-diem-ve-cuoc-khoi-nghia-ba-to-don-nhan-bang-xep-hang-di-tich-quoc-gia-post318299.html" },
   { name: "6. Báo Sài Gòn Giải Phóng – “Dâng hoa, dâng hương kỷ niệm 81 năm Khởi nghĩa Ba Tơ” (3/2026)", url: "https://www.sggp.org.vn/dang-hoa-dang-huong-ky-niem-81-nam-khoi-nghia-ba-to-post842373.html" },
-   ],    
+   ],
     },
     {
       id: "nghia-trang-liet-si",
       name: "Nghĩa trang liệt sĩ Ba Tơ",
       category: "tuong-niem",
       address: "Xã Ba Tơ, tỉnh Quảng Ngãi",
-      coords: [14.75868, 108.73395], 
+      coords: [14.75868, 108.73395],
       needsCheck: false,
       date: "1990",
       sortKey: 19900101,
@@ -748,8 +748,7 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
       answer: 0,
       explain: "Đây là số quân địch bị tiêu diệt và bắt sống trong toàn chiến dịch giải phóng Ba Tơ."
     },
-   
-   
+
     {
       id: "q09", topic: "Kháng chiến chống Mỹ", siteId: "da-ban",
       text: "Ba Tơ trở thành huyện thứ mấy của tỉnh Quảng Ngãi được giải phóng hoàn toàn?",
@@ -764,7 +763,7 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
       answer: 0,
       explain: "Ngày 30/10 hằng năm được ghi nhớ là ngày giải phóng Ba Tơ, đánh dấu thắng lợi lịch sử quan trọng của địa phương."
     },
-    
+
     {
       id: "q11", topic: "Chuẩn bị & lãnh đạo", siteId: "lo-gach-nuoc-nang",
       text: "Vì sao cuối tháng 12/1944, Tỉnh ủy lâm thời Quảng Ngãi được thành lập lại?",
@@ -772,7 +771,7 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
       answer: 0,
       explain: "Do phong trào cách mạng trong tỉnh ngày càng phát triển, cần có tổ chức Đảng lãnh đạo sâu sát hơn để đáp ứng tình hình mới."
     },
-   
+
     {
       id: "q12", topic: "Căn cứ & hậu cần", siteId: "lo-gach-nuoc-nang",
       text: "Lò gạch Nước Năng nằm ở đâu?",
@@ -1193,7 +1192,7 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
       answer: 1,
       explain: "Dù bị thực dân Pháp quản thúc trong Căng an trí, các chiến sĩ cách mạng vẫn bí mật gây dựng tổ chức. Đầu năm 1942, chi bộ Đảng trong Căng an trí được thành lập."
     },
-  
+
   {
   id: "q71", topic: "Vị trí & địa lý", siteId: "song-lieng",
   text: "Sông Liêng có chiều dài khoảng bao nhiêu km?",
@@ -1341,6 +1340,6 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
       answer: 2,
       explain: "“Chiến dịch 500 ngày đêm” tìm kiếm, quy tập và xác định danh tính liệt sĩ kéo dài từ 15/3/2026 đến 27/7/2027."
     },
-    
+
   ]
 };
