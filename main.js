@@ -414,6 +414,7 @@
 
   function openSite(id) {
     stopAudio();
+    ensurePanelOpen();
     const s = byId(id); if (!s) return;
     const u = state.user;
     const c = SITE_DATA.categories[s.category] || { label: s.category };
@@ -829,9 +830,10 @@
     renderRecent();
     form.addEventListener('submit', e => { e.preventDefault(); login(input.value); });
     $('#userChip').onclick = showWelcome;
-    $$('.mode-btn').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+    $$('.mode-btn').forEach(b => b.onclick = () => { ensurePanelOpen(); setMode(b.dataset.mode); });
     window.addEventListener('resize', () => { if (state.map) { state.map.invalidateSize(); hideOverlappingTicks(); } });
     initPresent();
+    initCollapsibles();
     // Từ trang Game quay lại (hoặc tải lại trang) trong cùng phiên: vào thẳng bản đồ, không bắt đặt lại biệt danh
     let back = null;
     try { back = sessionStorage.getItem('batomap-session'); } catch (e) {}
@@ -840,6 +842,42 @@
       login(back, true);
     }
   }
+
+  /* ============================================================
+     Đóng/mở bảng nội dung và dòng thời gian (cho điện thoại gọn, dễ nhìn bản đồ)
+     Trạng thái được nhớ lại cho lần mở sau.
+     ============================================================ */
+  const UI_KEY = 'batomap-ui';
+  function uiPrefs() { try { return JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (e) { return {}; } }
+  function saveUi(k, v) { const p = uiPrefs(); p[k] = v; try { localStorage.setItem(UI_KEY, JSON.stringify(p)); } catch (e) {} }
+  const isPortraitPhone = () => matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
+
+  function setPanelOpen(open, remember) {
+    document.body.classList.toggle('panel-closed', !open);
+    const b = $('#panelToggle');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.title = open ? 'Thu gọn bảng nội dung' : 'Mở bảng nội dung';
+    $('.pt-txt', b).textContent = open ? 'Thu gọn' : 'Mở bảng';
+    $('.pt-ico', b).textContent = isPortraitPhone() ? (open ? '▾' : '▴') : (open ? '›' : '‹');
+    if (remember) saveUi('panelClosed', !open);
+    setTimeout(() => { if (state.map) { state.map.invalidateSize(); hideOverlappingTicks(); } }, 60);
+  }
+  function setTimelineOpen(open, remember) {
+    $('#timeline').classList.toggle('is-collapsed', !open);
+    if (remember) saveUi('tlClosed', !open);
+    if (open) setTimeout(hideOverlappingTicks, 30);
+  }
+  function initCollapsibles() {
+    const p = uiPrefs();
+    setPanelOpen(!p.panelClosed, false);
+    setTimelineOpen(!p.tlClosed, false);
+    $('#panelToggle').onclick = () => setPanelOpen(document.body.classList.contains('panel-closed'), true);
+    $('#tlCollapse').onclick = () => setTimelineOpen(false, true);
+    $('#tlExpand').onclick = () => setTimelineOpen(true, true);
+    window.addEventListener('resize', () => setPanelOpen(!document.body.classList.contains('panel-closed'), false));
+  }
+  // Bấm ghim / đổi chế độ khi bảng đang đóng thì tự mở bảng để xem nội dung
+  function ensurePanelOpen() { if (document.body.classList.contains('panel-closed')) setPanelOpen(true, true); }
 
   /* ============================================================
      14. CHẾ ĐỘ TRÌNH CHIẾU (TOÀN MÀN HÌNH) – để chiếu lên tivi/máy chiếu

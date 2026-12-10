@@ -209,6 +209,27 @@ a { color: var(--red); }
 .icon-btn.text { width: auto; padding: 0 10px; font-size: 12px; }
 .icon-btn:hover { background: #e2d4b8; }
 .icon-btn.is-active { background: var(--red); color: #fff; }
+/* Thu gọn dòng thời gian thành 1 nút nhỏ */
+.tl-expand { display: none; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--ink); padding: 2px 4px; }
+.timeline.is-collapsed { width: auto; max-width: none; right: auto; padding: 6px 10px; }
+.timeline.is-collapsed .tl-expand { display: inline-flex; }
+.timeline.is-collapsed > :not(.tl-expand) { display: none; }
+
+/* Nút đóng/mở bảng nội dung bên phải */
+.panel-toggle {
+  position: absolute; z-index: 650; right: 0; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 4px;
+  background: var(--red); color: #fff; font-weight: 700; font-size: 13px;
+  padding: 14px 6px; border-radius: 10px 0 0 10px; box-shadow: var(--shadow);
+}
+.panel-toggle .pt-ico { font-size: 20px; line-height: 1; }
+.panel-toggle .pt-txt { display: none; }
+.panel-toggle:hover { background: var(--red-dark); }
+body.panel-closed .layout { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; }
+body.panel-closed .panel { display: none; }
+body.panel-closed .panel-toggle { padding: 12px 10px; }
+body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertical-rl; transform: rotate(180deg); }
+
 #tlRange { width: 100%; accent-color: var(--red); cursor: pointer; margin: 4px 0 0; }
 .timeline-ticks { position: relative; height: 14px; }
 .timeline-ticks span { position: absolute; top: 0; font-size: 10px; color: var(--ink-soft); }
@@ -409,6 +430,21 @@ body.is-present .toasts { zoom: 1.2; }
 
   .legend { display: none; }
 
+  /* Điện thoại dựng đứng: bảng nội dung nằm dưới bản đồ → nút đóng/mở ở mép dưới bản đồ */
+  .panel-toggle {
+    top: auto; bottom: 0; right: auto; left: 50%; transform: translateX(-50%);
+    padding: 3px 14px; border-radius: 10px 10px 0 0; font-size: 12px;
+  }
+  .panel-toggle .pt-txt { display: inline; }
+  .panel-toggle .pt-ico { font-size: 14px; }
+  body.panel-closed .panel-toggle { padding: 6px 16px; }
+  body.panel-closed .panel-toggle .pt-txt { writing-mode: horizontal-tb; transform: none; }
+  /* chừa chỗ cho nút ở giữa mép dưới */
+  .timeline { bottom: 30px; }
+  .timeline.is-collapsed { bottom: 30px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .tl-expand { font-size: 13px; padding: 4px 6px; }
+
   .stat .v { font-size: 22px; }
   .badge { padding: 8px 4px; }
   .gallery img { height: 180px; }
@@ -446,8 +482,14 @@ body.is-present .toasts { zoom: 1.2; }
   .panel-inner { padding: 10px 12px 20px; }
   .panel h2 { font-size: 17px; }
 
-  .timeline { padding: 4px 8px 0; }
-  .icon-btn { width: 26px; height: 26px; }
+  .timeline { padding: 4px 8px 0; bottom: 6px; right: 44px; }
+  .icon-btn { width: 30px; height: 30px; }
+  /* Xoay ngang: nút đóng/mở trở lại mép phải bản đồ, dạng dọc */
+  .panel-toggle { top: 50%; bottom: auto; left: auto; right: 0; transform: translateY(-50%); padding: 14px 6px; border-radius: 10px 0 0 10px; }
+  .panel-toggle .pt-txt { display: none; }
+  .panel-toggle .pt-ico { font-size: 20px; }
+  body.panel-closed .panel-toggle { padding: 12px 8px; }
+  body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertical-rl; transform: rotate(180deg); }
   .leaflet-control-layers, .leaflet-control-zoom { transform: scale(.85); transform-origin: top right; }
 
   .toasts { left: auto; right: max(10px, env(safe-area-inset-right)); top: 44px; bottom: auto; width: 46%; }
