@@ -9,7 +9,9 @@
    • Mã nguồn (html, js, css, data.js): có mạng thì luôn lấy bản mới nhất
      (chờ tối đa 4 giây), mất mạng hoặc mạng quá chậm thì lấy bản đã lưu.
      → Sửa code xong, đẩy lên là người dùng thấy ngay, KHÔNG cần đổi số phiên bản.
-   • Ảnh, phông chữ, âm thanh: lấy từ bộ nhớ, chưa có thì tải và lưu.
+   • Ảnh trong images/: hiện ngay bản đã lưu, đồng thời kiểm tra bản mới trên mạng
+     → đổi/thay ảnh cùng tên thì lần mở sau sẽ thấy ảnh mới.
+   • Phông chữ, âm thanh: lấy từ bộ nhớ, chưa có thì tải và lưu.
    • Ô bản đồ (tile): ô nào đã xem khi có mạng thì được lưu lại
      (tối đa MAX_TILES ô); ô chưa từng xem thì hiện ô xám báo offline.
    • Bảng xếp hạng online (Supabase): luôn cần mạng, không lưu.
@@ -18,7 +20,7 @@
 
 const VERSION = 'v3';
 const CORE  = 'batomap-core-'  + VERSION;   // mã nguồn + thư viện
-const MEDIA = 'batomap-media-v1';          // ảnh, âm thanh (giữ nguyên tên để khỏi tải lại)
+const MEDIA = 'batomap-media-v2';          // ảnh, âm thanh (v2: xóa ảnh cũ bị lưu sai sau khi đổi tên ảnh bảo tàng)
 const TILES = 'batomap-tiles';              // ô bản đồ (giữ qua các phiên bản)
 const MAX_TILES = 3000;                     // ~ 40–80 MB tùy loại bản đồ
 
@@ -80,6 +82,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;   // Supabase, YouTube…: để trình duyệt tự xử lý
 
   if (/\.(mp3|m4a|ogg|wav)$/i.test(url.pathname)) { event.respondWith(audio(req, event)); return; }
+  if (/^\/(.*\/)?images\//.test(url.pathname) && /\.(jpe?g|png|gif|webp|svg)$/i.test(url.pathname)) { event.respondWith(staleWhileRevalidate(req, event)); return; }
   if (/\.(jpe?g|png|gif|webp|svg|woff2?)$/i.test(url.pathname)) { event.respondWith(cacheFirst(req, MEDIA, event)); return; }
   event.respondWith(networkFirst(req));
 });
@@ -114,6 +117,20 @@ async function cacheFirst(req, name, event) {
   } catch (e) {
     return new Response('', { status: 504, statusText: 'Offline' });
   }
+}
+
+/* Ảnh: trả bản đã lưu ngay (chạy được offline), rồi tải lại ngầm để cập nhật bộ nhớ.
+   Nhờ vậy khi nhóm đổi tên/thay ảnh (vd bao-tang-1.jpg), người dùng không bị kẹt ảnh cũ mãi. */
+async function staleWhileRevalidate(req, event) {
+  const key = new URL(req.url); key.search = '';
+  const cached = await caches.match(key.href, { ignoreSearch: true });
+  const fresh = fetch(req, { cache: 'no-cache' }).then(async res => {
+    if (res.ok) await (await caches.open(MEDIA)).put(key.href, res.clone());
+    return res;
+  });
+  if (cached) { event.waitUntil(fresh.catch(() => {})); return cached; }
+  try { return await fresh; }
+  catch (e) { return new Response('', { status: 504, statusText: 'Offline' }); }
 }
 
 /* Âm thanh: trình duyệt hay xin từng đoạn (Range) → tự cắt đoạn từ tệp đã lưu */
