@@ -8,7 +8,6 @@
 <title>Đại chiến lịch sử Ba Tơ – Game học lịch sử địa phương</title>
 <meta name="description" content="Game đối kháng theo lượt giúp học nội dung cuộc Khởi nghĩa Ba Tơ: câu hỏi 4 đáp án, đúng–sai, chọn nhiều đáp án và xếp thứ tự thời gian."/>
 
-
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 
 <style>
@@ -16,16 +15,16 @@
    BẢNG MÀU
    ============================================================ */
 :root{
-  --red:#8c1d1d;        
+  --red:#8c1d1d;
   --red-dark:#5e1212;
   --red-soft:#fbe4e4;
-  --gold:#d4a531;         
+  --gold:#d4a531;
   --gold-soft:#f1dca0;
-  --gold-deep:#8a6612;    
-  --paper:#f6efe2;      
+  --gold-deep:#8a6612;
+  --paper:#f6efe2;
   --paper-2:#eee3cf;
   --line:#e3d7bf;
-  --ink:#2b2118;        
+  --ink:#2b2118;
   --ink-soft:#6b5d50;
   --ink-faint:#9b8d7e;
   --green:#2f7a4f;
@@ -62,7 +61,7 @@ a{color:inherit;text-decoration:none;}
   30%,50%,70%{transform:translate(-10px,3px) rotate(-.4deg)}40%,60%{transform:translate(10px,-2px) rotate(.4deg)}}
 
 /* ============================================================
-   THANH TIÊU ĐỀ 
+   THANH TIÊU ĐỀ
    ============================================================ */
 .gamebar{
   flex-shrink:0;display:flex;align-items:center;gap:12px;padding:8px 14px;
@@ -286,7 +285,6 @@ a{color:inherit;text-decoration:none;}
 .log-empty{color:var(--ink-faint);font-style:italic;text-align:center;padding:9px 0;}
 .play-area{flex:1;min-height:0;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:3px 0;}
 
-/* ---------- Bảng chọn đòn ---------- */
 .action-panel{width:min(720px,100%);display:flex;flex-direction:column;gap:10px;animation:pop .22s ease-out;}
 @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
@@ -358,7 +356,6 @@ a{color:inherit;text-decoration:none;}
 .option-btn.wrong .option-letter{background:var(--red);color:#fff;}
 .option-btn.missed{border-color:var(--green);border-style:dashed;background:#f3faf5;}
 
-/* Đúng / Sai */
 .tf-row{display:flex;gap:10px;margin-bottom:12px;}
 .tf-btn{flex:1;padding:18px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);
   font-family:var(--serif);font-size:17px;font-weight:700;transition:.15s;color:var(--ink);}
@@ -370,7 +367,6 @@ a{color:inherit;text-decoration:none;}
 .tf-btn.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red);}
 .tf-btn.dim{opacity:.4;}
 
-/* Xếp thứ tự */
 .order-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
 .order-btn{display:flex;align-items:flex-start;gap:11px;width:100%;padding:11px 13px;border-radius:12px;
   background:var(--card);border:2px solid var(--line);color:var(--ink);font-size:13px;font-weight:500;
@@ -443,7 +439,6 @@ a{color:inherit;text-decoration:none;}
 .switch-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--red);margin-bottom:8px;}
 .switch-sub{font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:16px;}
 
-/* thông báo nổi – giống .toast của trang bản đồ */
 #toastWrap{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:60;
   display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(400px,92vw);}
 .toast{width:100%;display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:13px;
@@ -551,7 +546,6 @@ a{color:inherit;text-decoration:none;}
 .boss-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.8px;
   background:var(--red);color:#fff;padding:2px 7px;border-radius:7px;margin-left:6px;vertical-align:2px;}
 
-/* sinh tồn */
 .surv-hud{flex-shrink:0;display:flex;gap:8px;width:100%;max-width:1000px;margin:0 auto;}
 .surv-box{flex:1;text-align:center;padding:9px 6px;border-radius:12px;background:var(--card);border:1px solid var(--line);}
 .surv-box .v{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--red);display:block;line-height:1.1;}
@@ -583,7 +577,7 @@ a{color:inherit;text-decoration:none;}
 <div id="app">
 
   <!-- ============================================================
-       THANH TIÊU ĐỀ 
+       THANH TIÊU ĐỀ
        ============================================================ -->
   <header class="gamebar">
     <div class="brand">
@@ -840,9 +834,8 @@ a{color:inherit;text-decoration:none;}
       </div>
     </div>
 
-  </div><!-- /#screens -->
+  </div>
 
-  <!-- chuyền máy khi chơi 2 người -->
   <div id="switchOverlay" class="overlay hidden">
     <div class="overlay-box">
       <div class="switch-icon">🤝</div>
@@ -852,7 +845,6 @@ a{color:inherit;text-decoration:none;}
     </div>
   </div>
 
-  <!-- hộp xác nhận -->
   <div id="confirmOverlay" class="overlay hidden">
     <div class="overlay-box">
       <div class="switch-icon" id="cfIcon">⚠️</div>
@@ -867,13 +859,9 @@ a{color:inherit;text-decoration:none;}
   <div id="toastWrap"></div>
 </div>
 
-<!-- Dữ liệu di tích + câu hỏi 4 đáp án: dùng chung với trang bản đồ -->
 <script src="data.js"></script>
-<!-- Câu hỏi riêng của game: đúng–sai, chọn nhiều, xếp thứ tự -->
 <script src="game-data.js"></script>
-<!-- Nhạc nền -->
 <script src="game-music.js"></script>
-<!-- Hiệu ứng âm thanh (đàn tranh · trống · chiêng · mõ) -->
 <script src="game-sfx.js"></script>
 
 <script>
@@ -914,7 +902,6 @@ if(typeof SITE_DATA === 'undefined'){
 }
 const GD = (typeof GAME_DATA !== 'undefined') ? GAME_DATA : { icons:{}, iconsByCategory:{}, tf:[], multi:[], order:[] };
 
-/* ---------- Di tích ---------- */
 const GENERAL_SITE = {
   id:'__chung', name:'Tổng quan Khởi nghĩa Ba Tơ', icon:'🏔️', date:'Tổng quan',
   category:'khoi-nghia', address:'Xã Ba Tơ, tỉnh Quảng Ngãi',
@@ -932,7 +919,6 @@ const SITE_MAP = {};
 SITES.forEach(s=>{ SITE_MAP[s.id] = s; });
 const getSite = id => SITE_MAP[id] || GENERAL_SITE;
 
-/* ---------- Kiểu câu hỏi ---------- */
 const KINDS = {
   mcq:   { key:'mcq',   label:'4 đáp án',    icon:'🔤', time:0, dmg:0,  hint:'Chọn một đáp án đúng.' },
   tf:    { key:'tf',    label:'Đúng – Sai',  icon:'⚖️', time:0, dmg:-2, hint:'Câu khẳng định này đúng hay sai?' },
@@ -940,7 +926,6 @@ const KINDS = {
   order: { key:'order', label:'Xếp thứ tự',  icon:'🔢', time:8, dmg:6,  hint:'Bấm lần lượt từ sự kiện XẢY RA TRƯỚC đến sự kiện XẢY RA SAU.' }
 };
 
-/* ---------- Đoán độ khó cho câu 4 đáp án trong data.js ---------- */
 function guessLv(q){
   if(q.lv) return q.lv;
   const t = String(q.text || '');
@@ -950,7 +935,6 @@ function guessLv(q){
   return 2;
 }
 
-/* ---------- Gom toàn bộ câu hỏi thành một ngân hàng ---------- */
 const BANK = [];
 const SKIPPED = { dup:0, bad:0 };
 (function buildBank(){
@@ -960,7 +944,7 @@ const SKIPPED = { dup:0, bad:0 };
     if(!q || !Array.isArray(q.options) || typeof q.answer !== 'number'
        || q.answer < 0 || q.answer >= q.options.length){ SKIPPED.bad++; return; }
     const key = 'mcq|' + String(q.text).trim();
-    if(seen[key]){ SKIPPED.dup++; return; }       /* bỏ câu bị dán trùng trong data.js */
+    if(seen[key]){ SKIPPED.dup++; return; }
     seen[key] = 1;
     BANK.push({ kind:'mcq', id:q.id || key, s:q.siteId || null, topic:q.topic || 'Khác',
       lv:guessLv(q), text:q.text, options:q.options.slice(), answer:q.answer, explain:q.explain || '' });
@@ -996,7 +980,6 @@ const TOPICS = [];
 BANK.forEach(q=>{ if(TOPICS.indexOf(q.topic) < 0) TOPICS.push(q.topic); });
 const countKind = k => BANK.filter(q=>q.kind === k).length;
 
-/* ---------- Chuẩn bị một câu để hiển thị (xáo trộn) ---------- */
 function prepQuestion(raw){
   const q = { kind:raw.kind, id:raw.id, lv:raw.lv, topic:raw.topic,
               e:raw.explain, text:raw.text, site:getSite(raw.s) };
@@ -1013,10 +996,10 @@ function prepQuestion(raw){
     q.opts = pairs.map(p=>p.t);
     q.set = pairs.map((p,i)=>p.ok ? i : -1).filter(i=>i >= 0);
   } else {
-    const sorted = raw.items.slice().sort((a,b)=>a.k - b.k);   /* thứ tự đúng theo thời gian */
+    const sorted = raw.items.slice().sort((a,b)=>a.k - b.k);
     const shown  = shuffle(raw.items.slice());
     q.opts  = shown.map(x=>x.t);
-    q.order = sorted.map(x=>shown.indexOf(x));                 /* dãy chỉ số đúng */
+    q.order = sorted.map(x=>shown.indexOf(x));
   }
   return q;
 }
@@ -1047,7 +1030,6 @@ function aiAnswer(q, ok){
   return a;
 }
 
-/* ---------- Bộ bài ---------- */
 let deck = [];
 let deckFilter = null;
 function poolOf(filter){
@@ -1092,7 +1074,6 @@ const AI_LEVELS = {
   normal: { key:'normal', label:'Du kích',  acc:.62, sub:'Đúng ~62%', hp:150, smart:.4 },
   hard:   { key:'hard',   label:'Chỉ huy',  acc:.80, sub:'Đúng ~80%', hp:175, smart:.8 }
 };
-/* 5 chặng đi theo đúng dòng thời gian của data.js */
 const CAMPAIGN = [
   { n:1, icon:'🧱', name:'Lò gạch Nước Năng', enemy:'Mật vụ Căng an trí',
     desc:'Cuối tháng 12/1944 — thành lập lại Tỉnh ủy lâm thời. Chặng dễ, làm quen cơ chế.',
@@ -1299,18 +1280,13 @@ function animAvatar(num, cls){
   setTimeout(()=>el.classList.remove(cls), 500);
 }
 
-/* =====================================================================
+/* ============================================================
    5b. NHẠC NỀN – chọn chủ đề theo màn hình đang mở
-   ---------------------------------------------------------------------
-   · menuScreen / setupScreen / achScreen → chủ đề 'menu'   (đầy đủ)
-   · libScreen                            → chủ đề 'library' (thưa, nhỏ hơn)
-   · campScreen                           → chủ đề 'campaign' (thêm trống)
-   · trong trận & sinh tồn & kết thúc     → tắt dần, nhường chỗ cho hiệu ứng
-   ===================================================================== */
+   ============================================================ */
 const MUSIC_BY_SCREEN = {
   menuScreen:'menu', achScreen:'menu',
   libScreen:'library', campScreen:'campaign',
-  setupScreen:'*'                       /* '*' = giữ nguyên bản nhạc đang phát */
+  setupScreen:'*'
 };
 const MUSIC_STEPS = [
   { v:0,    label:'Tắt'  },
@@ -1484,7 +1460,6 @@ function renderHeroGrid(){
     renderHeroGrid();
   }));
 }
-/* Kiểu câu hỏi: rỗng = trộn tất cả */
 function renderTypeRow(){
   const all = setup.kinds.length === 0;
   let html = '<button class="pill ' + (all ? 'sel' : '') + '" data-kind="__all">🎲 Trộn tất cả<small>' + BANK.length + ' câu</small></button>';
@@ -1840,7 +1815,6 @@ function qHead(q, left){
     '<div class="qc-pills">' + kindPill(q) + '<span class="lvl-pill l' + q.lv + '">' + lvl + '</span></div>' +
   '</div>';
 }
-/* phần người chơi bấm vào */
 function qBody(q, picked){
   const sel = picked || [];
   if(q.kind === 'tf'){
@@ -1868,7 +1842,6 @@ function qBody(q, picked){
       }).join('') + '</div>';
     return body + confirmRow(sel.length === q.opts.length, 'Đã xếp ' + sel.length + '/' + q.opts.length);
   }
-  /* mcq */
   return '<div class="options">' + q.opts.map((o,i)=>
     '<button class="option-btn" data-pick="' + i + '">' +
     '<span class="option-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>'
@@ -1881,7 +1854,6 @@ function confirmRow(canSubmit, label){
       '<button class="primary-btn" data-submit ' + (canSubmit ? '' : 'disabled') + '>XÁC NHẬN ✓</button>' +
     '</div>';
 }
-/* phần hiển thị đáp án sau khi trả lời */
 function qReveal(q, ans){
   if(q.kind === 'tf'){
     const right = q.a;
@@ -1925,7 +1897,6 @@ function qReveal(q, ans){
     return '<button class="' + cls + '" disabled><span class="option-letter">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
   }).join('') + '</div>';
 }
-/* gắn sự kiện cho phần thân câu hỏi */
 function bindBody(root){
   root.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
     if(ACTIVE.pick) ACTIVE.pick(parseInt(b.dataset.pick,10));
@@ -1939,7 +1910,6 @@ function bindBody(root){
     else { if(ACTIVE.extra) ACTIVE.extra(); }
   }));
 }
-/* nhiều kiểu câu cần bấm Xác nhận, nên vẽ lại phần thân khi chọn */
 function redrawBody(hostId, q, picked){
   const host = $(hostId);
   const wrap = host.querySelector('.q-body'); if(!wrap) return;
@@ -2080,7 +2050,6 @@ async function aiTurn(seq){
   chooseAtk(key, true);
   await sleep(1600); if(B.over || seq !== B.seq) return;
 
-  /* câu khó hơn thì máy dễ sai hơn một chút */
   let acc = me.acc;
   if(B.q.kind === 'multi' || B.q.kind === 'order') acc = Math.max(0.2, acc - 0.12);
   if(B.q.kind === 'tf') acc = Math.min(0.95, acc + 0.08);
@@ -2526,7 +2495,6 @@ function renderLibTabs(){
     $('libBody').scrollTop = 0;
   }));
 }
-/* đáp án của một câu, viết thành chữ để ôn */
 function answerText(q){
   if(q.kind === 'mcq')   return esc(q.options[q.answer]);
   if(q.kind === 'tf')    return q.answer ? 'ĐÚNG' : 'SAI';
@@ -2637,7 +2605,7 @@ document.addEventListener('keydown', e=>{
     if(b && !b.disabled){ e.preventDefault(); b.click(); }
     return;
   }
-  if(k === 'd' || k === 's'){            /* d = Đúng, s = Sai */
+  if(k === 'd' || k === 's'){
     const b = document.querySelector('[data-pick="' + (k === 'd' ? 0 : 1) + '"]');
     const tf = document.querySelector('.tf-btn');
     if(tf && b && !b.disabled){ e.preventDefault(); b.click(); }
@@ -2678,8 +2646,6 @@ document.addEventListener('keydown', e=>{
 /* =====================================================================
    24. KHỞI TẠO
    ===================================================================== */
-/* Trình duyệt chỉ cho phát tiếng sau khi người chơi chạm vào trang,
-   nên nhạc nền được bật ngay sau cú chạm / bấm phím đầu tiên. */
 (function primeAudio(){
   const go = ()=>{
     document.removeEventListener('pointerdown', go, true);

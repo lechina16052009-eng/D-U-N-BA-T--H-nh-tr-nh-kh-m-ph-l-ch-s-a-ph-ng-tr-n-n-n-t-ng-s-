@@ -5,27 +5,26 @@
   'use strict';
 
   /* ============================================================
-     1. CẤU HÌNH 
+     1. CẤU HÌNH
      ============================================================ */
   const CONFIG = {
     points: {
-      VIEW_SITE: 5,        
-      CORRECT_ANSWER: 10,  
-      FIND_FIRST_TRY: 15,  
-      FIND_RETRY: 5        
+      VIEW_SITE: 5,
+      CORRECT_ANSWER: 10,
+      FIND_FIRST_TRY: 15,
+      FIND_RETRY: 5
     },
-    quizLength: 10,        
-    findLength: 5,         
-    timelineSpeed: 3000,   
+    quizLength: 10,
+    findLength: 5,
+    timelineSpeed: 3000,
     storageKey: 'batomap_v1',
-    supabase: { 
-  url: 'https://lzfhuckumdymmshbzslt.supabase.co', 
-  anonKey: 'sb_publishable_zXsVm1Yfe09IkDngPKRysw_WRUgtpKF', 
-  table: 'scores' 
+    supabase: {
+  url: 'https://lzfhuckumdymmshbzslt.supabase.co',
+  anonKey: 'sb_publishable_zXsVm1Yfe09IkDngPKRysw_WRUgtpKF',
+  table: 'scores'
     }
   };
 
- 
   const BADGES = [
     { id: 'tan-binh',      icon: '🎒', name: 'Tân binh',       desc: 'Bắt đầu hành trình khám phá',      check: () => true },
     { id: 'nha-tham-hiem', icon: '🧭', name: 'Nhà thám hiểm',  desc: 'Xem đủ 10 địa điểm',                check: u => u.viewed.length >= 10 },
@@ -59,7 +58,7 @@
     el.className = 'toast ' + (type || '');
     el.textContent = msg;
     const box = $('#toasts');
-    while (box.children.length >= 3) box.removeChild(box.firstChild);   // tránh che kín màn hình điện thoại
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
     box.appendChild(el);
     setTimeout(() => el.remove(), 3100);
   }
@@ -68,14 +67,12 @@
     $('#panel').scrollTop = 0;
   }
 
-  
   const narrator = new Audio();
 
   function audioSrc(site) {
     return site.audio || ('audio/' + site.id + '.mp3');
   }
 
-  
   function stopAudio() {
     narrator.onended = null;
     narrator.onerror = null;
@@ -83,7 +80,6 @@
     try { narrator.currentTime = 0; } catch (e) {}
   }
 
- 
   function playAudio(src, onEnd) {
     const done = (typeof onEnd === 'function') ? onEnd : function () {};
     stopAudio();
@@ -99,21 +95,21 @@
       setTimeout(finish, navigator.onLine ? 600 : 3000);
     };
 
-    narrator.play().catch(() => {          
+    narrator.play().catch(() => {
       toast('Không phát được ' + src, 'warn');
       setTimeout(finish, 600);
     });
   }
 
   /* ============================================================
-     3. TRẠNG THÁI & LƯU TRỮ 
+     3. TRẠNG THÁI & LƯU TRỮ
      ============================================================ */
   const state = {
-    user: null,                 
-    mode: 'learn',             
+    user: null,
+    mode: 'learn',
     map: null,
-    markers: {},               
-    timeline: { order: [], index: -1, playing: null },   
+    markers: {},
+    timeline: { order: [], index: -1, playing: null },
     quiz: null,
     find: null
   };
@@ -122,7 +118,7 @@
     try { return JSON.parse(localStorage.getItem(CONFIG.storageKey)) || { users: {}, current: null }; }
     catch (e) { return { users: {}, current: null }; }
   }
-  function saveDB() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(db)); } catch (e) { /* bộ nhớ đầy / chặn cookie */ } }
+  function saveDB() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(db)); } catch (e) { } }
   let db = loadDB();
 
   function newUser(name) {
@@ -171,7 +167,7 @@
   }
 
   /* ============================================================
-     5. BẢN ĐỒ 
+     5. BẢN ĐỒ
      ============================================================ */
   function initMap() {
     const r = SITE_DATA.region;
@@ -292,8 +288,6 @@
     hideOverlappingTicks();
   }
 
-  // Màn hình hẹp: các năm gần nhau (1944/1945, 1985/1990…) đè lên nhau → ẩn bớt nhãn bị đè.
-  // Luôn giữ năm đầu, năm cuối và NĂM ĐANG CHỌN trên thanh (để kéo tới 1990 thì thấy chữ 1990 bên dưới).
   function hideOverlappingTicks() {
     const spans = $$('#tlTicks span');
     const i = state.timeline.index, cur = i >= 0 ? byId(state.timeline.order[i]) : null;
@@ -328,7 +322,7 @@
     hideOverlappingTicks();
     refreshMarkers();
   }
-   
+
   function togglePlay() {
     const tl = state.timeline, btn = $('#tlPlay');
 
@@ -363,7 +357,7 @@
     if (!s) { togglePlay(); return; }
 
     playAudio(audioSrc(s), () => {
-      if (!tl.playing) return;                      
+      if (!tl.playing) return;
       clearTimeout(tl._nextTimer);
       tl._nextTimer = setTimeout(() => {
         if (!tl.playing) return;
@@ -371,7 +365,7 @@
           setTimelineIndex(tl.index + 1, true);
           runTimelineStep();
         } else {
-          togglePlay();                             
+          togglePlay();
         }
       }, 800);
     });
@@ -419,6 +413,8 @@
     const u = state.user;
     const c = SITE_DATA.categories[s.category] || { label: s.category };
     if (state.timeline.playing) togglePlay();
+    const tlIdx = state.timeline.order.indexOf(id);
+    if (state.timeline.index >= 0 && tlIdx >= 0 && tlIdx !== state.timeline.index) setTimelineIndex(tlIdx, false);
 
     const firstTime = !u.viewed.includes(id);
     if (firstTime) { u.viewed.push(id); persist(); }
@@ -702,7 +698,6 @@
       : '<p class="note">Chưa có dữ liệu.</p>';
   }
 
-  /* ---------- Supabase (tùy chọn) ---------- */
   function sbHeaders() {
     const k = CONFIG.supabase.anonKey;
     return { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' };
@@ -710,14 +705,12 @@
   async function remoteSubmit() {
     const c = CONFIG.supabase; if (!c.url || !state.user) return;
     const u = state.user;
-    // Mã bí mật ngẫu nhiên của máy này cho biệt danh này: chứng minh "biệt danh là của mình"
     if (!u.token) {
       const b = new Uint8Array(16); crypto.getRandomValues(b);
       u.token = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
       persist();
     }
     try {
-      // Cách mới: hàm submit_score (xem supabase/bang-xep-hang.sql) – không ai ghi đè được điểm của người khác
       const r = await fetch(c.url + '/rest/v1/rpc/submit_score', {
         method: 'POST', headers: sbHeaders(),
         body: JSON.stringify({ p_nickname: u.name, p_points: u.points, p_token: u.token })
@@ -731,7 +724,6 @@
         return;
       }
       if (r.status !== 404) return;
-      // Chưa chạy tệp SQL trên Supabase → dùng cách cũ để bảng xếp hạng vẫn chạy
       await fetch(c.url + '/rest/v1/' + c.table + '?on_conflict=nickname', {
         method: 'POST',
         headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, sbHeaders()),
@@ -739,7 +731,6 @@
       });
     } catch (e) { console.warn('Supabase: không gửi được điểm', e); }
   }
-  // Có mạng trở lại → gửi điểm mới nhất lên bảng xếp hạng online
   window.addEventListener('online', () => remoteSubmitDebounced());
   let submitTimer = null;
   function remoteSubmitDebounced() {
@@ -784,7 +775,6 @@
     if (name.length < 2) { toast('Biệt danh cần ít nhất 2 ký tự', 'warn'); return; }
 
     if (name === '__proto__') { toast('Biệt danh này không dùng được, hãy chọn tên khác', 'warn'); return; }
-    // hasOwnProperty: tránh biệt danh như "constructor", "toString" lấy nhầm hàm có sẵn của JavaScript
     state.user = Object.prototype.hasOwnProperty.call(db.users, name) ? db.users[name] : newUser(name);
     updateStreak(state.user);
     persist();
@@ -823,7 +813,6 @@
     $$('.chip-btn', box).forEach(b => b.onclick = () => login(b.textContent));
   }
 
-  
   function validateData() {
     const ids = new Set(), coordsSeen = {};
     SITE_DATA.sites.forEach(s => {
@@ -857,7 +846,6 @@
     window.addEventListener('resize', () => { if (state.map) { state.map.invalidateSize(); hideOverlappingTicks(); } });
     initPresent();
     initCollapsibles();
-    // Từ trang Game quay lại (hoặc tải lại trang) trong cùng phiên: vào thẳng bản đồ, không bắt đặt lại biệt danh
     let back = null;
     try { back = sessionStorage.getItem('batomap-session'); } catch (e) {}
     if (back && Object.prototype.hasOwnProperty.call(db.users, back)) {
@@ -868,7 +856,6 @@
 
   /* ============================================================
      Đóng/mở bảng nội dung và dòng thời gian (cho điện thoại gọn, dễ nhìn bản đồ)
-     Trạng thái được nhớ lại cho lần mở sau.
      ============================================================ */
   const UI_KEY = 'batomap-ui';
   function uiPrefs() { try { return JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch (e) { return {}; } }
@@ -899,7 +886,6 @@
     $('#tlExpand').onclick = () => setTimelineOpen(true, true);
     window.addEventListener('resize', () => setPanelOpen(!document.body.classList.contains('panel-closed'), false));
   }
-  // Bấm ghim / đổi chế độ khi bảng đang đóng thì tự mở bảng để xem nội dung
   function ensurePanelOpen() { if (document.body.classList.contains('panel-closed')) setPanelOpen(true, true); }
 
   /* ============================================================
@@ -922,7 +908,6 @@
     function toggle() {
       const on = !document.body.classList.contains('is-present');
       apply(on);
-      // Toàn màn hình thật (máy tính, Android). iPhone không hỗ trợ nên chỉ đổi giao diện.
       try {
         if (on && canFs && !fsEl()) {
           const r = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
@@ -930,11 +915,10 @@
         } else if (!on && fsEl()) {
           (document.exitFullscreen || document.webkitExitFullscreen).call(document);
         }
-      } catch (e) { /* trình duyệt không cho phép – vẫn giữ giao diện trình chiếu */ }
+      } catch (e) { }
     }
 
     btn.onclick = toggle;
-    // Bấm Esc thoát toàn màn hình thì cũng thoát giao diện trình chiếu
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev =>
       document.addEventListener(ev, () => { if (!fsEl() && document.body.classList.contains('is-present')) apply(false); }));
     document.addEventListener('keydown', e => {

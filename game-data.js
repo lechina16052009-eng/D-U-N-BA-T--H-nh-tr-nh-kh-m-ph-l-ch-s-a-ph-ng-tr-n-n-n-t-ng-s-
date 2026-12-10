@@ -32,7 +32,6 @@ const GAME_DATA = {
      ============================================================ */
   tf: [
 
-    /* ---------- Lò Gạch Nước Năng ---------- */
     { id:"tf01", s:"lo-gach-nuoc-nang", topic:"Chuẩn bị & lãnh đạo", lv:1,
       text:"Cuối tháng 12/1944, Tỉnh ủy lâm thời Quảng Ngãi được thành lập lại tại lò gạch bên suối Nước Năng.",
       answer:true,
@@ -63,7 +62,6 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Đồng chí Nguyễn Đôn cùng hai đồng chí Nguyễn Khoách và Phạm Sanh lập chi bộ, lấy tên “Ủy ban vận động cách mạng” để che mắt địch." },
 
-    /* ---------- Nhà đồng chí Trần Quý Hai ---------- */
     { id:"tf07", s:"nha-tran-quy-hai", topic:"Diễn biến khởi nghĩa", lv:1,
       text:"Đêm 10/3/1945, Tỉnh ủy lâm thời Quảng Ngãi họp khẩn cấp tại nhà đồng chí Trần Quý Hai.",
       answer:true,
@@ -94,7 +92,6 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Ông từng là Bí thư Tỉnh ủy Quảng Ngãi, Phó Tổng Tham mưu trưởng Quân đội nhân dân Việt Nam, Thứ trưởng Bộ Quốc phòng, Trưởng Ban Cơ yếu Trung ương; được phong Trung tướng năm 1974 và truy tặng Huân chương Sao Vàng năm 2008." },
 
-    /* ---------- Đồn Ba Tơ ---------- */
     { id:"tf13", s:"don-ba-to", topic:"Căn cứ & hậu cần", lv:1,
       text:"Đồn Ba Tơ còn được gọi là Đồn Khố Xanh.",
       answer:true,
@@ -120,7 +117,6 @@ const GAME_DATA = {
       answer:false,
       explain:"Sai, hai vai trò bị đổi chỗ. Đội gồm 28 chiến sĩ, do PHẠM KIỆT làm Đội trưởng và NGUYỄN ĐÔN làm Chính trị viên; đội là tiền thân của lực lượng vũ trang Liên khu V." },
 
-    /* ---------- Nha Kiểm Lý ---------- */
     { id:"tf19", s:"nha-kiem-ly", topic:"Diễn biến khởi nghĩa", lv:1,
       text:"Viên kiểm lý bị quân khởi nghĩa bắt sống tại Nha Kiểm lý là Bùi Danh Ngũ.",
       answer:true,
@@ -151,7 +147,6 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Đội du kích Ba Tơ trở thành lực lượng nòng cốt giành chính quyền ở Quảng Ngãi trong Cách mạng Tháng Tám." },
 
-    /* ---------- Sân vận động Ba Tơ ---------- */
     { id:"tf25", s:"san-van-dong", topic:"Lịch sử khởi nghĩa", lv:2,
       text:"Ủy ban nhân dân cách mạng Ba Tơ ra mắt rạng sáng 12/3/1945 là chính quyền cách mạng cấp huyện đầu tiên ở Quảng Ngãi.",
       answer:true,
@@ -182,7 +177,6 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Đầu năm 1942, chi bộ Đảng trong Căng an trí Ba Tơ được thành lập gồm 5 đảng viên, do đồng chí Huỳnh Tấu làm Bí thư." },
 
-    /* ---------- Sông Liêng ---------- */
     { id:"tf31", s:"song-lieng", topic:"Căn cứ & hậu cần", lv:2,
       text:"Trên sông Liêng, cách mạng đã sử dụng một cơ quan ấn loát lưu động để phục vụ công tác tuyên truyền.",
       answer:true,
@@ -203,7 +197,6 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Xã Ba Tơ được thành lập ngày 1/7/2025 theo Nghị quyết số 1677/NQ-UBTVQH15 của Ủy ban Thường vụ Quốc hội." },
 
-    /* ---------- Bãi Hang Én ---------- */
     { id:"tf35", s:"bai-hang-en", topic:"Diễn biến khởi nghĩa", lv:1,
       text:"Tại Bãi Hang Én, Đội du kích Ba Tơ đã tuyên thệ lời thề “Hy sinh vì Tổ quốc”.",
       answer:true,
@@ -224,7 +217,6 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Ông kêu gọi đồng đội: “Các đồng chí hãy nhìn lấy núi cao, sông rộng, thác chảy bên chân ta.”" },
 
-    /* ---------- Bảo tàng ---------- */
     { id:"tf17", s:"bao-tang", topic:"Tìm hiểu bảo tàng", lv:3,
       text:"Bảo tàng Khởi nghĩa Ba Tơ được xây dựng ngay sau khi khởi nghĩa thắng lợi, từ năm 1945.",
       answer:false,
@@ -251,7 +243,6 @@ const GAME_DATA = {
       explain:"Sai. Mỗi năm bảo tàng đón khoảng 20.000 lượt khách, phần lớn là học sinh các trường trong tỉnh; riêng từ đầu năm 2026 đến đầu tháng 5/2026 đã đón hơn 7.000 lượt."
      },
 
-    /* ---------- Tượng đài ---------- */
     { id:"tf43", s:"tuong-dai", topic:"Tìm hiểu bảo tàng", lv:2,
       text:"Nhóm tượng chính của Tượng đài Khởi nghĩa Ba Tơ gồm 28 nhân vật, tương ứng 28 chiến sĩ du kích.",
       answer:false,
@@ -267,11 +258,10 @@ const GAME_DATA = {
       answer:true,
       explain:"Đúng. Công trình do Ngân hàng TMCP Bưu điện Liên Việt tài trợ 12 tỷ đồng, khánh thành ngày 30/10/2012 (40 năm giải phóng Ba Tơ: 30/10/1972 – 30/10/2012)." },
 
-    /* ---------- Nghĩa trang liệt sĩ ---------- */
     { id:"tf46", s:"nghia-trang-liet-si", topic:"Kháng chiến chống Mỹ", lv:2,
       text:"Bác sĩ Đặng Thùy Trâm, người phụ trách Bệnh xá Đức Phổ, hy sinh ngày 22/6/1970 tại Khe Nước Lạnh.",
       answer:true,
-      explain:"Đúng. Bác sĩ Đặng Thùy Trâm phụ trách Bệnh xá Đức Phổ và hy sinh ngày 22/6/1970 tại Khe Nước Lạnh. Năm 2026, 5 hài cốt liệt sĩ được quy tập tại khu vực bệnh xá này và an táng tại Nghĩa trang Liệt sĩ Ba Tơ ngày 13/11/2026." 
+      explain:"Đúng. Bác sĩ Đặng Thùy Trâm phụ trách Bệnh xá Đức Phổ và hy sinh ngày 22/6/1970 tại Khe Nước Lạnh. Năm 2026, 5 hài cốt liệt sĩ được quy tập tại khu vực bệnh xá này và an táng tại Nghĩa trang Liệt sĩ Ba Tơ ngày 13/11/2026."
     },
 
     { id:"tf47", s:"nghia-trang-liet-si", topic:"Tưởng niệm & tri ân", lv:2,
@@ -284,7 +274,6 @@ const GAME_DATA = {
       answer:false,
       explain:"Sai. Các tên và dãy số trên di vật (ví da Đinh Xuân Mễ, ví da “Trọng Thanh”, bút máy “Ngô Sỹ Nghĩa”…) mới chỉ là manh mối; muốn xác định danh tính cần đối chiếu hồ sơ và có kết quả giám định ADN." },
 
-    /* ---------- Chiến thắng Đá Bàn ---------- */
     { id:"tf49", s:"da-ban", topic:"Kháng chiến chống Mỹ", lv:1,
       text:"Chiến dịch giải phóng quận lỵ Ba Tơ mở màn ngày 15/9/1972 và kết thúc ngày 30/10/1972.",
       answer:true,
@@ -315,7 +304,6 @@ const GAME_DATA = {
       answer:false,
       explain:"Sai. Lực lượng gồm Trung đoàn 52, đặc công Quân khu 5, đơn vị chủ lực tỉnh (D20) và toàn bộ lực lượng vũ trang, bán vũ trang của huyện, cùng du kích và nhân dân địa phương." },
 
-    /* ---------- Câu hỏi chung ---------- */
     { id:"tf55", s:null, topic:"Lịch sử khởi nghĩa", lv:1,
       text:"Sự kiện Nhật đảo chính Pháp ngày 9/3/1945 đã tạo thời cơ cho cuộc Khởi nghĩa Ba Tơ.",
       answer:true,
@@ -349,8 +337,6 @@ const GAME_DATA = {
 
   /* ============================================================
      2. CÂU HỎI CHỌN NHIỀU ĐÁP ÁN
-     correct: danh sách vị trí các đáp án đúng trong options
-              (0 = đáp án đầu tiên). Game tự xáo trộn khi chơi.
      ============================================================ */
   multi: [
 
@@ -441,8 +427,6 @@ const GAME_DATA = {
 
   /* ============================================================
      3. CÂU HỎI XẾP THỨ TỰ THỜI GIAN
-     items: ghi theo ĐÚNG thứ tự đúng, game tự xáo trộn.
-            k = mốc thời gian dạng NĂMTHÁNGNGÀY (để đối chiếu).
      ============================================================ */
   order: [
 

@@ -5,7 +5,7 @@
   'use strict';
 
   const supported = 'serviceWorker' in navigator && location.protocol !== 'file:';
-  let ready = null;   // Promise<ServiceWorker>
+  let ready = null;
 
   function sites() { return (typeof SITE_DATA !== 'undefined' && SITE_DATA.sites) || []; }
   function imageUrls() {
@@ -40,22 +40,18 @@
     setTimeout(() => el.remove(), 3100);
   }
 
-  /* ---------- Cài đặt ---------- */
   if (supported) {
     ready = navigator.serviceWorker.register('sw.js')
       .then(() => navigator.serviceWorker.ready)
       .then(reg => reg.active);
     ready.then(() => {
       if (!navigator.onLine) return;
-      // Lưu ảnh địa điểm ở nền (khoảng vài MB, một lần), xong thì lưu tiếp thuyết minh
-      // (~46 MB, chỉ tải tệp còn thiếu). Bỏ qua thuyết minh nếu máy bật "Tiết kiệm dữ liệu".
       const saveData = navigator.connection && navigator.connection.saveData;
       ask({ type: 'cache-urls', urls: imageUrls().map(abs) })
         .then(() => { if (!saveData && navigator.onLine) return ask({ type: 'cache-urls', urls: audioUrls().map(abs) }); });
     }).catch(err => console.warn('[Offline] Không cài được service worker:', err));
   }
 
-  /* ---------- Báo mất mạng / có mạng ---------- */
   function setFlag() { document.documentElement.classList.toggle('is-offline', !navigator.onLine); }
   setFlag();
   window.addEventListener('offline', () => {
@@ -64,7 +60,6 @@
   });
   window.addEventListener('online', () => { setFlag(); toast('Đã có mạng trở lại.', 'points'); });
 
-  /* ---------- Mục "Dùng khi mất mạng" trong trang Thống kê ---------- */
   function renderInto(el) {
     if (!el) return;
     if (!supported) {

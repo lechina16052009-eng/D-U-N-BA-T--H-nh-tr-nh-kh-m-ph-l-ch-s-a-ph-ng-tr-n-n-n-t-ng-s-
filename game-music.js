@@ -5,32 +5,31 @@
 'use strict';
 
 /* ===========================================================================
-   THAM SỐ 
+   THAM SỐ
    ========================================================================= */
 var CFG = {
-  src: 'audio/nhac-nen.mp3',  
-  gain: 0.45,                 
-                           
-                              
-  fadeIn: 2.2,               
-  fadeOut: 1.0,              
-  themeVol: {             
+  src: 'audio/nhac-nen.mp3',
+  gain: 0.45,
+
+  fadeIn: 2.2,
+  fadeOut: 1.0,
+  themeVol: {
     menu: 1,
     campaign: 1,
-    library: 0.72          
+    library: 0.72
   }
 };
 
 /* ===========================================================================
    TRẠNG THÁI
    ========================================================================= */
-var el = null;          
-var ready = false;      
-var failed = false;     
+var el = null;
+var ready = false;
+var failed = false;
 var playing = false;
 var theme = 'menu';
 var muted = false;
-var userVol = 0.2;    
+var userVol = 0.2;
 var fadeTimer = null;
 var waitGesture = false;
 
@@ -42,7 +41,7 @@ function build() {
   try {
     el = new Audio();
     el.src = CFG.src;
-    el.loop = true;               
+    el.loop = true;
     el.preload = 'auto';
     el.volume = 0.0001;
     el.addEventListener('error', function () {
@@ -54,14 +53,12 @@ function build() {
   } catch (e) { failed = true; }
 }
 
-/* mức âm lượng đích tại thời điểm hiện tại */
 function target() {
   if (muted || !playing || userVol <= 0) return 0;
   var t = CFG.themeVol[theme];
   return Math.max(0, Math.min(1, userVol * CFG.gain * (t == null ? 1 : t)));
 }
 
-/* chuyển âm lượng dần dần */
 function fadeTo(to, secs) {
   if (!el) return;
   if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
@@ -77,7 +74,6 @@ function fadeTo(to, secs) {
   }, 40);
 }
 
-/* trình duyệt chặn phát tự động → chờ cú chạm đầu tiên rồi phát lại */
 function playWhenAllowed() {
   if (!el) return;
   var p = el.play();
@@ -102,8 +98,6 @@ function playWhenAllowed() {
    ========================================================================= */
 var GameMusic = {
 
-  /* game truyền AudioContext sang để dùng chung; bản mp3 không cần nhưng
-     vẫn nhận để game.html khỏi phải sửa */
   attach: function () { build(); },
 
   available: function () { build(); return ready && !failed; },
@@ -118,7 +112,7 @@ var GameMusic = {
       playWhenAllowed();
       fadeTo(target(), CFG.fadeIn);
     } else {
-      fadeTo(target(), 0.7);    
+      fadeTo(target(), 0.7);
     }
   },
 
@@ -135,7 +129,6 @@ var GameMusic = {
     else if (playing && el) playWhenAllowed();
   },
 
-  /* 0 → 1, lấy từ nút "🎵 Nhạc nền" trong menu */
   setVolume: function (v) {
     userVol = Math.max(0, Math.min(1, Number(v) || 0));
     if (ready) fadeTo(target(), 0.3);

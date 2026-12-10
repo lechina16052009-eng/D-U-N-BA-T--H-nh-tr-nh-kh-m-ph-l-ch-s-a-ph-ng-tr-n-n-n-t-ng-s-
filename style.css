@@ -3,17 +3,17 @@
    ============================================================ */
 
 :root {
-  --red: #8c1d1d;        
+  --red: #8c1d1d;
   --red-dark: #5e1212;
-  --gold: #d4a531;       
+  --gold: #d4a531;
   --gold-soft: #f1dca0;
-  --paper: #f6efe2;      
+  --paper: #f6efe2;
   --paper-2: #eee3cf;
   --line: #e3d7bf;
-  --ink: #2b2118;      
+  --ink: #2b2118;
   --ink-soft: #6b5d50;
   --green: #2f7a4f;
-  --blue: #1f4e9c;    
+  --blue: #1f4e9c;
   --shadow: 0 10px 30px rgba(43, 33, 24, .18);
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --serif: 'Lora', Georgia, 'Times New Roman', serif;
@@ -32,7 +32,6 @@ input, select { font: inherit; }
 a { color: var(--red); }
 [hidden] { display: none !important; }
 
-/* ---------- Nút ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 12px 18px; border-radius: 12px; font-weight: 600;
@@ -55,7 +54,6 @@ a { color: var(--red); }
   position: fixed; inset: 0; z-index: 1000;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 24px; color: #fff;
-  /* ẢNH NỀN: chỉ sửa link trong url('...') ở dòng ngay dưới. Nếu ảnh lỗi vẫn hiện nền màu */
   background:
     linear-gradient(135deg, rgba(94, 18, 18, .88), rgba(43, 33, 24, .82)),
     url('images/welcome-bg.jpg') center / cover no-repeat,
@@ -87,7 +85,6 @@ a { color: var(--red); }
 .chip-btn { padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, .15); color: #fff; font-size: 12px; font-weight: 600; border: 1px solid rgba(255, 255, 255, .25); }
 .chip-btn:hover { background: var(--gold); color: var(--ink); }
 .welcome-credit { margin-top: 20px; font-size: 12px; color: rgba(255, 255, 255, .55); text-align: center; }
-
 
 /* ============================================================
    BỐ CỤC CHÍNH
@@ -173,7 +170,6 @@ a { color: var(--red); }
 .pin-tip { font-family: var(--font); font-weight: 600; font-size: 12px; border-radius: 8px; border: 0; box-shadow: var(--shadow); }
 .pin-tip.leaflet-tooltip-top::before { border-top-color: #fff; }
 
-/* ---------- Gom nhóm ghim gần nhau (vòng tròn có số) ---------- */
 .cluster-wrap { background: none; border: 0; }
 .cluster {
   width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff;
@@ -186,7 +182,6 @@ a { color: var(--red); }
 .leaflet-cluster-anim .leaflet-marker-icon { transition: transform .3s ease-out, opacity .3s ease-in; }
 .legend-dot.cluster-dot { width: 16px; height: 16px; background: var(--red); color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
 
-/* ---------- Chú giải & dòng thời gian ---------- */
 .legend {
   position: absolute; left: 12px; top: 12px; z-index: 600;
   background: rgba(255, 255, 255, .93); backdrop-filter: blur(6px);
@@ -209,13 +204,11 @@ a { color: var(--red); }
 .icon-btn.text { width: auto; padding: 0 10px; font-size: 12px; }
 .icon-btn:hover { background: #e2d4b8; }
 .icon-btn.is-active { background: var(--red); color: #fff; }
-/* Thu gọn dòng thời gian thành 1 nút nhỏ */
 .tl-expand { display: none; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--ink); padding: 2px 4px; }
 .timeline.is-collapsed { width: auto; max-width: none; right: auto; padding: 6px 10px; }
 .timeline.is-collapsed .tl-expand { display: inline-flex; }
 .timeline.is-collapsed > :not(.tl-expand) { display: none; }
 
-/* Nút đóng/mở bảng nội dung bên phải */
 .panel-toggle {
   position: absolute; z-index: 650; right: 0; top: 50%; transform: translateY(-50%);
   display: flex; align-items: center; gap: 4px;
@@ -251,7 +244,6 @@ body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertica
 .field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
 .field select, .field input { padding: 10px 12px; border-radius: 10px; border: 1px solid #d8cbb0; background: #fff; font-weight: 500; }
 
-/* ---------- Chế độ Học: danh sách di tích ---------- */
 .site-list { display: grid; gap: 10px; }
 .site-card {
   display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
@@ -266,7 +258,6 @@ body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertica
 .site-card .date { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
 .site-card .viewed { color: var(--green); font-size: 18px; }
 
-/* ---------- Chế độ Học: trang chi tiết ---------- */
 .detail-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 12px; font-size: 12px; color: var(--ink-soft); }
 .gallery { display: grid; gap: 8px; margin: 12px 0; }
 .gallery img { width: 100%; height: 210px; object-fit: cover; border-radius: 12px; background: var(--paper-2); display: block; }
@@ -285,7 +276,6 @@ body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertica
 .sources { margin-top: 16px; padding: 12px; background: #fff; border-radius: 12px; border: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
 .sources b { display: block; margin-bottom: 4px; }
 
-/* ---------- Trắc nghiệm & Tìm vị trí ---------- */
 .quiz-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; font-weight: 600; }
 .progress { height: 6px; background: var(--paper-2); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
 .progress i { display: block; height: 100%; background: var(--red); transition: width .3s; }
@@ -311,7 +301,6 @@ body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertica
 .feedback.ok { background: #e6f4ea; color: #1f5b39; }
 .feedback.no { background: #fbe4e4; color: #7a1616; }
 
-/* ---------- Thống kê ---------- */
 .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
 .stat .v { font-size: 26px; font-weight: 800; color: var(--red); font-family: var(--serif); line-height: 1.1; }
@@ -325,7 +314,6 @@ body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertica
 .bar-row .bar { height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
 .bar-row .bar i { display: block; height: 100%; background: var(--green); }
 
-/* ---------- Bảng xếp hạng ---------- */
 .tabs { display: flex; gap: 4px; background: var(--paper-2); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
 .tab { flex: 1; padding: 8px; border-radius: 9px; font-weight: 600; font-size: 13px; }
 .tab.is-active { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
@@ -335,7 +323,6 @@ body.panel-closed .panel-toggle .pt-txt { display: inline; writing-mode: vertica
 .board-row .pts { margin-left: auto; font-weight: 700; color: var(--red); }
 .board-row.is-me { border-color: var(--gold); background: #fff9e8; }
 
-/* ---------- Thông báo nổi ---------- */
 .toasts { position: fixed; right: 16px; top: 72px; z-index: 2000; display: grid; gap: 8px; pointer-events: none; }
 .toast {
   background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
@@ -367,7 +354,6 @@ body.is-present .brand-logo { width: 48px; height: 48px; }
 body.is-present .mode-btn,
 body.is-present .mode-link { font-size: 16px; padding: 10px 16px; }
 body.is-present .present-btn { font-size: 15px; padding: 9px 16px; }
-/* Chữ to để học sinh cuối lớp vẫn đọc được */
 body.is-present .layout { grid-template-columns: 1fr minmax(440px, 36%); }
 body.is-present .panel { zoom: 1.3; }
 body.is-present .timeline { zoom: 1.25; max-width: 720px; }
@@ -378,13 +364,10 @@ body.is-present .toasts { zoom: 1.2; }
    ĐIỆN THOẠI / MÀN HÌNH HẸP
    ============================================================ */
 @media (max-width: 900px), (orientation: landscape) and (max-height: 500px) {
-  /* Khóa cả trang đứng yên: iPhone không cuộn/trượt cả trang, chỉ cuộn bảng nội dung */
   html, body { overflow: hidden; overscroll-behavior: none; }
   .app { position: fixed; inset: 0; height: auto; }
-  /* Chữ ô nhập >= 16px để iPhone không tự phóng to trang khi bấm vào ô */
   input, select, textarea { font-size: 16px !important; }
 
-  /* 1. Thanh trên gọn lại: hàng 1 = logo + tên + điểm + nút trình chiếu, hàng 2 = các chế độ */
   .topbar { flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
   .brand { flex: 1; min-width: 0; }
   .brand-logo { width: 30px; height: 30px; border-radius: 8px; }
@@ -404,7 +387,6 @@ body.is-present .toasts { zoom: 1.2; }
   .modes::-webkit-scrollbar { display: none; }
   .mode-btn, .mode-link { flex-shrink: 0; font-size: 12px; padding: 6px 10px; }
 
-  /* 2. Chia phần còn lại: bản đồ 45%, bảng nội dung 55% (không tràn màn hình) */
   .layout {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 45fr) minmax(0, 55fr);
@@ -413,7 +395,6 @@ body.is-present .toasts { zoom: 1.2; }
   .panel-inner { padding: 14px 12px 24px; }
   .panel h2 { font-size: 19px; }
 
-  /* 3. Dòng thời gian gọn trong 1 hàng, không che hết bản đồ */
   .timeline {
     left: 6px; right: 6px; bottom: 6px; width: auto; max-width: none;
     border-radius: 12px; padding: 6px 10px 2px;
@@ -430,7 +411,6 @@ body.is-present .toasts { zoom: 1.2; }
 
   .legend { display: none; }
 
-  /* Điện thoại dựng đứng: bảng nội dung nằm dưới bản đồ → nút đóng/mở ở mép dưới bản đồ */
   .panel-toggle {
     top: auto; bottom: 0; right: auto; left: 50%; transform: translateX(-50%);
     padding: 3px 14px; border-radius: 10px 10px 0 0; font-size: 12px;
@@ -439,7 +419,6 @@ body.is-present .toasts { zoom: 1.2; }
   .panel-toggle .pt-ico { font-size: 14px; }
   body.panel-closed .panel-toggle { padding: 6px 16px; }
   body.panel-closed .panel-toggle .pt-txt { writing-mode: horizontal-tb; transform: none; }
-  /* chừa chỗ cho nút ở giữa mép dưới */
   .timeline { bottom: 30px; }
   .timeline.is-collapsed { bottom: 30px; }
   .icon-btn { width: 32px; height: 32px; }
@@ -455,7 +434,6 @@ body.is-present .toasts { zoom: 1.2; }
   .toasts { right: 10px; left: 10px; top: auto; bottom: 16px; }
   .toast { max-width: none; }
 
-  /* Trình chiếu trên điện thoại: ẩn tên trang, dành chỗ cho nội dung */
   body.is-present .brand { display: none; }
   body.is-present .modes { order: 0; flex: 1; width: auto; }
   body.is-present .mode-btn, body.is-present .mode-link { font-size: 12px; padding: 6px 10px; }
@@ -464,13 +442,11 @@ body.is-present .toasts { zoom: 1.2; }
   body.is-present .panel, body.is-present .timeline, body.is-present .toasts { zoom: 1; }
 }
 
-/* Điện thoại xoay ngang (kể cả iPhone Pro Max rộng hơn 900px):
-   thanh trên 1 hàng, bản đồ bên trái, nội dung bên phải */
 @media (orientation: landscape) and (max-height: 500px) {
   .topbar { flex-wrap: nowrap; padding: 4px 10px; gap: 8px;
             padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
   .brand { flex: 0 0 auto; }
-  .brand > div { display: none; }           /* chỉ giữ logo cho đỡ chật */
+  .brand > div { display: none; }
   .brand-logo { width: 28px; height: 28px; }
   .modes { order: 0; width: auto; flex: 1; min-width: 0; }
   .mode-btn, .mode-link { padding: 5px 9px; }
@@ -484,7 +460,6 @@ body.is-present .toasts { zoom: 1.2; }
 
   .timeline { padding: 4px 8px 0; bottom: 6px; right: 44px; }
   .icon-btn { width: 30px; height: 30px; }
-  /* Xoay ngang: nút đóng/mở trở lại mép phải bản đồ, dạng dọc */
   .panel-toggle { top: 50%; bottom: auto; left: auto; right: 0; transform: translateY(-50%); padding: 14px 6px; border-radius: 10px 0 0 10px; }
   .panel-toggle .pt-txt { display: none; }
   .panel-toggle .pt-ico { font-size: 20px; }
@@ -497,6 +472,5 @@ body.is-present .toasts { zoom: 1.2; }
   body.is-present .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-/* ---------- Dùng khi mất mạng (offline.js) ---------- */
 .panel-inner h3 { font-size: 15px; margin: 0 0 6px; }
 #offStatus { line-height: 1.8; font-size: 13px; color: var(--ink); }

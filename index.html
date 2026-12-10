@@ -8,13 +8,10 @@
 <title>Bản đồ số Khởi nghĩa Ba Tơ – Học lịch sử địa phương</title>
 <meta name="description" content="Website bản đồ số tương tác hỗ trợ học tập và tìm hiểu lịch sử địa phương Ba Tơ, Quảng Ngãi: địa điểm liên quan tới lịch sử, dòng thời gian, trắc nghiệm, tìm vị trí, huy hiệu, chơi game.">
 
-<!-- Phông chữ -->
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 
-<!-- Thư viện bản đồ Leaflet -->
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 
-<!-- Giao diện của nhóm -->
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -48,10 +45,8 @@
      ============================================================ -->
 <div id="app" class="app" hidden>
 
- 
  <header class="topbar">
     <div class="brand">
-      <!-- Logo (tùy chọn): logo trường BA Tơ -->
       <img src="images/logo.jpg" alt="" class="brand-logo" onerror="this.remove()">
       <div>
         <div class="brand-title">Bản đồ số Khởi nghĩa Ba Tơ</div>
@@ -80,17 +75,12 @@
     </button>
   </header>
 
-
-
   <main class="layout">
-    <!-- Bản đồ -->
     <section class="map-wrap">
       <div id="map"></div>
 
-      <!-- Chú giải màu ghim -->
       <div class="legend" id="legend"></div>
 
-      <!-- Thanh dòng thời gian -->
       <div class="timeline" id="timeline">
         <button type="button" class="tl-expand" id="tlExpand" title="Mở dòng thời gian">🕒 <span>Dòng thời gian</span> ▴</button>
         <div class="timeline-head">
@@ -107,7 +97,6 @@
         <div class="timeline-ticks" id="tlTicks"></div>
       </div>
 
-      <!-- Nút đóng/mở bảng nội dung (bên phải trên máy tính/xoay ngang, bên dưới khi điện thoại dựng đứng) -->
       <button type="button" class="panel-toggle" id="panelToggle" aria-controls="panel" aria-expanded="true" title="Thu gọn bảng nội dung">
         <span class="pt-ico">›</span><span class="pt-txt">Thu gọn</span>
       </button>
@@ -121,7 +110,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js?v=5"></script>
-<script src="main.js?v=9"></script>
+<script src="main.js?v=10"></script>
 
 <script>
 window.addEventListener('DOMContentLoaded', function () {
