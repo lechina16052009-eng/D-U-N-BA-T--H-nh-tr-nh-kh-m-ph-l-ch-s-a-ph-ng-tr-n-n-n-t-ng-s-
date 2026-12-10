@@ -292,18 +292,24 @@
     hideOverlappingTicks();
   }
 
-  // Màn hình hẹp: các năm gần nhau (1944/1945, 2010/2026…) đè lên nhau → ẩn bớt nhãn bị đè, luôn giữ năm đầu và năm cuối
+  // Màn hình hẹp: các năm gần nhau (1944/1945, 1985/1990…) đè lên nhau → ẩn bớt nhãn bị đè.
+  // Luôn giữ năm đầu, năm cuối và NĂM ĐANG CHỌN trên thanh (để kéo tới 1990 thì thấy chữ 1990 bên dưới).
   function hideOverlappingTicks() {
     const spans = $$('#tlTicks span');
-    spans.forEach(t => { t.style.visibility = ''; });
+    const i = state.timeline.index, cur = i >= 0 ? byId(state.timeline.order[i]) : null;
+    const curYear = cur ? String(Math.floor(cur.sortKey)).slice(0, 4) : null;
+    spans.forEach(t => { t.style.visibility = ''; t.classList.toggle('is-current', t.textContent === curYear); });
     const n = spans.length;
     if (n < 2 || !spans[0].getBoundingClientRect().width) return;
-    const lastLeft = spans[n - 1].getBoundingClientRect().left;
-    let prevRight = spans[0].getBoundingClientRect().right;
-    for (let i = 1; i < n - 1; i++) {
-      const r = spans[i].getBoundingClientRect();
-      if (r.left < prevRight + 6 || r.right + 6 > lastLeft) spans[i].style.visibility = 'hidden';
-      else prevRight = r.right;
+    const rect = spans.map(t => t.getBoundingClientRect());
+    const shown = [0, n - 1];
+    const active = spans.findIndex(t => t.textContent === curYear);
+    if (active > 0 && active < n - 1) shown.push(active);
+    const clash = j => shown.some(k => rect[j].left < rect[k].right + 6 && rect[j].right + 6 > rect[k].left);
+    for (let j = 1; j < n - 1; j++) {
+      if (j === active) continue;
+      if (clash(j)) spans[j].style.visibility = 'hidden';
+      else shown.push(j);
     }
   }
 
@@ -319,6 +325,7 @@
       label.innerHTML = esc(s.date) + '<small>Mốc ' + (i + 1) + '/' + tl.order.length + ' · ' + esc(s.name) + '</small>';
       if (fly && state.map && state.mode !== 'find') state.map.flyTo(s.coords, Math.max(state.map.getZoom(), 14), { duration: 0.8 });
     }
+    hideOverlappingTicks();
     refreshMarkers();
   }
    

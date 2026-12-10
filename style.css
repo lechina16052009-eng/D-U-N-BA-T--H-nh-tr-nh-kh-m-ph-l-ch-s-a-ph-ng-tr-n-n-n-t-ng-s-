@@ -212,6 +212,7 @@ a { color: var(--red); }
 #tlRange { width: 100%; accent-color: var(--red); cursor: pointer; margin: 4px 0 0; }
 .timeline-ticks { position: relative; height: 14px; }
 .timeline-ticks span { position: absolute; top: 0; font-size: 10px; color: var(--ink-soft); }
+.timeline-ticks span.is-current { color: var(--red); font-weight: 700; }
 
 /* ============================================================
    BẢNG BÊN PHẢI – nội dung chung
