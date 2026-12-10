@@ -1,5 +1,5 @@
 HƯỚNG DẪN ẢNH CỦA WEB
-Hiện đã có đủ ảnh: 31 ảnh địa điểm trong images/sites/, ảnh nền welcome-bg.jpg, logo.jpg, icon-192.png, icon-512.png.
+Hiện đã có đủ ảnh: 33 ảnh địa điểm trong images/sites/, ảnh nền welcome-bg.jpg, logo.jpg, icon-192.png, icon-512.png.
 Link gốc của từng ảnh nằm trong LINK-GOC-ANH.txt.
 
 Muốn thêm ảnh mới cho một địa điểm:
