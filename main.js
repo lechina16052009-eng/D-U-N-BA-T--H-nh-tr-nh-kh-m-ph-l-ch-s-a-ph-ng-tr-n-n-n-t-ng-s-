@@ -419,6 +419,9 @@
     const u = state.user;
     const c = SITE_DATA.categories[s.category] || { label: s.category };
     if (state.timeline.playing) togglePlay();
+    // Đang xem theo dòng thời gian: kéo thanh tới đúng mốc của địa điểm vừa mở để năm hiển thị khớp
+    const tlIdx = state.timeline.order.indexOf(id);
+    if (state.timeline.index >= 0 && tlIdx >= 0 && tlIdx !== state.timeline.index) setTimelineIndex(tlIdx, false);
 
     const firstTime = !u.viewed.includes(id);
     if (firstTime) { u.viewed.push(id); persist(); }
