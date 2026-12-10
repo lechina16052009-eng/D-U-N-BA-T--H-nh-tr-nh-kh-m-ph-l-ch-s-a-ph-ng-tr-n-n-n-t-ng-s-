@@ -1,16 +1,4 @@
--- ============================================================
--- bang-xep-hang.sql – BẢO VỆ BẢNG XẾP HẠNG ONLINE
--- Dán toàn bộ tệp này vào Supabase → SQL Editor → bấm Run (chạy 1 lần).
---
--- Sau khi chạy:
---  • Ai cũng XEM được bảng xếp hạng (như cũ).
---  • KHÔNG ai sửa/xóa/ghi thẳng vào bảng "scores" bằng khóa công khai nữa.
---  • Điểm chỉ gửi được qua hàm submit_score:
---      - Biệt danh thuộc về máy gửi điểm đầu tiên (máy giữ một "mã bí mật"
---        ngẫu nhiên). Máy khác dùng trùng biệt danh không ghi đè được.
---      - Điểm không được giảm, và không tăng nhanh bất thường
---        (tối đa 300 điểm mỗi phút, lần đầu tối đa 2000 điểm).
--- ============================================================
+
 
 -- 1. Thêm cột lưu mã bí mật (đã mã hóa) của chủ biệt danh
 alter table public.scores add column if not exists owner_hash text;
