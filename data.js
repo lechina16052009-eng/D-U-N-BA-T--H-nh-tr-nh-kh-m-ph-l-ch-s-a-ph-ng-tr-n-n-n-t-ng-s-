@@ -72,7 +72,7 @@ Trung tướng Võ Thứ
      <h4>4. Giá trị pháp lý và công tác bảo tồn</h4>
      <p style="white-space: pre-line;"><b>Ngày 10/7/1980</b>: quần thể các địa điểm về cuộc khởi nghĩa Ba Tơ và Đội du kích Ba Tơ được Bộ Văn hóa Thông tin xếp hạng di tích lịch sử – văn hóa quốc gia theo Quyết định số 92-VHTT/QĐ.
 <b>Ngày 25/12/2017</b>: Thủ tướng Chính phủ ban hành Quyết định số 2082/QĐ-TTg, xếp hạng các địa điểm về cuộc khởi nghĩa Ba Tơ là Di tích quốc gia đặc biệt.
-<b>Di tích gồm 11 điểm</b>: Khúc sông Liêng, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh Suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – Hang Voọt Rệp, Chiến khu Núi Cao Muôn.
+<b>Di tích gồm 11 điểm</b>: Khúc sông Liên, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh Suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – Hang Voọt Rệp, Chiến khu Núi Cao Muôn.
 Lễ đón nhận Bằng xếp hạng được tổ chức tối 9/3/2018 tại Quảng trường 11-3, Ba Tơ.
 <b>Ngày 27/12/2024</b>: Phó Thủ tướng Lê Thành Long ký Quyết định số 1677/QĐ-TTg, phê duyệt nhiệm vụ lập quy hoạch bảo quản, tu bổ, phục hồi di tích giai đoạn 2021–2030, tầm nhìn đến năm 2050.
 Di tích gắn với Bảo tàng Khởi nghĩa Ba Tơ. Bảo tàng lưu giữ hơn 400 hình ảnh, tư liệu, hiện vật về cuộc khởi nghĩa và Đội du kích Ba Tơ.
@@ -176,7 +176,7 @@ Tỉnh yêu cầu hoàn thành và đưa vào khai thác <b>trước ngày 1/3/2
       images: ["images/sites/don-ba-to-1.jpg","images/sites/don-ba-to-2.jpg"],
       detail: `
             <h4>Vị trí</h4>
-      <p style="white-space: pre-line;">Đồn Ba Tơ, còn gọi là Đồn Khố Xanh, nằm trên địa bàn thị trấn Ba Tơ trước đây, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. Phía sau đồn là khúc sông Liêng.
+      <p style="white-space: pre-line;">Đồn Ba Tơ, còn gọi là Đồn Khố Xanh, nằm trên địa bàn thị trấn Ba Tơ trước đây, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. Phía sau đồn là khúc sông Liên.
 Đồn nằm trong quần thể Di tích quốc gia đặc biệt Địa điểm về cuộc Khởi nghĩa Ba Tơ, cách thành phố Quảng Ngãi khoảng 60 km về phía Tây Nam.
 </p>
       <h4>1. Bối cảnh</h4>
@@ -194,7 +194,7 @@ Về thời điểm đánh chiếm Đồn Ba Tơ, các nguồn ghi nhận khác 
 </p>
       <h4>3. Kết quả</h4>
       <p style="white-space: pre-line;">Cuộc khởi nghĩa giành thắng lợi, toàn bộ lính khố xanh trong Đồn Ba Tơ đầu hàng. Lực lượng khởi nghĩa bắt giữ 28 lính khố xanh, thu 17 khẩu súng, 50 hòm đạn cùng nhiều quân trang, quân dụng khác.
-Du kích địa phương dùng thuyền chở vũ khí và chiến lợi phẩm từ đồn theo khúc sông Liêng về căn cứ. Về thời điểm vận chuyển, các nguồn ghi nhận<b> khác nhau</b>: Báo Nhân Dân (2018) ghi đêm 14/3/1945, chở về căn cứ Cao Muôn; Báo Đắk Lắk ghi đêm 11/3/1945.
+Du kích địa phương dùng thuyền chở vũ khí và chiến lợi phẩm từ đồn theo khúc sông Liên về căn cứ. Về thời điểm vận chuyển, các nguồn ghi nhận<b> khác nhau</b>: Báo Nhân Dân (2018) ghi đêm 14/3/1945, chở về căn cứ Cao Muôn; Báo Đắk Lắk ghi đêm 11/3/1945.
 Sau thắng lợi, <b>ngày 12/3/1945</b>, chính quyền nhân dân cách mạng huyện Ba Tơ được thành lập, đánh dấu sự tan rã của bộ máy chính quyền thực dân và phong kiến tại địa phương.
 Đội du kích Ba Tơ gồm 28 chiến sĩ được thành lập, do đồng chí Phạm Kiệt làm Đội trưởng và đồng chí Nguyễn Đôn làm Chính trị viên. Đội là tiền thân của lực lượng vũ trang Liên khu V.
 </p>
@@ -232,7 +232,7 @@ Trước đó, <b>năm 1980</b>, các địa điểm thuộc quần thể di tí
       id: "nha-kiem-ly",
       name: "Nha Kiểm Lý",
       category: "khoi-nghia",
-      address: "Gần Đồn Ba Tơ và bờ sông Liêng, xã Ba Tơ, tỉnh Quảng Ngãi",
+      address: "Gần Đồn Ba Tơ và bờ sông Liên, xã Ba Tơ, tỉnh Quảng Ngãi",
       coords: [14.763583, 108.732333],
       needsCheck: false,
       date: "Đêm 11/3/1945",
@@ -327,32 +327,32 @@ Thời Pháp thuộc, đây là khu vực châu lỵ Ba Tơ.
     },
     {
       id: "song-lieng",
-      name: "Sông Liêng",
+      name: "Khúc sông Liên",
       category: "can-cu",
       address: "Xã Ba Tơ, tỉnh Quảng Ngãi",
       coords: [14.75955, 108.72851],
       needsCheck: false,
       date: "Tháng 3/1945",
       sortKey: 19450312.5,
-      summary: "Khúc sông Liêng phía sau đồn Ba Tơ là nơi các chiến sĩ cách mạng in ấn truyền đơn, tài liệu chương trình Mặt trận Việt Minh, lời hiệu triệu của lãnh tụ Nguyễn Ái Quốc để tuyên truyền, vận động cách mạng.",
+      summary: "Khúc sông Liên phía sau đồn Ba Tơ là nơi các chiến sĩ cách mạng in ấn truyền đơn, tài liệu chương trình Mặt trận Việt Minh, lời hiệu triệu của lãnh tụ Nguyễn Ái Quốc để tuyên truyền, vận động cách mạng.",
       findPrompt: "Khúc sông phía sau đồn, nơi các chiến sĩ cách mạng in ấn truyền đơn, tài liệu của Mặt trận Việt Minh.",
       images: ["images/sites/song-lieng-1.jpg","images/sites/song-lieng-2.jpg"],
       detail: `       
 <h4>1. Vị trí</h4>
-<p style="white-space: pre-line;">Khúc sông Liêng nằm trên địa bàn xã Ba Tơ, tỉnh Quảng Ngãi. Sông Liêng dài khoảng 30 km. Xã Ba Tơ được thành lập từ <b>ngày 1/7/2025</b> trên cơ sở thị trấn Ba Tơ, xã Ba Cung và xã Ba Bích, theo <b>Nghị quyết số 1677/NQ-UBTVQH15</b> của Ủy ban Thường vụ Quốc hội.
-Sông Liêng chảy qua khu vực châu lỵ Ba Tơ xưa, nơi diễn ra cuộc Khởi nghĩa Ba Tơ năm 1945.
-Hiện nay, Khúc sông Liêng là một trong 11 địa điểm thuộc Di tích quốc gia đặc biệt "Địa điểm về cuộc khởi nghĩa Ba Tơ". Di tích được xếp hạng theo <b>Quyết định số 2082/QĐ-TTg ngày 25/12/2017</b> của Thủ tướng Chính phủ.</p>
+<p style="white-space: pre-line;">Khúc sông Liên nằm trên địa bàn xã Ba Tơ, tỉnh Quảng Ngãi. Sông Liên dài khoảng 30 km. Xã Ba Tơ được thành lập từ <b>ngày 1/7/2025</b> trên cơ sở thị trấn Ba Tơ, xã Ba Cung và xã Ba Bích, theo <b>Nghị quyết số 1677/NQ-UBTVQH15</b> của Ủy ban Thường vụ Quốc hội.
+Sông Liên chảy qua khu vực châu lỵ Ba Tơ xưa, nơi diễn ra cuộc Khởi nghĩa Ba Tơ năm 1945.
+Hiện nay, Khúc sông Liên là một trong 11 địa điểm thuộc Di tích quốc gia đặc biệt "Địa điểm về cuộc khởi nghĩa Ba Tơ". Di tích được xếp hạng theo <b>Quyết định số 2082/QĐ-TTg ngày 25/12/2017</b> của Thủ tướng Chính phủ.</p>
 <h4>2. Bối cảnh lịch sử</h4>
 <p style="white-space: pre-line;"><b>Từ cuối năm 1940 đến đầu năm 1941</b>, thực dân Pháp biến nhà lao Ba Tơ thành Căng an trí, nơi quản thúc các chiến sĩ cách mạng đã mãn hạn tù. Tại đây, các chiến sĩ vẫn bí mật gây dựng tổ chức. <b>Đầu năm 1942</b>, chi bộ Đảng trong Căng an trí được thành lập.
-Trong thời kỳ chuẩn bị lực lượng, sông Liêng gắn với hoạt động tuyên truyền của cách mạng. Theo Đề cương tuyên truyền của tỉnh Quảng Ngãi, cách mạng đã sử dụng một cơ quan ấn loát (in ấn) lưu động trên sông Liêng.</p>
+Trong thời kỳ chuẩn bị lực lượng, sông Liên gắn với hoạt động tuyên truyền của cách mạng. Theo Đề cương tuyên truyền của tỉnh Quảng Ngãi, cách mạng đã sử dụng một cơ quan ấn loát (in ấn) lưu động trên sông Liên.</p>
 
-<h4>3. Sự kiện gắn với Khúc sông Liêng</h4>
-<p style="white-space: pre-line;">- <b>Hoạt động ấn loát</b>: Cơ quan ấn loát lưu động trên sông Liêng phục vụ công tác tuyên truyền, vận động quần chúng của tổ chức cách mạng.
-- <b>Sau khởi nghĩa</b>: Ngày 11/3/1945, Khởi nghĩa Ba Tơ thắng lợi. Sáng 12/3/1945, Đội du kích Ba Tơ ra đời. Chiều 14/3/1945, Đội du kích vượt sang phía bắc sông Liêng để hành quân lên căn cứ như kế hoạch đã định. Đến Bãi Hang Én, đội dừng lại làm lễ tuyên thệ dưới cờ, thề "Hy sinh vì Tổ quốc".</p>
+<h4>3. Sự kiện gắn với Khúc sông Liên</h4>
+<p style="white-space: pre-line;">- <b>Hoạt động ấn loát</b>: Cơ quan ấn loát lưu động trên sông Liên phục vụ công tác tuyên truyền, vận động quần chúng của tổ chức cách mạng.
+- <b>Sau khởi nghĩa</b>: Ngày 11/3/1945, Khởi nghĩa Ba Tơ thắng lợi. Sáng 12/3/1945, Đội du kích Ba Tơ ra đời. Chiều 14/3/1945, Đội du kích vượt sang phía bắc sông Liên để hành quân lên căn cứ như kế hoạch đã định. Đến Bãi Hang Én, đội dừng lại làm lễ tuyên thệ dưới cờ, thề "Hy sinh vì Tổ quốc".</p>
 <h4>4. Ý nghĩa lịch sử</h4>
-<p style="white-space: pre-line;">- <b>Chứng tích của thời kỳ chuẩn bị khởi nghĩa</b>: Khúc sông Liêng gắn với hoạt động tuyên truyền bí mật của cách mạng trong vòng kiểm soát của kẻ thù.
+<p style="white-space: pre-line;">- <b>Chứng tích của thời kỳ chuẩn bị khởi nghĩa</b>: Khúc sông Liên gắn với hoạt động tuyên truyền bí mật của cách mạng trong vòng kiểm soát của kẻ thù.
 - <b>Nơi bắt đầu chặng đường lên căn cứ</b>: Đây là nơi Đội du kích Ba Tơ vượt sông để lên căn cứ, ngay trước lễ tuyên thệ tại Bãi Hang Én.
-- <b>Giá trị di sản</b>: Là một trong 11 địa điểm của Di tích quốc gia đặc biệt, Khúc sông Liêng góp phần giáo dục truyền thống cách mạng cho thế hệ hôm nay.</p>
+- <b>Giá trị di sản</b>: Là một trong 11 địa điểm của Di tích quốc gia đặc biệt, Khúc sông Liên góp phần giáo dục truyền thống cách mạng cho thế hệ hôm nay.</p>
       `,
       sources: [
   { name: "1. Báo Sài Gòn Giải Phóng – “Quảng Ngãi đón nhận bằng công nhận di tích quốc gia đặc biệt địa điểm cuộc khởi nghĩa Ba Tơ”", url: "https://www.sggp.org.vn/quang-ngai-don-nhan-bang-cong-nhan-di-tich-quoc-gia-dac-biet-dia-diem-cuoc-khoi-nghia-ba-to-post468725.html" },
@@ -378,7 +378,7 @@ Trong thời kỳ chuẩn bị lực lượng, sông Liêng gắn với hoạt �
       detail: `
             <h4>Vị trí</h4>
       <p style="white-space: pre-line;">Bãi Hang Én nằm ở tổ dân phố Bắc Hoàn Đồn, thị trấn Ba Tơ, nay thuộc xã Ba Tơ, tỉnh Quảng Ngãi. Đây là một trong 11 địa điểm thuộc Di tích quốc gia đặc biệt “Địa điểm về cuộc khởi nghĩa Ba Tơ”.
-11 địa điểm gồm: Khúc sông Liêng, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – hang Voọt Rệp và Chiến khu Cao Muôn.
+11 địa điểm gồm: Khúc sông Liên, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – hang Voọt Rệp và Chiến khu Cao Muôn.
 Di tích được Thủ tướng Chính phủ xếp hạng di tích quốc gia đặc biệt theo <b>Quyết định số 2082/QĐ-TTg ngày 25/12/2017</b>.
 </p>
       <h4>1. Bối cảnh</h4>
@@ -624,7 +624,7 @@ Nghĩa trang không chỉ là nơi tưởng niệm những người đã khuất
       needsCheck: false,
       date: "30/10/1972",
       sortKey: 19721030,
-      summary: "Trong kháng chiến chống Mỹ, Đá Bàn (phía Tây thị trấn Ba Tơ, bên sông Liêng) là nơi địch đặt Trung tâm biệt kích, mục tiêu cuối cùng của chiến dịch giải phóng quận lỵ Ba Tơ năm 1972. Sau khi ta chiếm quận lỵ Ba Tơ vào giữa tháng 9/1972, địch cố thủ tại Đá Bàn, chiến sự diễn ra rất ác liệt. Trung đoàn 52, Đặc công Quân khu 5 cùng lực lượng vũ trang tỉnh và huyện Ba Tơ chia nhiều mũi tấn công; ngày 30/10/1972, cờ giải phóng tung bay trên Trung tâm biệt kích Đá Bàn, kết thúc 45 ngày đêm chiến dịch giải phóng Ba Tơ.",
+      summary: "Trong kháng chiến chống Mỹ, Đá Bàn (phía Tây thị trấn Ba Tơ, bên sông Liên) là nơi địch đặt Trung tâm biệt kích, mục tiêu cuối cùng của chiến dịch giải phóng quận lỵ Ba Tơ năm 1972. Sau khi ta chiếm quận lỵ Ba Tơ vào giữa tháng 9/1972, địch cố thủ tại Đá Bàn, chiến sự diễn ra rất ác liệt. Trung đoàn 52, Đặc công Quân khu 5 cùng lực lượng vũ trang tỉnh và huyện Ba Tơ chia nhiều mũi tấn công; ngày 30/10/1972, cờ giải phóng tung bay trên Trung tâm biệt kích Đá Bàn, kết thúc 45 ngày đêm chiến dịch giải phóng Ba Tơ.",
       findPrompt: "Nơi địch đặt Trung tâm biệt kích thời chống Mỹ, mục tiêu cuối cùng của chiến dịch giải phóng Ba Tơ, được giải phóng ngày 30/10/1972.",
       images: ["images/sites/da-ban-1.jpg","images/sites/da-ban-2.jpg","images/sites/da-ban-3.jpg","images/sites/da-ban-4.jpg"],
       detail:  `
@@ -880,16 +880,16 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
         {
       id: "q26", topic: "Căn cứ & hậu cần", siteId: "don-ba-to",
       text: "Đồn Ba Tơ còn có tên gọi khác là gì?",
-      options: ["Đồn Khố Đỏ.", "Đồn Khố Xanh.", "Đồn Biên Phòng.", "Đồn Sông Liêng."],
+      options: ["Đồn Khố Đỏ.", "Đồn Khố Xanh.", "Đồn Biên Phòng.", "Đồn Sông Liên."],
       answer: 1,
       explain: "Đồn Ba Tơ còn được gọi là Đồn Khố Xanh, vì đây là nơi đóng quân của đội lính khố xanh do một viên đồn trưởng người Pháp chỉ huy."
     },
     {
       id: "q27", topic: "Căn cứ & hậu cần", siteId: "don-ba-to",
       text: "Phía sau Đồn Ba Tơ là khúc sông nào?",
-      options: ["Sông Trà Khúc.", "Sông Vệ.", "Sông Liêng.", "Sông Hồng."],
+      options: ["Sông Trà Khúc.", "Sông Vệ.", "Sông Liên.", "Sông Hồng."],
       answer: 2,
-      explain: "Phía sau Đồn Ba Tơ là khúc sông Liêng. Sau khởi nghĩa, du kích địa phương đã dùng thuyền chở vũ khí và chiến lợi phẩm từ đồn theo khúc sông này về căn cứ."
+      explain: "Phía sau Đồn Ba Tơ là khúc sông Liên. Sau khởi nghĩa, du kích địa phương đã dùng thuyền chở vũ khí và chiến lợi phẩm từ đồn theo khúc sông này về căn cứ."
     },
     {
       id: "q28", topic: "Diễn biến khởi nghĩa", siteId: "don-ba-to",
@@ -1159,31 +1159,31 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
     },
       {
       id: "q66", topic: "Căn cứ & hậu cần", siteId: "song-lieng",
-      text: "Trong thời kỳ chuẩn bị khởi nghĩa, cách mạng đã đặt cơ quan gì hoạt động lưu động trên sông Liêng?",
+      text: "Trong thời kỳ chuẩn bị khởi nghĩa, cách mạng đã đặt cơ quan gì hoạt động lưu động trên sông Liên?",
       options: ["Bệnh viện dã chiến.", "Cơ quan ấn loát (in ấn).", "Kho lương thực.", "Xưởng đóng thuyền."],
       answer: 1,
-      explain: "Theo Đề cương tuyên truyền của tỉnh Quảng Ngãi, cách mạng đã sử dụng một cơ quan ấn loát (in ấn) lưu động trên sông Liêng để phục vụ công tác tuyên truyền."
+      explain: "Theo Đề cương tuyên truyền của tỉnh Quảng Ngãi, cách mạng đã sử dụng một cơ quan ấn loát (in ấn) lưu động trên sông Liên để phục vụ công tác tuyên truyền."
     },
     {
       id: "q67", topic: "Chuẩn bị & lãnh đạo", siteId: "song-lieng",
-      text: "Cơ quan ấn loát lưu động trên sông Liêng phục vụ cho công việc gì?",
+      text: "Cơ quan ấn loát lưu động trên sông Liên phục vụ cho công việc gì?",
       options: ["Buôn bán hàng hóa.", "Đánh bắt cá.", "Chở khách qua sông.", "Tuyên truyền, vận động quần chúng."],
       answer: 3,
-      explain: "Cơ quan ấn loát lưu động trên sông Liêng phục vụ công tác tuyên truyền, vận động quần chúng của tổ chức cách mạng, ngay trong vòng kiểm soát của kẻ thù."
+      explain: "Cơ quan ấn loát lưu động trên sông Liên phục vụ công tác tuyên truyền, vận động quần chúng của tổ chức cách mạng, ngay trong vòng kiểm soát của kẻ thù."
     },
     {
       id: "q68", topic: "Diễn biến khởi nghĩa", siteId: "song-lieng",
-      text: "Chiều 14/3/1945, Đội du kích Ba Tơ vượt sang phía nào của sông Liêng?",
+      text: "Chiều 14/3/1945, Đội du kích Ba Tơ vượt sang phía nào của sông Liên?",
       options: ["Phía bắc.", "Phía nam.", "Phía đông.", "Phía tây."],
       answer: 0,
-      explain: "Chiều 14/3/1945, Đội du kích Ba Tơ vượt sang phía bắc sông Liêng để hành quân lên căn cứ. Đến Bãi Hang Én, đội dừng lại làm lễ tuyên thệ."
+      explain: "Chiều 14/3/1945, Đội du kích Ba Tơ vượt sang phía bắc sông Liên để hành quân lên căn cứ. Đến Bãi Hang Én, đội dừng lại làm lễ tuyên thệ."
     },
     {
       id: "q69", topic: "Căn cứ & hậu cần", siteId: "song-lieng",
-      text: "Đội du kích Ba Tơ vượt sông Liêng ngày 14/3/1945 để làm gì?",
+      text: "Đội du kích Ba Tơ vượt sông Liên ngày 14/3/1945 để làm gì?",
       options: ["Đi đánh đồn Ba Tơ.", "Về quê thăm gia đình.", "Hành quân lên căn cứ.", "Đi mua vũ khí."],
       answer: 2,
-      explain: "Đội du kích Ba Tơ vượt sông Liêng để hành quân lên căn cứ như kế hoạch đã định. Vì vậy Khúc sông Liêng được xem là nơi bắt đầu chặng đường lên căn cứ của đội."
+      explain: "Đội du kích Ba Tơ vượt sông Liên để hành quân lên căn cứ như kế hoạch đã định. Vì vậy Khúc sông Liên được xem là nơi bắt đầu chặng đường lên căn cứ của đội."
     },
     {
       id: "q70", topic: "Chuẩn bị & lãnh đạo", siteId: "song-lieng",
@@ -1195,10 +1195,10 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
 
   {
   id: "q71", topic: "Vị trí & địa lý", siteId: "song-lieng",
-  text: "Sông Liêng có chiều dài khoảng bao nhiêu km?",
+  text: "Sông Liên có chiều dài khoảng bao nhiêu km?",
   options: ["Khoảng 3 km.", "Khoảng 30 km.", "Khoảng 300 km.", "Khoảng 3.000 km."],
   answer: 1,
-  explain: "Theo nội dung giới thiệu, Khúc sông Liêng có chiều dài khoảng 30 km."
+  explain: "Theo nội dung giới thiệu, sông Liên có chiều dài khoảng 30 km."
   },
     {
       id: "q72", topic: "Vị trí & địa lý", siteId: "tuong-dai",
