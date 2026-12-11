@@ -55,7 +55,7 @@ const GAME_DATA = {
     { id:"tf05", s:"lo-gach-nuoc-nang", topic:"Lịch sử khởi nghĩa", lv:2,
       text:"Di tích quốc gia đặc biệt “Địa điểm về cuộc khởi nghĩa Ba Tơ” gồm 11 điểm.",
       answer:true,
-      explain:"Đúng. 11 điểm gồm: Khúc sông Liêng, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh Suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – Hang Voọt Rệp và Chiến khu Núi Cao Muôn." },
+      explain:"Đúng. 11 điểm gồm: Khúc sông Liên, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh Suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – Hang Voọt Rệp và Chiến khu Núi Cao Muôn." },
 
     { id:"tf06", s:"lo-gach-nuoc-nang", topic:"Chuẩn bị & lãnh đạo", lv:3,
       text:"Để tránh sự theo dõi của địch, chi bộ đầu tiên do đồng chí Nguyễn Đôn lập ra đã lấy tên là “Ủy ban vận động cách mạng”.",
@@ -103,9 +103,9 @@ const GAME_DATA = {
       explain:"Sai. Toàn bộ lính khố xanh trong đồn đã đầu hàng. Lực lượng khởi nghĩa bắt giữ 28 lính khố xanh, thu 17 khẩu súng, 50 hòm đạn cùng nhiều quân trang, quân dụng." },
 
     { id:"tf15", s:"don-ba-to", topic:"Căn cứ & hậu cần", lv:2,
-      text:"Phía sau Đồn Ba Tơ là khúc sông Liêng, nơi du kích dùng thuyền chở vũ khí và chiến lợi phẩm về căn cứ.",
+      text:"Phía sau Đồn Ba Tơ là khúc sông Liên, nơi du kích dùng thuyền chở vũ khí và chiến lợi phẩm về căn cứ.",
       answer:true,
-      explain:"Đúng. Đồn nằm sát khúc sông Liêng; sau khởi nghĩa, du kích địa phương dùng thuyền chở vũ khí và chiến lợi phẩm theo khúc sông này về căn cứ." },
+      explain:"Đúng. Đồn nằm sát khúc sông Liên; sau khởi nghĩa, du kích địa phương dùng thuyền chở vũ khí và chiến lợi phẩm theo khúc sông này về căn cứ." },
 
     { id:"tf16", s:"don-ba-to", topic:"Lịch sử khởi nghĩa", lv:2,
       text:"Khởi nghĩa Ba Tơ là cuộc khởi nghĩa vũ trang từng phần đầu tiên trong cả nước do Đảng lãnh đạo và giành thắng lợi.",
@@ -178,19 +178,19 @@ const GAME_DATA = {
       explain:"Đúng. Đầu năm 1942, chi bộ Đảng trong Căng an trí Ba Tơ được thành lập gồm 5 đảng viên, do đồng chí Huỳnh Tấu làm Bí thư." },
 
     { id:"tf31", s:"song-lieng", topic:"Căn cứ & hậu cần", lv:2,
-      text:"Trên sông Liêng, cách mạng đã sử dụng một cơ quan ấn loát lưu động để phục vụ công tác tuyên truyền.",
+      text:"Trên sông Liên, cách mạng đã sử dụng một cơ quan ấn loát lưu động để phục vụ công tác tuyên truyền.",
       answer:true,
-      explain:"Đúng. Theo Đề cương tuyên truyền của tỉnh Quảng Ngãi, cách mạng đã dùng một cơ quan ấn loát (in ấn) lưu động trên sông Liêng, in truyền đơn và tài liệu của Mặt trận Việt Minh." },
+      explain:"Đúng. Theo Đề cương tuyên truyền của tỉnh Quảng Ngãi, cách mạng đã dùng một cơ quan ấn loát (in ấn) lưu động trên sông Liên, in truyền đơn và tài liệu của Mặt trận Việt Minh." },
 
     { id:"tf32", s:"song-lieng", topic:"Diễn biến khởi nghĩa", lv:2,
-      text:"Chiều 14/3/1945, Đội du kích Ba Tơ vượt sang phía nam sông Liêng để hành quân lên căn cứ.",
+      text:"Chiều 14/3/1945, Đội du kích Ba Tơ vượt sang phía nam sông Liên để hành quân lên căn cứ.",
       answer:false,
-      explain:"Sai. Đội du kích vượt sang phía BẮC sông Liêng để hành quân lên căn cứ; đến Bãi Hang Én thì dừng lại làm lễ tuyên thệ." },
+      explain:"Sai. Đội du kích vượt sang phía BẮC sông Liên để hành quân lên căn cứ; đến Bãi Hang Én thì dừng lại làm lễ tuyên thệ." },
 
     { id:"tf33", s:"song-lieng", topic:"Vị trí & địa lý", lv:2,
-      text:"Sông Liêng chỉ là một con suối nhỏ, dài khoảng 3 km.",
+      text:"Sông Liên chỉ là một con suối nhỏ, dài khoảng 3 km.",
       answer:false,
-      explain:"Sai. Sông Liêng dài khoảng 30 km, chảy qua khu vực châu lỵ Ba Tơ xưa – nơi diễn ra cuộc Khởi nghĩa Ba Tơ năm 1945." },
+      explain:"Sai. Sông Liên dài khoảng 30 km, chảy qua khu vực châu lỵ Ba Tơ xưa – nơi diễn ra cuộc Khởi nghĩa Ba Tơ năm 1945." },
 
     { id:"tf34", s:"song-lieng", topic:"Vị trí & địa lý", lv:3,
       text:"Xã Ba Tơ hiện nay được thành lập từ ngày 1/7/2025, trên cơ sở thị trấn Ba Tơ, xã Ba Cung và xã Ba Bích.",
@@ -380,7 +380,7 @@ const GAME_DATA = {
       text:"Chọn TẤT CẢ địa điểm thuộc Di tích quốc gia đặc biệt “Địa điểm về cuộc khởi nghĩa Ba Tơ”:",
       options:["Chòi canh Suối Loa","Bến Buôn","Chiến khu Nước Lá – Hang Voọt Rệp","Bảo tàng Khởi nghĩa Ba Tơ","Nghĩa trang Liệt sĩ Ba Tơ"],
       correct:[0,1,2],
-      explain:"11 điểm của di tích gồm: Khúc sông Liêng, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh Suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – Hang Voọt Rệp, Chiến khu Núi Cao Muôn. Bảo tàng và nghĩa trang là công trình tưởng niệm, không nằm trong 11 điểm này." },
+      explain:"11 điểm của di tích gồm: Khúc sông Liên, Lò gạch Nước Năng, Nhà đồng chí Trần Quý Hai, Chòi canh Suối Loa, Đồn Ba Tơ, Nha Kiểm lý, Sân vận động Ba Tơ, Bãi Hang Én, Bến Buôn, Chiến khu Nước Lá – Hang Voọt Rệp, Chiến khu Núi Cao Muôn. Bảo tàng và nghĩa trang là công trình tưởng niệm, không nằm trong 11 điểm này." },
 
     { id:"mc08", s:"nha-tran-quy-hai", topic:"Chuẩn bị & lãnh đạo", lv:3,
       text:"Chọn TẤT CẢ chức vụ mà đồng chí Trần Quý Hai từng giữ:",
@@ -401,10 +401,10 @@ const GAME_DATA = {
       explain:"Sa bàn ở bảo tàng tái hiện diễn biến cuộc Khởi nghĩa Ba Tơ và thuộc Khu trưng bày lịch sử, không nằm trong Không gian văn hóa Hrê." },
 
     { id:"mc11", s:"song-lieng", topic:"Căn cứ & hậu cần", lv:2,
-      text:"Khúc sông Liêng gắn với những sự kiện nào?",
+      text:"Khúc sông Liên gắn với những sự kiện nào?",
       options:["Cơ quan ấn loát lưu động phục vụ tuyên truyền","Nơi Đội du kích vượt sông để hành quân lên căn cứ","Đường vận chuyển vũ khí, chiến lợi phẩm từ đồn Ba Tơ về căn cứ","Nơi tổ chức lễ tuyên thệ “Hy sinh vì Tổ quốc”"],
       correct:[0,1,2],
-      explain:"Lễ tuyên thệ diễn ra tại Bãi Hang Én, sau khi Đội du kích vượt sang phía bắc sông Liêng chiều 14/3/1945." },
+      explain:"Lễ tuyên thệ diễn ra tại Bãi Hang Én, sau khi Đội du kích vượt sang phía bắc sông Liên chiều 14/3/1945." },
 
     { id:"mc12", s:"nghia-trang-liet-si", topic:"Tưởng niệm & tri ân", lv:3,
       text:"Chọn TẤT CẢ di vật được tìm thấy tại Nghĩa trang Liệt sĩ Ba Tơ tháng 9/2026:",
@@ -484,11 +484,11 @@ const GAME_DATA = {
       text:"Sắp xếp hành trình của Đội du kích Ba Tơ sau khởi nghĩa:",
       items:[
         { t:"Ra mắt đồng bào tại Sân vận động Ba Tơ", k:19450312 },
-        { t:"Vượt sang phía bắc sông Liêng để hành quân lên căn cứ", k:19450314.1 },
+        { t:"Vượt sang phía bắc sông Liên để hành quân lên căn cứ", k:19450314.1 },
         { t:"Tuyên thệ “Hy sinh vì Tổ quốc” tại Bãi Hang Én", k:19450314.2 },
         { t:"Chia thành hai đại đội Phan Đình Phùng và Hoàng Hoa Thám", k:19450501 }
       ],
-      explain:"Sáng 12/3/1945 ra mắt tại sân vận động → chiều 14/3 vượt sông Liêng → khuya 14/3 tuyên thệ tại Bãi Hang Én → lui về núi Cao Muôn, đến tháng 5/1945 chia thành hai đại đội." },
+      explain:"Sáng 12/3/1945 ra mắt tại sân vận động → chiều 14/3 vượt sông Liên → khuya 14/3 tuyên thệ tại Bãi Hang Én → lui về núi Cao Muôn, đến tháng 5/1945 chia thành hai đại đội." },
 
     { id:"od07", s:"tuong-dai", topic:"Tìm hiểu bảo tàng", lv:2,
       text:"Sắp xếp các mốc của Tượng đài Khởi nghĩa Ba Tơ:",
