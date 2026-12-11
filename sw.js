@@ -3,7 +3,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CORE  = 'batomap-core-'  + VERSION;
 const MEDIA = 'batomap-media-v3';
 const TILES = 'batomap-tiles';
