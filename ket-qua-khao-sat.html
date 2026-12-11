@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8c1d1d">
+<meta name="robots" content="noindex">
+<title>Kết quả khảo sát – Bản đồ số Khởi nghĩa Ba Tơ</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="khao-sat.css?v=1">
+</head>
+<body class="ks">
+
+<header class="ks-top">
+  <img src="images/logo.jpg" alt="" class="brand-logo" onerror="this.remove()">
+  <div>
+    <div class="brand-title">Kết quả khảo sát</div>
+    <div class="brand-sub">Chỉ dành cho nhóm và giáo viên</div>
+  </div>
+  <a class="back" href="index.html">← Về web</a>
+</header>
+
+<main class="ks-wrap wide">
+  <form id="maForm" class="ks-card" autocomplete="off">
+    <div class="ks-q">🔒 Nhập mã xem kết quả</div>
+    <div class="ks-hint">Mã do nhóm đặt trong tệp supabase/khao-sat.sql.</div>
+    <div class="nick-row">
+      <input class="ks-input" id="ma" type="password" placeholder="Mã xem" style="flex:1;min-width:180px">
+      <button class="btn btn-red" type="submit" id="btnXem">Xem kết quả</button>
+    </div>
+    <div class="ks-err" id="maErr" role="alert" style="margin-top:10px"></div>
+  </form>
+
+  <div id="kq" hidden>
+    <div class="kq-tools">
+      <label for="locLop" style="font-weight:600;font-size:13px">Lớp:</label>
+      <select id="locLop"></select>
+      <button class="btn btn-ghost btn-sm" type="button" id="btnTai">⟳ Tải lại</button>
+      <button class="btn btn-primary btn-sm" type="button" id="btnCsv">⬇ Tải file Excel (CSV)</button>
+    </div>
+    <div class="kq-stats" id="kqStats"></div>
+    <section class="ks-card"><div class="kq-h">Mức độ hứng thú chung</div><div id="kqHungThu"></div></section>
+    <section class="ks-card"><div class="kq-h">Điểm hứng thú từng phần <small style="font-family:var(--font);font-size:12px;color:var(--ink-soft)">(trung bình trên 5, không tính "chưa dùng")</small></div><div id="kqChucNang"></div></section>
+    <section class="ks-card"><div class="kq-h">Phần thích nhất</div><div id="kqThichNhat"></div></section>
+    <section class="ks-card"><div class="kq-h">Muốn nhóm điều chỉnh</div><div id="kqDieuChinh"></div></section>
+    <section class="ks-card"><div class="kq-h">Góp ý của học sinh</div><div id="kqGopY"></div></section>
+    <section class="ks-card"><div class="kq-h">Thiết bị đã dùng</div><div id="kqThietBi"></div></section>
+    <section class="ks-card"><div class="kq-h">Muốn giới thiệu cho bạn bè</div><div id="kqGioiThieu"></div></section>
+    <section class="ks-card"><div class="kq-h">Tất cả phiếu</div><div class="kq-table-wrap" id="kqBang"></div></section>
+  </div>
+</main>
+
+<script src="khao-sat-cau-hoi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var KS = window.KHAO_SAT;
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ten(list, id) { for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i].ten; return id; }
+  function tb(arr) { return arr.length ? arr.reduce(function (a, b) { return a + b; }, 0) / arr.length : 0; }
+  function so(x) { return x.toFixed(1).replace('.', ','); }
+  function ngay(s) { var d = new Date(s); return d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); }
+
+  var tatCa = [], ma = '';
+  try { ma = sessionStorage.getItem('batoKhaoSat_ma') || ''; } catch (e) {}
+
+  function tai() {
+    var c = KS.supabase;
+    $('#btnXem').disabled = true; $('#maErr').textContent = '';
+    return fetch(c.url + '/rest/v1/rpc/xem_khao_sat', {
+      method: 'POST',
+      headers: { apikey: c.anonKey, Authorization: 'Bearer ' + c.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_ma: ma })
+    }).then(function (r) {
+      $('#btnXem').disabled = false;
+      if (r.status === 404) throw new Error('Chưa bật khảo sát: hãy chạy tệp supabase/khao-sat.sql trong Supabase.');
+      if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) {
+        throw new Error(/sai-ma/.test(j.message || '') ? 'Sai mã xem.' : 'Chưa tải được (lỗi ' + r.status + ').');
+      });
+      return r.json();
+    }).then(function (rows) {
+      try { sessionStorage.setItem('batoKhaoSat_ma', ma); } catch (e) {}
+      tatCa = rows || [];
+      $('#maForm').hidden = true; $('#kq').hidden = false;
+      dsLop(); ve();
+    }).catch(function (e) {
+      $('#btnXem').disabled = false;
+      $('#maForm').hidden = false; $('#kq').hidden = true;
+      $('#maErr').textContent = navigator.onLine ? e.message : 'Đang mất mạng, cần có mạng để xem kết quả.';
+      try { sessionStorage.removeItem('batoKhaoSat_ma'); } catch (x) {}
+    });
+  }
+
+  function dsLop() {
+    var cu = $('#locLop').value;
+    var lops = Array.from(new Set(tatCa.map(function (r) { return r.lop || ''; }))).sort();
+    $('#locLop').innerHTML = '<option value="*">Tất cả (' + tatCa.length + ')</option>' + lops.map(function (l) {
+      var n = tatCa.filter(function (r) { return (r.lop || '') === l; }).length;
+      return '<option value="' + esc(l) + '">' + (l ? esc(l) : '(không ghi lớp)') + ' (' + n + ')</option>';
+    }).join('');
+    if (cu && Array.prototype.some.call($('#locLop').options, function (o) { return o.value === cu; })) $('#locLop').value = cu;
+  }
+
+  function loc() { var l = $('#locLop').value; return l === '*' || l == null ? tatCa : tatCa.filter(function (r) { return (r.lop || '') === l; }); }
+
+  // Một dòng thanh ngang: nhãn – thanh – giá trị
+  function thanh(nhan, tiLe, giaTri) {
+    return '<div class="kq-bar"><div>' + nhan + '</div><div class="track"><i style="width:' + Math.round(Math.max(0, Math.min(1, tiLe)) * 100) + '%"></i></div><div class="val">' + giaTri + '</div></div>';
+  }
+  function demVa(rows, list, lay) {
+    var dem = {}; list.forEach(function (o) { dem[o.id] = 0; });
+    rows.forEach(function (r) { [].concat(lay(r.tra_loi) || []).forEach(function (v) { if (v !== '' && v != null) dem[v] = (dem[v] || 0) + 1; }); });
+    return dem;
+  }
+  function veDem(el, rows, list, lay, sapXep) {
+    var dem = demVa(rows, list, lay), n = rows.length;
+    var keys = Object.keys(dem);
+    if (sapXep) keys.sort(function (a, b) { return dem[b] - dem[a]; });
+    $(el).innerHTML = n ? keys.map(function (k) {
+      return thanh(esc(ten(list, k)), n ? dem[k] / n : 0, dem[k] + ' <small>(' + Math.round(dem[k] / n * 100) + '%)</small>');
+    }).join('') : '<p class="note">Chưa có phiếu.</p>';
+  }
+
+  function ve() {
+    var rows = loc(), n = rows.length;
+    var ht = rows.map(function (r) { return +r.tra_loi.hung_thu || 0; }).filter(Boolean);
+    var dd = rows.map(function (r) { return +r.tra_loi.de_dung || 0; }).filter(Boolean);
+    var hb = rows.map(function (r) { return +r.tra_loi.hieu_bai || 0; }).filter(Boolean);
+    var thich = ht.filter(function (v) { return v >= 4; }).length;
+    $('#kqStats').innerHTML = [
+      [n, 'phiếu đã gửi'],
+      [n ? so(tb(ht)) + '/5' : '–', 'hứng thú trung bình'],
+      [n ? Math.round(thich / n * 100) + '%' : '–', 'chọn "Thích" hoặc "Rất thích"'],
+      [n ? so(tb(dd)) + '/5' : '–', 'web dễ dùng'],
+      [n ? so(tb(hb)) + '/5' : '–', 'giúp hiểu, nhớ lịch sử hơn']
+    ].map(function (x) { return '<div class="kq-stat"><div class="v">' + x[0] + '</div><div class="l">' + x[1] + '</div></div>'; }).join('');
+
+    // Hứng thú chung: phân bố 5 mức (từ cao xuống thấp)
+    $('#kqHungThu').innerHTML = n ? KS.thangHungThu.slice().reverse().map(function (m) {
+      var c = ht.filter(function (v) { return v === m.v; }).length;
+      return thanh(m.icon + ' ' + esc(m.ten), c / n, c + ' <small>(' + Math.round(c / n * 100) + '%)</small>');
+    }).join('') : '<p class="note">Chưa có phiếu.</p>';
+
+    // Từng phần: điểm trung bình, sắp từ cao xuống thấp
+    var cn = KS.chucNang.map(function (c) {
+      var d = rows.map(function (r) { return +((r.tra_loi.chuc_nang || {})[c.id]) || 0; }).filter(Boolean);
+      var chua = rows.filter(function (r) { return (r.tra_loi.chuc_nang || {})[c.id] === 0; }).length;
+      return { ten: c.ten, tb: tb(d), n: d.length, chua: chua };
+    }).sort(function (a, b) { return b.tb - a.tb; });
+    $('#kqChucNang').innerHTML = n ? cn.map(function (c) {
+      return thanh(esc(c.ten) + (c.chua ? ' <small style="color:var(--ink-soft)">· ' + c.chua + ' chưa dùng</small>' : ''), c.tb / 5, c.n ? so(c.tb) + ' <small>(' + c.n + ' em)</small>' : '<small>chưa ai chấm</small>');
+    }).join('') : '<p class="note">Chưa có phiếu.</p>';
+
+    veDem('#kqThichNhat', rows, KS.chucNang, function (t) { return t.thich_nhat; }, true);
+    veDem('#kqDieuChinh', rows, KS.dieuChinh, function (t) { return t.dieu_chinh; }, true);
+    veDem('#kqThietBi', rows, KS.thietBi, function (t) { return t.thiet_bi; }, true);
+    veDem('#kqGioiThieu', rows, KS.gioiThieu, function (t) { return t.gioi_thieu; }, false);
+
+    var gy = rows.filter(function (r) { return r.tra_loi.gop_y || r.tra_loi.dieu_chinh_khac; });
+    $('#kqGopY').innerHTML = gy.length ? gy.map(function (r) {
+      return '<div class="kq-cmt"><div class="who">' + esc(r.biet_danh) + (r.lop ? ' · ' + esc(r.lop) : '') + ' · ' + ngay(r.gui_luc) + '</div>' +
+        (r.tra_loi.dieu_chinh_khac ? '<div><b>Muốn điều chỉnh:</b> ' + esc(r.tra_loi.dieu_chinh_khac) + '</div>' : '') +
+        (r.tra_loi.gop_y ? '<div>' + esc(r.tra_loi.gop_y) + '</div>' : '') + '</div>';
+    }).join('') : '<p class="note">Chưa có góp ý.</p>';
+
+    $('#kqBang').innerHTML = n ? '<table class="kq-table"><thead><tr><th>Biệt danh</th><th>Lớp</th><th>Hứng thú</th><th>Thích nhất</th><th>Dễ dùng</th><th>Hiểu bài</th><th>Muốn điều chỉnh</th><th>Gửi lúc</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var t = r.tra_loi;
+        return '<tr><td>' + esc(r.biet_danh) + '</td><td>' + esc(r.lop || '') + '</td><td>' + (t.hung_thu || '') + '/5</td><td>' + esc(ten(KS.chucNang, t.thich_nhat)) +
+          '</td><td>' + (t.de_dung || '') + '</td><td>' + (t.hieu_bai || '') + '</td><td>' + esc((t.dieu_chinh || []).map(function (x) { return ten(KS.dieuChinh, x); }).join('; ')) + '</td><td>' + ngay(r.gui_luc) + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p class="note">Chưa có phiếu.</p>';
+  }
+
+  /* ---------- Tải file CSV (mở được bằng Excel, giữ tiếng Việt) ---------- */
+  function csv() {
+    var cot = ['Biệt danh', 'Lớp', 'Gửi lúc', 'Hứng thú chung (1-5)']
+      .concat(KS.chucNang.map(function (c) { return c.ten.replace(/^\S+\s/, '') + ' (1-5, 0=chưa dùng)'; }))
+      .concat(['Thích nhất', 'Dễ dùng (1-5)', 'Hiểu, nhớ bài hơn (1-5)', 'Muốn điều chỉnh', 'Điều chỉnh khác', 'Góp ý', 'Thiết bị', 'Giới thiệu bạn bè']);
+    var dong = loc().map(function (r) {
+      var t = r.tra_loi, cn = t.chuc_nang || {};
+      return [r.biet_danh, r.lop || '', ngay(r.gui_luc), t.hung_thu]
+        .concat(KS.chucNang.map(function (c) { return cn[c.id] == null ? '' : cn[c.id]; }))
+        .concat([ten(KS.chucNang, t.thich_nhat), t.de_dung, t.hieu_bai,
+          (t.dieu_chinh || []).map(function (x) { return ten(KS.dieuChinh, x); }).join('; '),
+          t.dieu_chinh_khac || '', t.gop_y || '',
+          (t.thiet_bi || []).map(function (x) { return ten(KS.thietBi, x).replace(/^\S+\s/, ''); }).join('; '),
+          ten(KS.gioiThieu, t.gioi_thieu || '')]);
+    });
+    var o = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var text = '﻿' + [cot].concat(dong).map(function (d) { return d.map(o).join(','); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'khao-sat-ba-to-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  $('#maForm').addEventListener('submit', function (e) { e.preventDefault(); ma = $('#ma').value.trim(); if (ma) tai(); });
+  $('#locLop').onchange = ve;
+  $('#btnTai').onclick = tai;
+  $('#btnCsv').onclick = csv;
+  if (ma) tai(); else $('#ma').focus();
+})();
+</script>
+</body>
+</html>

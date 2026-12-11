@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8c1d1d">
+<title>Khảo sát sau khi dùng web – Bản đồ số Khởi nghĩa Ba Tơ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="khao-sat.css?v=1">
+</head>
+<body class="ks">
+
+<header class="ks-top">
+  <img src="images/logo.jpg" alt="" class="brand-logo" onerror="this.remove()">
+  <div>
+    <div class="brand-title">Bản đồ số Khởi nghĩa Ba Tơ</div>
+    <div class="brand-sub">Phiếu khảo sát sau khi dùng web</div>
+  </div>
+  <a class="back" href="index.html">← Về web</a>
+</header>
+
+<main class="ks-wrap">
+  <form id="ksForm" novalidate>
+    <div class="ks-head">
+      <h1>📝 Em thấy web thế nào?</h1>
+      <p>Phiếu này giúp nhóm biết em có hứng thú với web không và muốn nhóm điều chỉnh gì. Điền khoảng 2 phút, không cần giấy. Câu có dấu <b style="color:var(--red)">*</b> là bắt buộc.</p>
+      <p id="daGui" class="warn" hidden></p>
+    </div>
+
+    <section class="ks-card" data-req="biet_danh">
+      <div class="ks-q"><span class="num">1.</span>Thông tin của em <span class="req">*</span></div>
+      <div class="ks-hint">Dùng biệt danh em đã dùng để vào web.</div>
+      <div class="ks-row2">
+        <div>
+          <label class="ks-label" for="bietDanh">Biệt danh</label>
+          <input class="ks-input" id="bietDanh" maxlength="20" autocomplete="off" placeholder="VD: Na Tiên">
+        </div>
+        <div>
+          <label class="ks-label" for="lop">Lớp (không bắt buộc)</label>
+          <input class="ks-input" id="lop" maxlength="20" autocomplete="off" placeholder="VD: 8A">
+        </div>
+      </div>
+    </section>
+
+    <section class="ks-card" data-req="hung_thu">
+      <div class="ks-q"><span class="num">2.</span>Nhìn chung, em hứng thú với web ở mức nào? <span class="req">*</span></div>
+      <div class="ks-hint">Chọn một biểu tượng.</div>
+      <div class="ks-scale" id="qHungThu"></div>
+    </section>
+
+    <section class="ks-card">
+      <div class="ks-q"><span class="num">3.</span>Em chấm điểm hứng thú cho từng phần của web</div>
+      <div class="ks-legend">1 = chán, 5 = rất thích. Phần nào em chưa dùng thì chọn "Chưa dùng".</div>
+      <div class="ks-grid" id="qChucNang"></div>
+    </section>
+
+    <section class="ks-card" data-req="thich_nhat">
+      <div class="ks-q"><span class="num">4.</span>Phần em thích nhất là <span class="req">*</span></div>
+      <div class="ks-opts" id="qThichNhat"></div>
+    </section>
+
+    <section class="ks-card" data-req="de_dung">
+      <div class="ks-q"><span class="num">5.</span>Web dễ dùng, em không bị rối <span class="req">*</span></div>
+      <div class="ks-scale" id="qDeDung"></div>
+    </section>
+
+    <section class="ks-card" data-req="hieu_bai">
+      <div class="ks-q"><span class="num">6.</span>Web giúp em hiểu và nhớ lịch sử Ba Tơ hơn so với chỉ đọc sách <span class="req">*</span></div>
+      <div class="ks-scale" id="qHieuBai"></div>
+    </section>
+
+    <section class="ks-card">
+      <div class="ks-q"><span class="num">7.</span>Em muốn nhóm điều chỉnh những gì?</div>
+      <div class="ks-hint">Chọn bao nhiêu cũng được.</div>
+      <div class="ks-opts" id="qDieuChinh"></div>
+      <input class="ks-input ks-khac" id="dieuChinhKhac" maxlength="200" placeholder="Điều khác (tự ghi)…">
+    </section>
+
+    <section class="ks-card">
+      <div class="ks-q"><span class="num">8.</span>Góp ý thêm cho nhóm</div>
+      <div class="ks-hint">Phần nào em thấy chưa hay, bị lỗi, hoặc muốn có thêm gì? Viết ngắn cũng được.</div>
+      <textarea class="ks-text" id="gopY" maxlength="1000" placeholder="VD: Em muốn có thêm câu hỏi về trận đánh…"></textarea>
+    </section>
+
+    <section class="ks-card">
+      <div class="ks-q"><span class="num">9.</span>Em đã dùng web trên thiết bị nào?</div>
+      <div class="ks-hint">Chọn bao nhiêu cũng được.</div>
+      <div class="ks-opts inline" id="qThietBi"></div>
+    </section>
+
+    <section class="ks-card">
+      <div class="ks-q"><span class="num">10.</span>Em có muốn giới thiệu web cho bạn bè không?</div>
+      <div class="ks-opts inline" id="qGioiThieu"></div>
+    </section>
+
+    <div class="ks-submit">
+      <div class="ks-err" id="ksErr" role="alert"></div>
+      <button type="submit" class="btn btn-red btn-block" id="ksGui">Gửi phiếu khảo sát</button>
+    </div>
+  </form>
+
+  <section class="ks-card ks-done" id="ksDone" hidden>
+    <div class="big" id="doneIcon">🎉</div>
+    <h2 id="doneTitle">Cảm ơn em!</h2>
+    <p id="doneText">Phiếu đã gửi tới nhóm.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="index.html">Quay lại web</a>
+      <button class="btn btn-ghost" type="button" id="btnSua">Sửa câu trả lời</button>
+    </div>
+  </section>
+</main>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="khao-sat-cau-hoi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var KS = window.KHAO_SAT;
+  var LS_LOP = 'batoKhaoSat_lop', LS_TOKEN = 'batoKhaoSat_token',
+      LS_CHO = 'batoKhaoSat_cho', LS_DAGUI = 'batoKhaoSat_daGui';
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function doc(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
+  function ghi(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- Vẽ các câu hỏi ---------- */
+  $('#qHungThu').innerHTML = KS.thangHungThu.map(function (m) {
+    return '<label><input type="radio" name="hung_thu" value="' + m.v + '"><span><b>' + m.icon + '</b>' + esc(m.ten) + '</span></label>';
+  }).join('');
+
+  $('#qChucNang').innerHTML = KS.chucNang.map(function (c) {
+    var pills = [1, 2, 3, 4, 5].map(function (n) {
+      return '<label title="' + esc(KS.thangHungThu[n - 1].ten) + '"><input type="radio" name="cn_' + c.id + '" value="' + n + '"><span>' + n + '</span></label>';
+    }).join('') + '<label><input type="radio" name="cn_' + c.id + '" value="0"><span class="chua">Chưa dùng</span></label>';
+    return '<div class="ks-grid-row"><div class="lbl">' + esc(c.ten) + '</div><div class="ks-pills" role="radiogroup" aria-label="' + esc(c.ten) + '">' + pills + '</div></div>';
+  }).join('');
+
+  function opts(el, name, list, type) {
+    $(el).innerHTML = list.map(function (o) {
+      return '<label><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(o.id) + '"><span>' + esc(o.ten) + '</span></label>';
+    }).join('');
+  }
+  opts('#qThichNhat', 'thich_nhat', KS.chucNang);
+  function thangSo(el, name) {
+    $(el).innerHTML = KS.thangDongY.map(function (m) {
+      return '<label><input type="radio" name="' + name + '" value="' + m.v + '"><span><b>' + m.v + '</b>' + esc(m.ten) + '</span></label>';
+    }).join('');
+  }
+  thangSo('#qDeDung', 'de_dung');
+  thangSo('#qHieuBai', 'hieu_bai');
+  opts('#qDieuChinh', 'dieu_chinh', KS.dieuChinh, 'checkbox');
+  opts('#qThietBi', 'thiet_bi', KS.thietBi, 'checkbox');
+  opts('#qGioiThieu', 'gioi_thieu', KS.gioiThieu);
+
+  /* ---------- "Đăng nhập": lấy biệt danh đang dùng trên web ---------- */
+  var web = doc('batomap_v1', null);
+  var tenWeb = web && web.current ? web.current : '';
+  $('#bietDanh').value = tenWeb;
+  $('#lop').value = doc(LS_LOP, '');
+
+  var token = doc(LS_TOKEN, '');
+  if (!token || token.length < 16) {
+    var b = new Uint8Array(16); crypto.getRandomValues(b);
+    token = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    ghi(LS_TOKEN, token);
+  }
+
+  /* ---------- Đọc / điền câu trả lời ---------- */
+  function chon(name) { var x = document.querySelector('input[name="' + name + '"]:checked'); return x ? x.value : ''; }
+  function chonNhieu(name) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function (x) { return x.value; }); }
+
+  function layTraLoi() {
+    var cn = {};
+    KS.chucNang.forEach(function (c) { var v = chon('cn_' + c.id); if (v !== '') cn[c.id] = +v; });
+    return {
+      hung_thu: +chon('hung_thu') || 0,
+      chuc_nang: cn,
+      thich_nhat: chon('thich_nhat'),
+      de_dung: +chon('de_dung') || 0,
+      hieu_bai: +chon('hieu_bai') || 0,
+      dieu_chinh: chonNhieu('dieu_chinh'),
+      dieu_chinh_khac: $('#dieuChinhKhac').value.trim().slice(0, 200),
+      gop_y: $('#gopY').value.trim().slice(0, 1000),
+      thiet_bi: chonNhieu('thiet_bi'),
+      gioi_thieu: chon('gioi_thieu')
+    };
+  }
+
+  function dienLai(t) {
+    if (!t) return;
+    function tick(name, val) { var x = document.querySelector('input[name="' + name + '"][value="' + val + '"]'); if (x) x.checked = true; }
+    tick('hung_thu', t.hung_thu); tick('thich_nhat', t.thich_nhat);
+    tick('de_dung', t.de_dung); tick('hieu_bai', t.hieu_bai); tick('gioi_thieu', t.gioi_thieu);
+    Object.keys(t.chuc_nang || {}).forEach(function (k) { tick('cn_' + k, t.chuc_nang[k]); });
+    (t.dieu_chinh || []).forEach(function (v) { tick('dieu_chinh', v); });
+    (t.thiet_bi || []).forEach(function (v) { tick('thiet_bi', v); });
+    $('#dieuChinhKhac').value = t.dieu_chinh_khac || '';
+    $('#gopY').value = t.gop_y || '';
+  }
+
+  var daGui = doc(LS_DAGUI, {});
+  function capNhatDaGui() {
+    var ten = $('#bietDanh').value.trim().replace(/\s+/g, ' ');
+    var cu = daGui[ten];
+    var box = $('#daGui');
+    if (cu) {
+      box.hidden = false;
+      box.textContent = 'Biệt danh "' + ten + '" đã gửi phiếu trên máy này. Em có thể sửa rồi gửi lại, nhóm chỉ tính phiếu mới nhất.';
+    } else box.hidden = true;
+    return cu;
+  }
+  var cu = capNhatDaGui();
+  if (cu) dienLai(cu.tra_loi);
+  $('#bietDanh').addEventListener('change', capNhatDaGui);
+
+  /* ---------- Gửi ---------- */
+  function guiLen(phieu) {
+    var c = KS.supabase;
+    return fetch(c.url + '/rest/v1/rpc/gui_khao_sat', {
+      method: 'POST',
+      headers: { apikey: c.anonKey, Authorization: 'Bearer ' + c.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_biet_danh: phieu.biet_danh, p_lop: phieu.lop, p_tra_loi: phieu.tra_loi, p_token: token })
+    }).then(function (r) {
+      if (r.status === 404) return 'chua-bat';
+      if (!r.ok) return 'loi-' + r.status;
+      return r.json();
+    });
+  }
+
+  function hienXong(loai) {
+    $('#ksForm').hidden = true;
+    $('#ksDone').hidden = false;
+    if (loai === 'cho') {
+      $('#doneIcon').textContent = '📶';
+      $('#doneTitle').textContent = 'Đã lưu phiếu trên máy';
+      $('#doneText').textContent = 'Máy đang mất mạng nên phiếu chưa gửi được. Phiếu sẽ tự gửi khi em mở web lúc có mạng. Không cần điền lại.';
+    } else {
+      $('#doneIcon').textContent = '🎉';
+      $('#doneTitle').textContent = 'Cảm ơn em!';
+      $('#doneText').textContent = 'Phiếu đã gửi tới nhóm. Nhóm sẽ dựa vào ý kiến của em để làm web hay hơn.';
+    }
+    window.scrollTo(0, 0);
+  }
+
+  var form = $('#ksForm'), btn = $('#ksGui'), err = $('#ksErr');
+  form.addEventListener('change', function (e) {
+    var card = e.target.closest('.ks-card'); if (card) card.classList.remove('is-missing');
+    if (!document.querySelector('.ks-card.is-missing')) err.textContent = '';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    var ten = $('#bietDanh').value.trim().replace(/\s+/g, ' ');
+    var t = layTraLoi();
+    var thieu = [];
+    if (ten.length < 2) thieu.push('biet_danh');
+    if (!t.hung_thu) thieu.push('hung_thu');
+    if (!t.thich_nhat) thieu.push('thich_nhat');
+    if (!t.de_dung) thieu.push('de_dung');
+    if (!t.hieu_bai) thieu.push('hieu_bai');
+    document.querySelectorAll('.ks-card').forEach(function (c) { c.classList.toggle('is-missing', thieu.indexOf(c.dataset.req) >= 0); });
+    if (thieu.length) {
+      err.textContent = ten.length < 2 && thieu.length === 1 ? 'Em hãy nhập biệt danh (ít nhất 2 ký tự).' : 'Em còn ' + thieu.length + ' câu bắt buộc chưa trả lời (khung viền đỏ).';
+      var first = document.querySelector('.ks-card.is-missing');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    var phieu = { biet_danh: ten, lop: $('#lop').value.trim().slice(0, 20), tra_loi: t };
+    ghi(LS_LOP, phieu.lop);
+    btn.disabled = true; btn.textContent = 'Đang gửi…';
+
+    guiLen(phieu).then(function (kq) {
+      btn.disabled = false; btn.textContent = 'Gửi phiếu khảo sát';
+      if (kq === 'ok') {
+        daGui[ten] = { tra_loi: t, luc: Date.now() }; ghi(LS_DAGUI, daGui);
+        boCho(ten);
+        hienXong('ok');
+      } else if (kq === 'chua-bat') {
+        err.textContent = 'Nhóm chưa bật khảo sát online (chưa chạy tệp supabase/khao-sat.sql). Em báo nhóm nhé.';
+      } else if (kq === 'bad-name') {
+        err.textContent = 'Biệt danh cần từ 2 đến 20 ký tự.';
+      } else if (kq === 'too-many') {
+        err.textContent = 'Máy này đã gửi quá nhiều phiếu với biệt danh khác nhau.';
+      } else {
+        err.textContent = 'Chưa gửi được (' + kq + '). Em thử bấm gửi lại sau ít giây.';
+      }
+    }).catch(function () {
+      // Mất mạng → lưu lại, tự gửi khi có mạng
+      btn.disabled = false; btn.textContent = 'Gửi phiếu khảo sát';
+      var cho = doc(LS_CHO, []).filter(function (p) { return p.biet_danh !== ten; });
+      cho.push(phieu); ghi(LS_CHO, cho);
+      daGui[ten] = { tra_loi: t, luc: Date.now(), cho: true }; ghi(LS_DAGUI, daGui);
+      hienXong('cho');
+    });
+  });
+
+  $('#btnSua').onclick = function () {
+    $('#ksDone').hidden = true; $('#ksForm').hidden = false; capNhatDaGui(); window.scrollTo(0, 0);
+  };
+
+  /* ---------- Phiếu đang chờ (gửi lúc mất mạng) ---------- */
+  function boCho(ten) { ghi(LS_CHO, doc(LS_CHO, []).filter(function (p) { return p.biet_danh !== ten; })); }
+  function guiPhieuCho() {
+    var cho = doc(LS_CHO, []);
+    if (!cho.length || !navigator.onLine) return;
+    cho.forEach(function (p) {
+      guiLen(p).then(function (kq) {
+        if (kq === 'ok' || kq === 'bad-name' || kq === 'too-many') {
+          boCho(p.biet_danh);
+          if (daGui[p.biet_danh]) { delete daGui[p.biet_danh].cho; ghi(LS_DAGUI, daGui); }
+        }
+      }).catch(function () {});
+    });
+  }
+  guiPhieuCho();
+  window.addEventListener('online', guiPhieuCho);
+})();
+</script>
+<script src="offline.js"></script>
+</body>
+</html>

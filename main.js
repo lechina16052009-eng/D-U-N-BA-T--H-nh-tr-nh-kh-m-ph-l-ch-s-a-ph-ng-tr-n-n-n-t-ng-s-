@@ -737,6 +737,29 @@
     if (!CONFIG.supabase.url) return;
     clearTimeout(submitTimer); submitTimer = setTimeout(remoteSubmit, 1500);
   }
+  // Phiếu khảo sát điền lúc mất mạng (khao-sat.html) → tự gửi khi mở web có mạng
+  function guiKhaoSatCho() {
+    let cho = [], token = '';
+    try { cho = JSON.parse(localStorage.getItem('batoKhaoSat_cho')) || []; token = JSON.parse(localStorage.getItem('batoKhaoSat_token')) || ''; } catch (e) { return; }
+    const c = CONFIG.supabase;
+    if (!cho.length || !token || !c.url || !navigator.onLine) return;
+    cho.forEach(p => {
+      fetch(c.url + '/rest/v1/rpc/gui_khao_sat', {
+        method: 'POST', headers: sbHeaders(),
+        body: JSON.stringify({ p_biet_danh: p.biet_danh, p_lop: p.lop, p_tra_loi: p.tra_loi, p_token: token })
+      }).then(r => r.ok ? r.json() : null).then(kq => {
+        if (kq !== 'ok' && kq !== 'bad-name' && kq !== 'too-many') return;
+        try {
+          const con = (JSON.parse(localStorage.getItem('batoKhaoSat_cho')) || []).filter(x => x.biet_danh !== p.biet_danh);
+          localStorage.setItem('batoKhaoSat_cho', JSON.stringify(con));
+        } catch (e) {}
+        if (kq === 'ok') toast('Đã gửi phiếu khảo sát của "' + p.biet_danh + '". Cảm ơn bạn!', 'points');
+      }).catch(() => {});
+    });
+  }
+  window.addEventListener('online', () => setTimeout(guiKhaoSatCho, 2000));
+  setTimeout(guiKhaoSatCho, 3000);
+
   async function remoteTop(limit) {
     const c = CONFIG.supabase;
     const r = await fetch(c.url + '/rest/v1/' + c.table + '?select=nickname,points&order=points.desc&limit=' + (limit || 10), { headers: sbHeaders() });

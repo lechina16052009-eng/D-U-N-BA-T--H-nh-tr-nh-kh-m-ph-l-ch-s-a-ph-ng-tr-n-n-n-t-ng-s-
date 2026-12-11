@@ -3,7 +3,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CORE  = 'batomap-core-'  + VERSION;
 const MEDIA = 'batomap-media-v3';
 const TILES = 'batomap-tiles';
@@ -12,6 +12,7 @@ const MAX_TILES = 3000;
 const CORE_FILES = [
   './', 'index.html', 'game.html', 'style.css', 'main.js', 'data.js',
   'game-data.js', 'game-music.js', 'game-sfx.js', 'offline.js', 'manifest.webmanifest',
+  'khao-sat.html', 'khao-sat.css', 'khao-sat-cau-hoi.js',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
   'vendor/leaflet/images/layers.png', 'vendor/leaflet/images/layers-2x.png',
   'vendor/leaflet/images/marker-icon.png', 'vendor/leaflet/images/marker-icon-2x.png',
