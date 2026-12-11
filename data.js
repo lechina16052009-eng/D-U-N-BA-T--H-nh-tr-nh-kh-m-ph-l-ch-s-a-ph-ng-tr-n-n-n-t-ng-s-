@@ -1198,7 +1198,7 @@ Giải phóng hơn 5.000 đồng bào Ba Tơ khỏi bị kìm kẹp của kẻ t
   text: "Sông Liên có chiều dài khoảng bao nhiêu km?",
   options: ["Khoảng 3 km.", "Khoảng 30 km.", "Khoảng 300 km.", "Khoảng 3.000 km."],
   answer: 1,
-  explain: "Theo nội dung giới thiệu, Khúc sông Liên có chiều dài khoảng 30 km."
+  explain: "Theo nội dung giới thiệu, sông Liên có chiều dài khoảng 30 km."
   },
     {
       id: "q72", topic: "Vị trí & địa lý", siteId: "tuong-dai",
